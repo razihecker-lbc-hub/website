@@ -9,6 +9,10 @@
 /international-students   /international/college             301
 /law-school-essays        /get-started-law-school            301
 
+# College guidance coaching cohort (Meta college guidance ad). The SPA reads the path.
+/college-guidance-cohort/   /college-guidance-cohort   301
+/cohort                     /college-guidance-cohort   301
+
 # Post-booking page. Calendly redirects here with event details in the query string.
 /thank-you-league-bound-consulting   /Thank%20You.dc.html   200
 /thank-you-league-bound-consulting/  /Thank%20You.dc.html   200
