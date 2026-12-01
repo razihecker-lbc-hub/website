@@ -10,7 +10,8 @@
 /law-school-essays        /get-started-law-school            301
 
 # College guidance coaching cohort (Meta college guidance ad). The SPA reads the path.
-/college-guidance-cohort/   /college-guidance-cohort   301
+# No trailing-slash rule here: Netlify matches /x/ and /x as the same path, so
+# a /x/ -> /x redirect loops forever.
 /cohort                     /college-guidance-cohort   301
 
 # Post-booking page. Calendly redirects here with event details in the query string.
