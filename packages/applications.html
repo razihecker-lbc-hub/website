@@ -27,6 +27,9 @@ button:disabled{cursor:not-allowed}
 .side{display:flex;flex-direction:column;align-items:center}
 .side .pol{position:relative}
 @media (max-width:900px){.hero3{grid-template-columns:1fr}.side{display:none}}
+html{scroll-behavior:smooth}
+.cmpm{display:none}
+@media (max-width:700px){.cmpt{display:none!important}.cmpm{display:block}.cl a{font-size:15px!important;gap:7px!important}.cl a>span:first-child{width:22px!important;height:22px!important}.cl2 button{font-size:14px!important}}
 </style>
 <style>
 @media (max-width: 899px){
@@ -55,8 +58,8 @@ button:disabled{cursor:not-allowed}
 <div id="app"></div>
 <template id="tpl-Applications">
 
-<div class="cork" style="font-family: Inter, Arial, sans-serif; color: #1B2A4A; padding: 32px 24px 0;">
-  <div style="max-width: 1140px; margin: 0 auto;">
+<div class="cork" style="font-family: Inter, Arial, sans-serif; color: #1B2A4A; padding: 32px 18px 0;">
+  <div style="max-width: 1300px; margin: 0 auto;">
     <div style="display: flex; justify-content: flex-end; margin: -10px 0 18px;">
       <button type="button" onClick="{{ goSwitch }}" style="position: relative; border: none; background: #FFFFFF; color: #1B2A4A; padding: 12px 18px 11px; font-size: 15px; font-weight: 700; box-shadow: 0 6px 12px rgba(27,42,74,0.28); transform: rotate(1.5deg);"><span class="pin" style="background: #2FA36B; top: -11px;"></span>Student in 9th to 11th grade? <span style="font-weight: 800; text-decoration: underline; text-underline-offset: 4px;">Check out our college guidance →</span></button>
     </div>
@@ -68,13 +71,19 @@ button:disabled{cursor:not-allowed}
         <p style="margin: 6px 0 0; font-size: 12px; font-weight: 700; letter-spacing: 0.2em; color: #A68840;">LEAGUE BOUND · COLLEGE APPLICATIONS</p>
         <h1 style="margin: 12px 0 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 46px; line-height: 1.08; font-weight: 700;">Pick your package. <span class="hl">We'll handle everything else.</span></h1>
         <template data-sc="if" value="{{ hasFamily }}" hint-placeholder-val="{{ false }}"><p style="margin: 14px 0 0; display: inline-block; background: #FCE38A; padding: 10px 16px; font-size: 16px; font-weight: 700; transform: rotate(-1deg);">Prepared for {{ familyLine }}</p></template>
-          <div style="margin-top: 18px; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 2px 18px;"><a href="#handle" onClick="{{ info_ps }}" style="display: flex; gap: 10px; align-items: center; padding: 6px 0; font-size: 18px; font-weight: 700; color: #1B2A4A; text-decoration: none;"><span style="flex: 0 0 auto; width: 26px; height: 26px; border-radius: 50%; background: #2F6B3A; display: flex; align-items: center; justify-content: center;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"></path></svg></span><span style="text-decoration: underline; text-decoration-color: rgba(27,42,74,0.25); text-underline-offset: 5px;">Personal statement</span></a><a href="#handle" onClick="{{ info_supp }}" style="display: flex; gap: 10px; align-items: center; padding: 6px 0; font-size: 18px; font-weight: 700; color: #1B2A4A; text-decoration: none;"><span style="flex: 0 0 auto; width: 26px; height: 26px; border-radius: 50%; background: #2F6B3A; display: flex; align-items: center; justify-content: center;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"></path></svg></span><span style="text-decoration: underline; text-decoration-color: rgba(27,42,74,0.25); text-underline-offset: 5px;">Supplementals</span></a><a href="#handle" onClick="{{ info_act }}" style="display: flex; gap: 10px; align-items: center; padding: 6px 0; font-size: 18px; font-weight: 700; color: #1B2A4A; text-decoration: none;"><span style="flex: 0 0 auto; width: 26px; height: 26px; border-radius: 50%; background: #2F6B3A; display: flex; align-items: center; justify-content: center;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"></path></svg></span><span style="text-decoration: underline; text-decoration-color: rgba(27,42,74,0.25); text-underline-offset: 5px;">Activities list</span></a><a href="#handle" onClick="{{ info_recs }}" style="display: flex; gap: 10px; align-items: center; padding: 6px 0; font-size: 18px; font-weight: 700; color: #1B2A4A; text-decoration: none;"><span style="flex: 0 0 auto; width: 26px; height: 26px; border-radius: 50%; background: #2F6B3A; display: flex; align-items: center; justify-content: center;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"></path></svg></span><span style="text-decoration: underline; text-decoration-color: rgba(27,42,74,0.25); text-underline-offset: 5px;">Rec letters + brag sheets</span></a><a href="#handle" onClick="{{ info_int }}" style="display: flex; gap: 10px; align-items: center; padding: 6px 0; font-size: 18px; font-weight: 700; color: #1B2A4A; text-decoration: none;"><span style="flex: 0 0 auto; width: 26px; height: 26px; border-radius: 50%; background: #2F6B3A; display: flex; align-items: center; justify-content: center;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"></path></svg></span><span style="text-decoration: underline; text-decoration-color: rgba(27,42,74,0.25); text-underline-offset: 5px;">Interview prep</span></a><a href="#handle" onClick="{{ info_list }}" style="display: flex; gap: 10px; align-items: center; padding: 6px 0; font-size: 18px; font-weight: 700; color: #1B2A4A; text-decoration: none;"><span style="flex: 0 0 auto; width: 26px; height: 26px; border-radius: 50%; background: #2F6B3A; display: flex; align-items: center; justify-content: center;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"></path></svg></span><span style="text-decoration: underline; text-decoration-color: rgba(27,42,74,0.25); text-underline-offset: 5px;">School list + ED</span></a></div>
+          <div class="cl" style="margin-top: 18px; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(3, auto); grid-auto-flow: column; gap: 2px 18px;"><a href="#handle" onClick="{{ info_ps }}" style="display: flex; gap: 10px; align-items: center; padding: 6px 0; font-size: 18px; font-weight: 700; color: #1B2A4A; text-decoration: none;"><span style="flex: 0 0 auto; width: 26px; height: 26px; border-radius: 50%; background: #2F6B3A; display: flex; align-items: center; justify-content: center;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"></path></svg></span><span style="text-decoration: underline; text-decoration-color: rgba(27,42,74,0.25); text-underline-offset: 5px;">Personal statement</span></a><a href="#handle" onClick="{{ info_supp }}" style="display: flex; gap: 10px; align-items: center; padding: 6px 0; font-size: 18px; font-weight: 700; color: #1B2A4A; text-decoration: none;"><span style="flex: 0 0 auto; width: 26px; height: 26px; border-radius: 50%; background: #2F6B3A; display: flex; align-items: center; justify-content: center;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"></path></svg></span><span style="text-decoration: underline; text-decoration-color: rgba(27,42,74,0.25); text-underline-offset: 5px;">Supplementals</span></a><a href="#handle" onClick="{{ info_act }}" style="display: flex; gap: 10px; align-items: center; padding: 6px 0; font-size: 18px; font-weight: 700; color: #1B2A4A; text-decoration: none;"><span style="flex: 0 0 auto; width: 26px; height: 26px; border-radius: 50%; background: #2F6B3A; display: flex; align-items: center; justify-content: center;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"></path></svg></span><span style="text-decoration: underline; text-decoration-color: rgba(27,42,74,0.25); text-underline-offset: 5px;">Activities list</span></a><a href="#handle" onClick="{{ info_recs }}" style="display: flex; gap: 10px; align-items: center; padding: 6px 0; font-size: 18px; font-weight: 700; color: #1B2A4A; text-decoration: none;"><span style="flex: 0 0 auto; width: 26px; height: 26px; border-radius: 50%; background: #2F6B3A; display: flex; align-items: center; justify-content: center;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"></path></svg></span><span style="text-decoration: underline; text-decoration-color: rgba(27,42,74,0.25); text-underline-offset: 5px;">Rec letters + brag sheets</span></a><a href="#handle" onClick="{{ info_int }}" style="display: flex; gap: 10px; align-items: center; padding: 6px 0; font-size: 18px; font-weight: 700; color: #1B2A4A; text-decoration: none;"><span style="flex: 0 0 auto; width: 26px; height: 26px; border-radius: 50%; background: #2F6B3A; display: flex; align-items: center; justify-content: center;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"></path></svg></span><span style="text-decoration: underline; text-decoration-color: rgba(27,42,74,0.25); text-underline-offset: 5px;">Interview prep</span></a><a href="#handle" onClick="{{ info_list }}" style="display: flex; gap: 10px; align-items: center; padding: 6px 0; font-size: 18px; font-weight: 700; color: #1B2A4A; text-decoration: none;"><span style="flex: 0 0 auto; width: 26px; height: 26px; border-radius: 50%; background: #2F6B3A; display: flex; align-items: center; justify-content: center;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"></path></svg></span><span style="text-decoration: underline; text-decoration-color: rgba(27,42,74,0.25); text-underline-offset: 5px;">School list + ED</span></a></div>
       </div>
       <div class="side"><div class="pol" style="position: relative; display: block; width: 158px; margin-top: 14px; transform: rotate(5deg);"><span class="pin" style="background: #2FA36B; top: -11px;"></span><img src="/packages/img/princeton.jpg" alt="Princeton"><p>Princeton</p></div><div class="pol" style="position: relative; display: block; width: 158px; margin-top: 18px; transform: rotate(-3deg);"><span class="pin" style="background: #D94848; top: -11px;"></span><img src="/packages/img/mit.jpg" alt="MIT"><p>MIT</p></div></div>
     </div>
 
     <h2 style="margin: 28px 0 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 36px; font-weight: 700;">Pick your package</h2>
-    <div style="margin-top: 14px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px;">
+    <div style="margin-top: 14px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
+      <template data-sc="for" list="{{ times }}" as="t" hint-placeholder-count="3">
+        <button type="button" onClick="{{ t.pick }}" disabled="{{ t.disabled }}" style="{{ t.style }}">{{ t.label }}</button>
+      </template>
+      <button type="button" onClick="{{ toggleCompare }}" style="{{ compareStyle }}">{{ compareLabel }}</button>
+    </div>
+    <div style="margin-top: 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px;">
       <template data-sc="for" list="{{ plans }}" as="p" hint-placeholder-count="3">
         <button type="button" onClick="{{ p.pick }}" style="{{ p.style }}">
           <span class="pin" style="background: {{ p.pin }};"></span>
@@ -86,12 +95,6 @@ button:disabled{cursor:not-allowed}
         </button>
       </template>
     </div>
-    <div style="margin-top: 20px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
-      <template data-sc="for" list="{{ times }}" as="t" hint-placeholder-count="3">
-        <button type="button" onClick="{{ t.pick }}" disabled="{{ t.disabled }}" style="{{ t.style }}">{{ t.label }}</button>
-      </template>
-      <button type="button" onClick="{{ toggleCompare }}" style="{{ compareStyle }}">{{ compareLabel }}</button>
-    </div>
 
     <div style="position: relative;">
       <template data-sc="if" value="{{ reqOpen }}" hint-placeholder-val="{{ false }}">
@@ -99,6 +102,7 @@ button:disabled{cursor:not-allowed}
           <dc-import name="RequestPackage" pkg="{{ reqPkg }}" price="{{ reqPrice }}" monthly="{{ reqMonthly }}" on-close="{{ closeReq }}" hint-size="470px,560px"></dc-import>
         </div>
       </template>
+      <div id="detail" style="scroll-margin-top: 24px;"></div>
       <template data-sc="if" value="{{ single }}" hint-placeholder-val="{{ true }}">
         <div style="margin-top: 24px; position: relative; background: #FFFFFF; padding: 36px 40px 34px; box-shadow: 0 12px 26px rgba(27,42,74,0.34); display: flex; flex-wrap: wrap; gap: 26px 48px; align-items: flex-start;">
           <span class="pin" style="background: #2FA36B;"></span>
@@ -120,7 +124,7 @@ button:disabled{cursor:not-allowed}
         </div>
       </template>
       <template data-sc="if" value="{{ compare }}" hint-placeholder-val="{{ false }}">
-        <div style="margin-top: 24px; overflow-x: auto; background: #FFFFFF; box-shadow: 0 12px 26px rgba(27,42,74,0.34);">
+        <div class="cmpt" style="margin-top: 24px; overflow-x: auto; background: #FFFFFF; box-shadow: 0 12px 26px rgba(27,42,74,0.34);">
           <table style="width: 100%; min-width: 760px; border-collapse: collapse;">
             <tr>
               <th style="width: 30%;"></th>
@@ -138,6 +142,21 @@ button:disabled{cursor:not-allowed}
             </template>
           </table>
         </div>
+        <div class="cmpm" style="margin-top: 20px; background: #FFFFFF; box-shadow: 0 12px 26px rgba(27,42,74,0.34);">
+          <div style="position: sticky; top: 0; z-index: 2; display: grid; grid-template-columns: 1fr 1fr 1fr; background: #FFFDF5; border-bottom: 2px solid #EEE7DA;">
+            <template data-sc="for" list="{{ heads }}" as="h" hint-placeholder-count="3">
+              <div style="padding: 12px 6px; text-align: center;"><span style="display: block; font-family: 'Source Serif 4', Georgia, serif; font-size: 16px; font-weight: 700;">{{ h.label }}</span><span style="display: block; margin-top: 2px; font-size: 15px; font-weight: 800;">{{ h.price }}</span><button type="button" onClick="{{ h.request }}" style="margin-top: 6px; padding: 6px 10px; border: none; background: #1B2A4A; color: #FFFFFF; font-size: 12px; font-weight: 700; border-radius: 4px;">Request</button></div>
+            </template>
+          </div>
+          <template data-sc="for" list="{{ rows }}" as="r" hint-placeholder-count="9">
+            <div style="padding: 10px 10px 12px; border-top: 1px solid #EEE7DA;">
+              <p style="margin: 0 0 6px; font-size: 13px; font-weight: 700; color: #6B7890;">{{ r.k }}</p>
+              <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; text-align: center;">
+                <span style="font-size: 13.5px; font-weight: 700; color: {{ r.c0 }};">{{ r.a }}</span><span style="font-size: 13.5px; font-weight: 700; color: {{ r.c1 }};">{{ r.b }}</span><span style="font-size: 13.5px; font-weight: 700; color: {{ r.c2 }};">{{ r.c }}</span>
+              </div>
+            </div>
+          </template>
+        </div>
       </template>
     </div>
 
@@ -146,7 +165,7 @@ button:disabled{cursor:not-allowed}
         <span class="pin" style="background: #2FA36B;"></span>
         <template data-sc="if" value="{{ handleFront }}" hint-placeholder-val="{{ true }}">
           <p style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 30px; font-weight: 700; line-height: 1.1;">We'll handle everything else</p>
-          <div style="margin-top: 12px; display: flex; flex-direction: column;"><button type="button" onClick="{{ info_ps }}" style="display: flex; gap: 10px; align-items: center; text-align: left; border: none; background: transparent; padding: 5px 0; font-size: 16.5px; font-weight: 700; color: #1B2A4A;"><span style="color: #2F6B3A; font-size: 18px;">✓</span><span style="text-decoration: underline; text-decoration-color: rgba(27,42,74,0.25); text-underline-offset: 4px;">Personal statement</span></button><button type="button" onClick="{{ info_supp }}" style="display: flex; gap: 10px; align-items: center; text-align: left; border: none; background: transparent; padding: 5px 0; font-size: 16.5px; font-weight: 700; color: #1B2A4A;"><span style="color: #2F6B3A; font-size: 18px;">✓</span><span style="text-decoration: underline; text-decoration-color: rgba(27,42,74,0.25); text-underline-offset: 4px;">Supplementals</span></button><button type="button" onClick="{{ info_act }}" style="display: flex; gap: 10px; align-items: center; text-align: left; border: none; background: transparent; padding: 5px 0; font-size: 16.5px; font-weight: 700; color: #1B2A4A;"><span style="color: #2F6B3A; font-size: 18px;">✓</span><span style="text-decoration: underline; text-decoration-color: rgba(27,42,74,0.25); text-underline-offset: 4px;">Activities list</span></button><button type="button" onClick="{{ info_recs }}" style="display: flex; gap: 10px; align-items: center; text-align: left; border: none; background: transparent; padding: 5px 0; font-size: 16.5px; font-weight: 700; color: #1B2A4A;"><span style="color: #2F6B3A; font-size: 18px;">✓</span><span style="text-decoration: underline; text-decoration-color: rgba(27,42,74,0.25); text-underline-offset: 4px;">Rec letters + brag sheets</span></button><button type="button" onClick="{{ info_int }}" style="display: flex; gap: 10px; align-items: center; text-align: left; border: none; background: transparent; padding: 5px 0; font-size: 16.5px; font-weight: 700; color: #1B2A4A;"><span style="color: #2F6B3A; font-size: 18px;">✓</span><span style="text-decoration: underline; text-decoration-color: rgba(27,42,74,0.25); text-underline-offset: 4px;">Interview prep</span></button><button type="button" onClick="{{ info_list }}" style="display: flex; gap: 10px; align-items: center; text-align: left; border: none; background: transparent; padding: 5px 0; font-size: 16.5px; font-weight: 700; color: #1B2A4A;"><span style="color: #2F6B3A; font-size: 18px;">✓</span><span style="text-decoration: underline; text-decoration-color: rgba(27,42,74,0.25); text-underline-offset: 4px;">School list + ED</span></button></div>
+          <div class="cl2" style="margin-top: 12px; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(3, auto); grid-auto-flow: column; gap: 0 14px;"><button type="button" onClick="{{ info_ps }}" style="display: flex; gap: 10px; align-items: center; text-align: left; border: none; background: transparent; padding: 5px 0; font-size: 16.5px; font-weight: 700; color: #1B2A4A;"><span style="color: #2F6B3A; font-size: 18px;">✓</span><span style="text-decoration: underline; text-decoration-color: rgba(27,42,74,0.25); text-underline-offset: 4px;">Personal statement</span></button><button type="button" onClick="{{ info_supp }}" style="display: flex; gap: 10px; align-items: center; text-align: left; border: none; background: transparent; padding: 5px 0; font-size: 16.5px; font-weight: 700; color: #1B2A4A;"><span style="color: #2F6B3A; font-size: 18px;">✓</span><span style="text-decoration: underline; text-decoration-color: rgba(27,42,74,0.25); text-underline-offset: 4px;">Supplementals</span></button><button type="button" onClick="{{ info_act }}" style="display: flex; gap: 10px; align-items: center; text-align: left; border: none; background: transparent; padding: 5px 0; font-size: 16.5px; font-weight: 700; color: #1B2A4A;"><span style="color: #2F6B3A; font-size: 18px;">✓</span><span style="text-decoration: underline; text-decoration-color: rgba(27,42,74,0.25); text-underline-offset: 4px;">Activities list</span></button><button type="button" onClick="{{ info_recs }}" style="display: flex; gap: 10px; align-items: center; text-align: left; border: none; background: transparent; padding: 5px 0; font-size: 16.5px; font-weight: 700; color: #1B2A4A;"><span style="color: #2F6B3A; font-size: 18px;">✓</span><span style="text-decoration: underline; text-decoration-color: rgba(27,42,74,0.25); text-underline-offset: 4px;">Rec letters + brag sheets</span></button><button type="button" onClick="{{ info_int }}" style="display: flex; gap: 10px; align-items: center; text-align: left; border: none; background: transparent; padding: 5px 0; font-size: 16.5px; font-weight: 700; color: #1B2A4A;"><span style="color: #2F6B3A; font-size: 18px;">✓</span><span style="text-decoration: underline; text-decoration-color: rgba(27,42,74,0.25); text-underline-offset: 4px;">Interview prep</span></button><button type="button" onClick="{{ info_list }}" style="display: flex; gap: 10px; align-items: center; text-align: left; border: none; background: transparent; padding: 5px 0; font-size: 16.5px; font-weight: 700; color: #1B2A4A;"><span style="color: #2F6B3A; font-size: 18px;">✓</span><span style="text-decoration: underline; text-decoration-color: rgba(27,42,74,0.25); text-underline-offset: 4px;">School list + ED</span></button></div>
         </template>
         <template data-sc="if" value="{{ handleBack }}" hint-placeholder-val="{{ false }}">
           <p style="margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.18em; color: #A68840;">WE'LL HANDLE</p>
@@ -272,8 +291,14 @@ button:disabled{cursor:not-allowed}
       <label style="display: flex; flex-direction: column; gap: 5px; font-size: 13px; font-weight: 600;">Student's grade and how many schools<input value="{{ grade }}" onChange="{{ onGrade }}" style="padding: 11px 12px; border: 1px solid rgba(27,42,74,0.25); border-radius: 6px; font-size: 15px; font-family: Inter, Arial, sans-serif;"></label>
       <label style="display: flex; flex-direction: column; gap: 5px; font-size: 13px; font-weight: 600;">Anything Razi should know<textarea value="{{ note }}" onChange="{{ onNote }}" rows="3" style="padding: 11px 12px; border: 1px solid rgba(27,42,74,0.25); border-radius: 6px; font-size: 15px; font-family: Inter, Arial, sans-serif; resize: vertical;"></textarea></label>
     </div>
-    <a href="{{ mailto }}" target="_blank" rel="noopener" style="margin-top: 16px; display: block; text-align: center; padding: 14px; border-radius: 6px; background: #CAAA5F; color: #1B2A4A; font-size: 14px; font-weight: 700; text-decoration: none;">Send to Razi</a>
+    <button type="button" onClick="{{ send }}" disabled="{{ sending }}" style="margin-top: 16px; display: block; width: 100%; text-align: center; padding: 14px; border: none; border-radius: 6px; background: #CAAA5F; color: #1B2A4A; font-size: 15px; font-weight: 700;">{{ sendLabel }}</button>
+    <template data-sc="if" value="{{ err }}" hint-placeholder-val="{{ false }}"><p style="margin: 8px 0 0; font-size: 13px; font-weight: 600; color: #B23A3A; text-align: center;">{{ err }}</p></template>
     <p style="margin: 10px 0 0; font-size: 12.5px; color: #6B7890; text-align: center;">Goes straight to Razi. Or email him directly: <a href="mailto:razihecker@leagueboundconsulting.com" target="_blank" rel="noopener" style="font-weight: 700; color: #1B2A4A;">razihecker@leagueboundconsulting.com</a></p>
+  </template>
+  <template data-sc="if" value="{{ stepSent }}" hint-placeholder-val="{{ false }}">
+    <h3 style="margin: 8px 0 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 24px; line-height: 1.2;">Sent to Razi</h3>
+    <p style="margin: 12px 0 0; font-size: 15px; line-height: 1.6; color: #3B4A66;">Razi will reach out personally within a day.</p>
+    <button type="button" onClick="{{ close }}" style="margin-top: 18px; width: 100%; padding: 14px; border: none; border-radius: 6px; background: #1B2A4A; color: #FFFFFF; font-size: 14px; font-weight: 700;">Back to the packages</button>
   </template>
   <template data-sc="if" value="{{ stepNo }}" hint-placeholder-val="{{ false }}">
     <h3 style="margin: 8px 0 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 24px; line-height: 1.2;">No problem at all</h3>
@@ -295,20 +320,19 @@ button:disabled{cursor:not-allowed}
       <label style="display: flex; flex-direction: column; gap: 5px; font-size: 13px; font-weight: 600;">Email<input type="email" value="{{ email }}" onChange="{{ onEmail }}" style="padding: 11px 12px; border: 1px solid rgba(27,42,74,0.25); border-radius: 6px; font-size: 15px; font-family: Inter, Arial, sans-serif;"></label>
       <label style="display: flex; flex-direction: column; gap: 5px; font-size: 13px; font-weight: 600;">Anything else you'd like us to know?<textarea value="{{ note }}" onChange="{{ onNote }}" rows="3" style="padding: 11px 12px; border: 1px solid rgba(27,42,74,0.25); border-radius: 6px; font-size: 15px; font-family: Inter, Arial, sans-serif; resize: vertical;"></textarea></label>
     </div>
-    <a href="{{ mailto }}" target="_blank" rel="noopener" onClick="{{ send }}" style="margin-top: 16px; display: block; text-align: center; padding: 14px; border-radius: 6px; background: #1B2A4A; color: #FFFFFF; font-size: 15px; font-weight: 700; text-decoration: none;">Send request</a>
+    <button type="button" onClick="{{ send }}" disabled="{{ sending }}" style="margin-top: 16px; display: block; width: 100%; text-align: center; padding: 14px; border: none; border-radius: 6px; background: #1B2A4A; color: #FFFFFF; font-size: 15px; font-weight: 700;">{{ sendLabel }}</button>
+    <template data-sc="if" value="{{ err }}" hint-placeholder-val="{{ false }}"><p style="margin: 8px 0 0; font-size: 13px; font-weight: 600; color: #B23A3A; text-align: center;">{{ err }}</p></template>
     <p style="margin: 10px 0 0; font-size: 12.5px; color: #6B7890; text-align: center;">Goes straight to Razi. No payment yet.</p>
   </template>
   <template data-sc="if" value="{{ stepSent }}" hint-placeholder-val="{{ false }}">
-    <p style="margin: 10px 0 0; font-size: 15px; line-height: 1.55; color: #3B4A66;"><strong style="color: #2F6B3A;">Request sent.</strong> Razi will reach out within a day. Want to lock in your spot now?</p>
-    <div style="margin-top: 16px; display: flex; flex-direction: column; gap: 10px;">
-      <a href="#" style="display: flex; justify-content: space-between; align-items: center; padding: 15px 16px; border-radius: 6px; background: #635BFF; color: #FFFFFF; font-size: 15px; font-weight: 700; text-decoration: none;"><span>Pay in full</span><span>{{ price }}</span></a>
-      <template data-sc="if" value="{{ hasMonthly }}" hint-placeholder-val="{{ true }}"><a href="#" style="display: flex; justify-content: space-between; align-items: center; padding: 15px 16px; border-radius: 6px; border: 1.5px solid #635BFF; color: #635BFF; font-size: 15px; font-weight: 700; text-decoration: none;"><span>Pay monthly</span><span>{{ monthly }}</span></a></template>
-    </div>
-    <p style="margin: 12px 0 0; font-size: 12.5px; color: #6B7890; text-align: center; display: flex; gap: 6px; justify-content: center; align-items: center;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#6B7890" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>Secure checkout</p>
-    <button type="button" onClick="{{ close }}" style="margin-top: 12px; width: 100%; padding: 12px; border: none; background: transparent; color: #3B4A66; font-size: 14px; font-weight: 600; text-decoration: underline;">I'll wait to hear from Razi</button>
+    <p style="margin: 12px 0 0; font-size: 16px; line-height: 1.6; color: #3B4A66;"><strong style="color: #2F6B3A;">Request sent.</strong> Razi will reach out within a day with everything you need to get started, including a secure link to pay in full or split into monthly payments.</p>
+    <p style="margin: 10px 0 0; font-size: 13px; line-height: 1.5; color: #6B7890;">Card payments include a 2.99% processing fee.</p>
+    <button type="button" onClick="{{ close }}" style="margin-top: 18px; width: 100%; padding: 14px; border: none; border-radius: 6px; background: #1B2A4A; color: #FFFFFF; font-size: 14px; font-weight: 700;">Back to the packages</button>
   </template>
 </div>
 </template>
+<form name="package-request" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="bot-field"><input name="package"><input name="price"><input name="monthly"><input name="name"><input type="email" name="email"><textarea name="note"></textarea><input name="family"><input name="page"></form>
+<form name="founder-inquiry" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="bot-field"><input name="name"><input type="email" name="email"><input name="grade"><textarea name="note"></textarea><input name="family"><input name="page"></form>
 <script src="/packages/runtime.js"></script>
 <script>
 DC.define("Applications", {"family": "", "recommend": "none", "simulateDate": "today"}, function (DCLogic) {
@@ -387,7 +411,7 @@ class Component extends DCLogic {
         return {
           label: P[k].label, tag: P[k].tag, pin: P[k].pin, rec: this.rec === k, price: fmt(P[k].full * (1 - t.off)), was: t.off ? fmt(P[k].full) : '',
           style: 'position: relative; text-align: left; color: #1B2A4A; background: ' + P[k].bg + '; border: ' + (on ? '3px solid #1B2A4A' : '1px solid rgba(0,0,0,0.06)') + '; padding: 24px 26px 24px; box-shadow: 0 10px 20px rgba(27,42,74,' + (on ? '0.45' : '0.28') + '); transform: rotate(' + (on ? 0 : P[k].tilt) + 'deg) translateY(' + (on ? -6 : 0) + 'px); transition: transform 200ms;',
-          pick: () => this.setState({ plan: k, compare: false })
+          pick: () => { this.setState({ plan: k, compare: false }); setTimeout(() => { try { const d = document.getElementById('detail'); if (d) d.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {} }, 80); }
         };
       }),
       times: Object.keys(T).map((k) => {
@@ -434,19 +458,36 @@ return Component;
 }, "tpl-Applications");
 DC.define("AskRazi", {}, function (DCLogic) {
 
+
+function lbSubmit(formName, fields, done, fail) {
+  let live = false;
+  try { live = /leagueboundconsulting\.com|netlify\.app/.test(window.location.hostname); } catch (e) {}
+  if (!live) { done(); return; }
+  let q = {};
+  try { q = Object.fromEntries(new URLSearchParams(window.location.search)); } catch (e) {}
+  const body = new URLSearchParams(Object.assign({ 'form-name': formName, family: q.f || '', page: window.location.href }, fields)).toString();
+  fetch('/packages/applications.html', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body })
+    .then((r) => (r.ok ? done() : fail())).catch(fail);
+}
 class Component extends DCLogic {
-  constructor(p) { super(p); this.state = { step: 'ask', name: '', email: '', grade: '', note: '' }; }
+  constructor(p) { super(p); this.state = { step: 'ask', name: '', email: '', grade: '', note: '', sending: false, err: '' }; }
   renderVals() {
     const s = this.state;
-    const body = 'Hi Razi,\n\nI am interested in a one-on-one package with you.\n\nName: ' + s.name + '\nEmail: ' + s.email + '\nGrade and schools: ' + s.grade + '\n\n' + s.note;
     return {
-      stepAsk: s.step === 'ask', stepForm: s.step === 'form', stepNo: s.step === 'no',
+      stepAsk: s.step === 'ask', stepForm: s.step === 'form', stepNo: s.step === 'no', stepSent: s.step === 'sent',
       yes: () => this.setState({ step: 'form' }), no: () => this.setState({ step: 'no' }),
-      close: () => { this.setState({ step: 'ask' }); if (this.props.onClose) this.props.onClose(); },
-      name: s.name, email: s.email, grade: s.grade, note: s.note,
+      close: () => { this.setState({ step: 'ask', err: '' }); if (this.props.onClose) this.props.onClose(); },
+      name: s.name, email: s.email, grade: s.grade, note: s.note, sending: s.sending, err: s.err,
+      sendLabel: s.sending ? 'Sending…' : 'Send to Razi',
       onName: (e) => this.setState({ name: e.target.value }), onEmail: (e) => this.setState({ email: e.target.value }),
       onGrade: (e) => this.setState({ grade: e.target.value }), onNote: (e) => this.setState({ note: e.target.value }),
-      mailto: 'mailto:razihecker@leagueboundconsulting.com?subject=' + encodeURIComponent('Razi one-on-one package') + '&body=' + encodeURIComponent(body)
+      send: () => {
+        if (!s.name.trim() || !/\S+@\S+\.\S+/.test(s.email)) { this.setState({ err: 'Please add your name and email.' }); return; }
+        this.setState({ sending: true, err: '' });
+        lbSubmit('founder-inquiry', { name: s.name, email: s.email, grade: s.grade, note: s.note },
+          () => this.setState({ step: 'sent', sending: false }),
+          () => this.setState({ sending: false, err: "That didn't go through. Please email Razi at razihecker@leagueboundconsulting.com." }));
+      }
     };
   }
 }
@@ -455,19 +496,35 @@ return Component;
 }, "tpl-AskRazi");
 DC.define("RequestPackage", {"pkg": "10 Schools", "price": "$18,800", "monthly": "6 \u00d7 $3,133"}, function (DCLogic) {
 
+
+function lbSubmit(formName, fields, done, fail) {
+  let live = false;
+  try { live = /leagueboundconsulting\.com|netlify\.app/.test(window.location.hostname); } catch (e) {}
+  if (!live) { done(); return; }
+  let q = {};
+  try { q = Object.fromEntries(new URLSearchParams(window.location.search)); } catch (e) {}
+  const body = new URLSearchParams(Object.assign({ 'form-name': formName, family: q.f || '', page: window.location.href }, fields)).toString();
+  fetch('/packages/applications.html', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body })
+    .then((r) => (r.ok ? done() : fail())).catch(fail);
+}
 class Component extends DCLogic {
-  constructor(p) { super(p); this.state = { step: 'form', name: '', email: '', note: '' }; }
+  constructor(p) { super(p); this.state = { step: 'form', name: '', email: '', note: '', sending: false, err: '' }; }
   renderVals() {
-    const s = this.state, pkg = this.props.pkg ?? '10 Schools', price = this.props.price ?? '$18,800';
-    const body = 'Hi Razi,\n\nI would like to request the ' + pkg + ' package (' + price + ').\n\nName: ' + s.name + '\nEmail: ' + s.email + '\n\n' + s.note;
+    const s = this.state, pkg = this.props.pkg ?? '10 Schools', price = this.props.price ?? '$18,800', monthly = this.props.monthly ?? '6 × $3,133';
     return {
-      pkg, price, monthly: this.props.monthly ?? '6 × $3,133', hasMonthly: (this.props.monthly ?? '6 × $3,133') !== '',
+      pkg, price,
       stepForm: s.step === 'form', stepSent: s.step === 'sent',
-      name: s.name, email: s.email, note: s.note,
+      name: s.name, email: s.email, note: s.note, sending: s.sending, err: s.err,
+      sendLabel: s.sending ? 'Sending…' : 'Send request',
       onName: (e) => this.setState({ name: e.target.value }), onEmail: (e) => this.setState({ email: e.target.value }), onNote: (e) => this.setState({ note: e.target.value }),
-      send: () => this.setState({ step: 'sent' }),
-      close: () => { this.setState({ step: 'form' }); if (this.props.onClose) this.props.onClose(); },
-      mailto: 'mailto:razihecker@leagueboundconsulting.com?subject=' + encodeURIComponent('Package request: ' + pkg) + '&body=' + encodeURIComponent(body)
+      send: () => {
+        if (!s.name.trim() || !/\S+@\S+\.\S+/.test(s.email)) { this.setState({ err: 'Please add your name and email.' }); return; }
+        this.setState({ sending: true, err: '' });
+        lbSubmit('package-request', { package: pkg, price, monthly, name: s.name, email: s.email, note: s.note },
+          () => this.setState({ step: 'sent', sending: false }),
+          () => this.setState({ sending: false, err: "That didn't go through. Please email Razi at razihecker@leagueboundconsulting.com." }));
+      },
+      close: () => { this.setState({ step: 'form', err: '' }); if (this.props.onClose) this.props.onClose(); }
     };
   }
 }
