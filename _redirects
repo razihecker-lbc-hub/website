@@ -1,3 +1,12 @@
+# Private package pages at packages.leagueboundconsulting.com (not linked anywhere, noindex).
+# Files live in /packages; these host rules must stay above the "/" rule below.
+https://packages.leagueboundconsulting.com/               /packages/applications.html   200
+https://packages.leagueboundconsulting.com/applications   /packages/applications.html   200
+https://packages.leagueboundconsulting.com/applications/  /packages/applications.html   200
+https://packages.leagueboundconsulting.com/guidance       /packages/guidance.html       200
+https://packages.leagueboundconsulting.com/guidance/      /packages/guidance.html       200
+https://packages.leagueboundconsulting.com/*              /packages/applications.html   200
+
 # Root serves the main site page without exposing the filename.
 /                /League%20Bound%20Site.dc.html   200
 

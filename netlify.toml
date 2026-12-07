@@ -38,3 +38,9 @@
   for = "/parent-wrapup*"
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
+
+# Private package pages: keep out of search engines (also set via meta tag).
+[[headers]]
+  for = "/packages/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
