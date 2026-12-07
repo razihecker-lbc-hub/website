@@ -2211,6 +2211,14 @@ p  { font-family: var(--font-sans); font-size: var(--type-body-size); line-heigh
               </div>
               <span style="font-size: 14.5px; line-height: 1.6; color: #4A5672; text-wrap: pretty;">Can't find it? Check your spam folder. It will come from <strong style="color: var(--lbc-navy); font-weight: 700;">razi.hecker@leagueboundconsulting.com</strong> or from Calendly on behalf of Razi Hecker.</span>
             </div>
+            <sc-if value="{{ thx.hasVsl }}" hint-placeholder-val="{{ false }}">
+              <div data-thx-vsl style="width: 100%; max-width: 900px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; gap: 14px; margin-top: 18px;">
+                <span style="font-family: var(--font-sans); font-weight: 700; font-size: 11px; letter-spacing: 0.26em; text-transform: uppercase; color: var(--lbc-gold);">Before your call</span>
+                <h2 style="font-family: var(--font-serif); font-size: clamp(28px, 3.6vw, 44px); font-weight: 700; line-height: 1.12; color: #FFFFFF; margin: 0; text-wrap: balance;">A Quick Video From <em style="font-style: italic; color: var(--lbc-gold);">Razi.</em></h2>
+                <p style="margin: 0 0 6px; max-width: 600px; font-size: 16px; line-height: 1.6; color: rgba(254,250,247,0.86); text-wrap: pretty;">Five minutes on how we work and what we will cover together, so your call can go straight to your student.</p>
+                <div style="width: 100%; border-radius: 12px; overflow: hidden; border: 1px solid rgba(202,170,95,0.55); box-shadow: 0 24px 60px rgba(15,26,46,0.5); background: #0B1524;">{{ thx.vslNode }}</div>
+              </div>
+            </sc-if>
           </div>
         </sc-if>
         <sc-if value="{{ ldNotThanks }}" hint-placeholder-val="{{ true }}">
@@ -6113,6 +6121,18 @@ class Component extends DCLogic {
     let tz = '';
     if (ok) { try { const p = new Intl.DateTimeFormat('en-US', { timeZoneName: 'long' }).formatToParts(d).find(x => x.type === 'timeZoneName'); tz = p ? p.value : ''; } catch (e) {} }
     const host = q.get('assigned_to') || '';
+    // Post-booking VSL (unlisted on YouTube). Guidance / Founding Strategy bookings get the
+    // College Guidance video, essay bookings get the College Apps video. Lexi's essay reviews
+    // and paid consults get none, since the video is Razi introducing his free call.
+    const evName = (q.get('event_type_name') || '').toLowerCase();
+    const VSL = { ca: 'W_pw1MxY21w', cg: 'kmHFuWG0-hs' };
+    // Each Calendly event redirects here with ?vsl=ca|cg|none, so no personal details need to
+    // ride in the URL. Falls back to the event name if Calendly ever passes event details.
+    const vq = (q.get('vsl') || '').toLowerCase();
+    const vslKey = ['ca', 'cg', 'none'].indexOf(vq) > -1 ? vq : (/essay/.test(evName) ? 'ca' : 'cg');
+    const vslId = VSL[vslKey];
+    const hasVsl = !!vslId && !/lexi/i.test(host) && !/paid/.test(evName);
+    const vslNode = hasVsl ? this.videoNode('https://www.youtube-nocookie.com/embed/' + vslId + '?rel=0&modestbranding=1&playsinline=1') : null;
     this._thx = {
       title: 'Your Free Consultation Is Confirmed.',
       greeting: first ? 'Thanks for signing up, ' + first : 'Thanks for signing up',
@@ -6120,7 +6140,7 @@ class Component extends DCLogic {
       hasTime: ok, noTime: !ok,
       date: ok ? d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }) : '',
       time: ok ? d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }) : '',
-      tz, hasHost: !!host, host
+      tz, hasHost: !!host, host, hasVsl, vslNode
     };
     return this._thx;
   }
