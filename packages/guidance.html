@@ -109,6 +109,8 @@ html{scroll-behavior:smooth}
     <template data-sc="if" value="{{ customOpen }}" hint-placeholder-val="{{ false }}">
       <div style="margin-top: 18px; position: relative; background: #FFFFFF; padding: 28px 32px 24px; box-shadow: 0 10px 20px rgba(27,42,74,0.3);">
         <span class="pin" style="background: #2FA36B;"></span>
+        <div style="display: flex; flex-wrap: wrap; gap: 24px 36px; align-items: flex-start;">
+        <div style="flex: 1 1 520px;">
         <p style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 26px; font-weight: 700;">Build your own plan</p>
         <p style="margin: 14px 0 8px; font-size: 15.5px; font-weight: 700;">My student is in</p>
         <div style="display: flex; flex-wrap: wrap; gap: 10px;"><template data-sc="for" list="{{ gradeOpts }}" as="o" hint-placeholder-count="3"><button type="button" class="opt" onClick="{{ o.pick }}" style="{{ o.style }}">{{ o.label }}</button></template></div>
@@ -119,16 +121,27 @@ html{scroll-behavior:smooth}
         <p style="margin: 16px 0 8px; font-size: 15.5px; font-weight: 700;">How many SAT sessions do you think you'll need?</p>
         <div style="display: flex; flex-wrap: wrap; gap: 10px;"><template data-sc="for" list="{{ satOpts }}" as="o" hint-placeholder-count="4"><button type="button" class="opt" onClick="{{ o.pick }}" style="{{ o.style }}">{{ o.label }}</button></template></div>
         <p style="margin: 16px 0 8px; font-size: 15.5px; font-weight: 700;">How many applications would you like our help with?</p>
-        <div style="display: flex; flex-wrap: wrap; gap: 10px;"><template data-sc="for" list="{{ caOpts }}" as="o" hint-placeholder-count="4"><button type="button" class="opt" onClick="{{ o.pick }}" style="{{ o.style }}">{{ o.label }}</button></template></div>
-        <template data-sc="if" value="{{ caLocked }}" hint-placeholder-val="{{ false }}"><p style="margin: 8px 0 0; font-size: 14px; font-weight: 600; color: #6B7890;">College applications open from 10th grade on.</p></template>
-        <p style="margin: 16px 0 0; font-size: 14.5px; color: #3B4A66;">Your custom plan shows in the summary below.</p>
+        <template data-sc="if" value="{{ caOpen }}" hint-placeholder-val="{{ true }}"><div style="display: flex; flex-wrap: wrap; gap: 10px;"><template data-sc="for" list="{{ caOpts }}" as="o" hint-placeholder-count="4"><button type="button" class="opt" onClick="{{ o.pick }}" style="{{ o.style }}">{{ o.label }}</button></template></div></template>
+        <template data-sc="if" value="{{ caLocked }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 14.5px; line-height: 1.55; color: #3B4A66; background: #FFFDF5; padding: 10px 14px;">{{ lockedMsg }}</p></template>
+        </div>
+        <div style="flex: 0 1 360px; position: sticky; top: 16px; background: #FFFDF5; border: 2px solid #1B2A4A; padding: 22px 24px 20px; box-sizing: border-box; min-width: 280px;">
+          <p style="margin: 0; font-size: 12px; font-weight: 800; letter-spacing: 0.14em; color: #A68840;">YOUR CUSTOM PLAN</p>
+          <p style="margin: 8px 0 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 44px; font-weight: 700; line-height: 1;">{{ sel.total }}</p>
+          <p style="margin: 6px 0 0; font-size: 15px; font-weight: 700; color: #3B4A66;">about {{ sel.monthly }}/month through June {{ gradYear }}</p>
+          <div style="margin-top: 12px; display: flex; flex-direction: column; gap: 5px;">
+            <template data-sc="for" list="{{ calcLines }}" as="c" hint-placeholder-count="4"><p style="margin: 0; display: flex; justify-content: space-between; gap: 10px; font-size: 14px;"><span>{{ c.l }}</span><span style="font-weight: 700;">{{ c.v }}</span></p></template>
+          </div>
+          <p style="margin: 12px 0 0; background: #DDF0E0; color: #2F6B3A; padding: 6px 10px; font-size: 14px; font-weight: 800;">You save {{ sel.save }}</p>
+          <button type="button" onClick="{{ openReq }}" style="margin-top: 14px; display: block; width: 100%; padding: 14px 16px; border: none; background: #1B2A4A; color: #FFFFFF; border-radius: 4px; font-size: 14.5px; font-weight: 800;">Request my custom plan</button>
+        </div>
+        </div>
       </div>
     </template>
 
     <p class="mk" style="margin: 40px 0 0; font-size: 28px;">Layer on college applications</p>
     <div style="margin-top: 14px; position: relative; background: #FFFFFF; padding: 28px 32px 24px; box-shadow: 0 10px 20px rgba(27,42,74,0.3);">
       <span class="pin" style="background: #2F7DD9;"></span>
-      <p style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 24px; font-weight: 700;">Guidance families get 10% off applications</p>
+      <p style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 24px; font-weight: 700;">{{ caHead }}</p>
       <p style="margin: 8px 0 0; font-size: 15px; line-height: 1.55; color: #3B4A66;">Applications start the end of May {{ caStart }}, and families can add them from 10th grade on. {{ caNote }}</p>
       <div style="margin-top: 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 20px; align-items: stretch;">
         <template data-sc="for" list="{{ caCards }}" as="c" hint-placeholder-count="3">
@@ -274,7 +287,7 @@ class Component extends DCLogic {
     const CA_OFF = 10;                      // guidance families' discount on applications
     const caStart = gradYear - 1;
     const jy = new Date(caStart - 1, 6, 1);
-    const early = now >= jy && now < new Date(caStart, 1, 1) ? 20 : now >= jy && now < new Date(caStart, 3, 1) ? 10 : 0;
+    const early = now < new Date(2027, 1, 1) ? 20 : now < new Date(2027, 3, 1) ? 10 : 0;   // same early sign-up dates as the applications page
     const gOff = GOFF[s.grade] || 0;
     const commit = CA_OFF;
     const caPct = Math.max(CA_OFF, early);
@@ -289,7 +302,7 @@ class Component extends DCLogic {
       pp: { label: 'Guidance + Passion Project', tag: 'Most popular', pin: '#D94848', bg: '#FBDDE4', tilt: 1, freq: 1, pp: 1, sat: 0 },
       sat: { label: 'Guidance + Passion Project + SAT', tag: 'Everything', pin: '#2F7DD9', bg: '#DCEEFA', tilt: -0.8, freq: 1, pp: 1, sat: SAT_PKG }
     };
-    const customPlan = { label: 'Your custom plan', freq: s.freq, pp: s.cpp ? 1 : 0, sat: s.csat };
+    const customPlan = { label: 'Custom plan (' + ['', 'monthly calls', 'calls twice a month', '', 'weekly calls'][s.freq] + (s.cpp ? ', passion project' : '') + (s.csat ? ', ' + s.csat + ' SAT sessions' : '') + ')', freq: s.freq, pp: s.cpp ? 1 : 0, sat: s.csat };
     const guide = (pl) => months * FREQ[pl.freq].mo * (1 - gOff / 100);
     const adds = (pl) => (pl.pp * PP + pl.sat * SAT_RATE) * (1 - OFF);
     const total = (pl) => guide(pl) + adds(pl) + caPrice;
@@ -325,9 +338,9 @@ class Component extends DCLogic {
     const FAQ = [
       { q: 'Do we have to commit to the whole plan?', a: 'No. Every family can start with just the 3-Session Strategy Kickoff and stop there. If you keep going, what you paid for the kickoff is credited in full toward your plan.' },
       { q: 'How much will it cost, all in?', a: 'Guidance is $500 a month from the month you start until June of senior year, with the kickoff included, and less if you start in 9th or 10th grade. Each package shows the full total for your grade and what that works out to per month, and it updates every month so it always matches the time left.' },
-      { q: 'What discounts do guidance families get?', a: 'The kickoff is included, and the earlier you start the more you save on guidance: 10% off if you start in 9th grade and 5% off in 10th. A passion project and SAT prep are 10% off, and college applications are 10% off for guidance families.' },
+      { q: 'What discounts do guidance families get?', a: 'The kickoff is included, and the earlier you start the more you save on guidance: 10% off if you start in 9th grade and 5% off in 10th. A passion project and SAT prep are 10% off, and college applications are 10% off for guidance families, or 20% off if you sign up before February 1.' },
       { q: 'What is a passion project?', a: 'A real, self-started project built around what your student already cares about, so it becomes the centerpiece of their activities, essays and recommendations instead of another club on a list. We work on it one-on-one, once a week for 2 months.' },
-      { q: 'How do college applications fit in?', a: 'Applications start the end of May of junior year. Families can add them to their plan from 10th grade on, for 3 schools, 10 schools or unlimited, and guidance families get 10% off.' }
+      { q: 'How do college applications fit in?', a: 'Applications start the end of May of junior year. Families can add them to their plan from 10th grade on, for 3 schools, 10 schools or unlimited. Guidance families get 10% off, or 20% off before February 1.' }
     ].map((f, i) => ({ q: f.q, a: f.a, open: s.faq === i, sign: s.faq === i ? '−' : '+', toggle: () => this.setState({ faq: s.faq === i ? -1 : i }) }));
     return {
       hasFamily: !!this.family, familyLine: 'the ' + this.family + ' family · ' + s.grade + 'th grade' + (recLabel ? ' · Razi recommends ' + recLabel : ''),
@@ -354,14 +367,22 @@ class Component extends DCLogic {
       customBtnStyle: 'padding: 11px 18px; border: none; background: ' + (s.custom ? '#1B2A4A' : '#DDEFD5') + '; color: ' + (s.custom ? '#FFFFFF' : '#1B2A4A') + '; font-size: 14.5px; font-weight: 800; box-shadow: 0 4px 8px rgba(27,42,74,0.3);',
       freqOpts: [1, 2, 4].map((f) => ({ label: FREQ[f].label + ' · ' + fmt(FREQ[f].mo) + '/mo', style: optStyle(s.freq === f), pick: () => this.setState({ freq: f }) })),
       ppOpts: [true, false].map((v) => ({ label: v ? 'Yes · 2 months of weekly sessions' : 'No', style: optStyle(s.cpp === v), pick: () => this.setState({ cpp: v }) })),
+      caHead: locked ? 'College applications, from 10th grade on' : early > CA_OFF ? 'Sign up before ' + (early === 20 ? 'February 1' : 'April 1') + ' for ' + early + '% off applications' : 'Guidance families get ' + CA_OFF + '% off applications',
+      caOpen: !locked, lockedMsg: "We don't currently guarantee application pricing for 9th graders, since college applications change so much from year to year. Families can add them from 10th grade on.",
+      calcLines: [
+        { l: months + ' months of guidance' + (gOff ? ' (' + gOff + '% off)' : ''), v: fmt(guide(cur)) },
+        cur.pp ? { l: 'Passion project (10% off)', v: fmt(PP * (1 - OFF)) } : null,
+        cur.sat ? { l: cur.sat + ' SAT sessions (10% off)', v: fmt(cur.sat * SAT_RATE * (1 - OFF)) } : null,
+        caFull ? { l: CA[ca].label + ' applications (' + caPct + '% off)', v: fmt(caPrice) } : null
+      ].filter(Boolean),
       gradeOpts: [9, 10, 11].map((g) => ({ label: g + 'th grade', style: optStyle(s.grade === g), pick: () => this.setState({ grade: g }) })),
       caOpts: ['none', '3', '10', 'u'].map((k) => ({ label: k === 'none' ? 'None for now' : CA[k].label, style: optStyle(ca === k) + (locked && k !== 'none' ? ' opacity: 0.45; cursor: default;' : ''), pick: () => { if (!locked || k === 'none') this.setState({ ca: k }); } })),
       satOpts: [0, 8, 16, 24].map((n) => ({ label: n ? n + ' sessions' : 'None', style: optStyle(s.csat === n), pick: () => this.setState({ csat: n }) })),
       ladder: [9, 10, 11].map((g) => ({ text: g + 'th · ' + (GOFF[g] ? GOFF[g] + '% off' : 'full price'), style: 'padding: 6px 11px; font-size: 13.5px; font-weight: 800; background: ' + (g === s.grade ? '#2F6B3A' : '#FFFDF5') + '; color: ' + (g === s.grade ? '#FFFFFF' : '#6B7890') + ';' })),
-      caNote: locked ? "9th graders can't lock in applications yet: they open in 10th grade." : early > CA_OFF ? 'Signing up before ' + (early === 20 ? 'February 1' : 'April 1') + ' gets you our early sign-up discount instead: ' + early + '% off.' : '',
+      caNote: locked ? "We don't currently guarantee application pricing for 9th graders, since college applications change so much from year to year. Families can add them from 10th grade on." : early > CA_OFF ? 'After that, guidance families still get ' + CA_OFF + '% off.' : '',
       caCards: Object.keys(CA).map((k) => {
         const on = k === ca;
-        return { label: CA[k].label, tag: CA[k].tag, pin: CA[k].pin, price: fmt(CA[k].full * (1 - caPct / 100)), full: fmt(CA[k].full),
+        return { label: CA[k].label, tag: CA[k].tag, pin: CA[k].pin, price: fmt(locked ? CA[k].full : CA[k].full * (1 - caPct / 100)), full: locked ? '' : fmt(CA[k].full),
           cta: locked ? 'Opens in 10th grade' : on ? 'Added to your plan ✓' : 'Add to my plan · ' + caPct + '% off',
           pick: () => { if (!locked) this.setState({ ca: k }); },
           style: 'position: relative; text-align: left; color: #1B2A4A; background: ' + CA[k].bg + '; border: ' + (on ? '3px solid #1B2A4A' : '1px solid rgba(0,0,0,0.08)') + '; padding: 20px 22px 18px; box-shadow: 0 8px 16px rgba(27,42,74,' + (on ? '0.4' : '0.22') + '); transform: rotate(' + (on ? 0 : CA[k].tilt) + 'deg) translateY(' + (on ? -5 : 0) + 'px); transition: transform 200ms; opacity: ' + (locked ? 0.6 : 1) + '; cursor: ' + (locked ? 'default' : 'pointer') + ';' };
@@ -384,19 +405,19 @@ return Component;
 DC.define("RequestPackage", {"pkg": "10 Schools", "price": "$18,800", "monthly": "6 \u00d7 $3,133"}, function (DCLogic) {
 
 
-function lbSubmit(formName, fields, done, fail) {
-  let live = false;
-  try { live = /leagueboundconsulting\.com|netlify\.app/.test(window.location.hostname); } catch (e) {}
-  if (!live) { done(); return; }
-  let q = {};
-  try { q = Object.fromEntries(new URLSearchParams(window.location.search)); } catch (e) {}
-  const body = new URLSearchParams(Object.assign({ 'form-name': formName, family: q.f || '', page: window.location.href }, fields)).toString();
-  fetch('/packages/applications.html', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body })
-    .then((r) => (r.ok ? done() : fail())).catch(fail);
-}
 class Component extends DCLogic {
   constructor(p) { super(p); this.state = { step: 'form', name: '', email: '', note: '', sending: false, err: '' }; }
   renderVals() {
+    const lbSubmit = (formName, fields, done, fail) => {
+      let live = false;
+      try { live = /leagueboundconsulting\.com|netlify\.app/.test(window.location.hostname); } catch (e) {}
+      if (!live) { done(); return; }
+      let q = {};
+      try { q = Object.fromEntries(new URLSearchParams(window.location.search)); } catch (e) {}
+      const body = new URLSearchParams(Object.assign({ 'form-name': formName, family: q.f || '', page: window.location.href }, fields)).toString();
+      fetch('/packages/applications.html', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body })
+        .then((r) => (r.ok ? done() : fail())).catch(fail);
+    };
     const s = this.state, pkg = this.props.pkg ?? '10 Schools', price = this.props.price ?? '$18,800', monthly = this.props.monthly ?? '6 × $3,133';
     return {
       pkg, price,

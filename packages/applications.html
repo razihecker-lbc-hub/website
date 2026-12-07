@@ -27,7 +27,6 @@ button:disabled{cursor:not-allowed}
 .side{display:flex;flex-direction:column;align-items:center}
 .side .pol{position:relative}
 @media (max-width:900px){.hero3{grid-template-columns:1fr}.side{display:none}}
-html{scroll-behavior:smooth}
 .cmpm{display:none}
 @media (max-width:700px){.cmpt{display:none!important}.cmpm{display:block}.cl a{font-size:15px!important;gap:7px!important}.cl a>span:first-child{width:22px!important;height:22px!important}.cl2 button{font-size:14px!important}}
 </style>
@@ -102,9 +101,8 @@ html{scroll-behavior:smooth}
           <dc-import name="RequestPackage" pkg="{{ reqPkg }}" price="{{ reqPrice }}" monthly="{{ reqMonthly }}" on-close="{{ closeReq }}" hint-size="470px,560px"></dc-import>
         </div>
       </template>
-      <div id="detail" style="scroll-margin-top: 24px;"></div>
       <template data-sc="if" value="{{ single }}" hint-placeholder-val="{{ true }}">
-        <div style="margin-top: 24px; position: relative; background: #FFFFFF; padding: 36px 40px 34px; box-shadow: 0 12px 26px rgba(27,42,74,0.34); display: flex; flex-wrap: wrap; gap: 26px 48px; align-items: flex-start;">
+        <div id="detailcard" style="margin-top: 24px; position: relative; background: #FFFFFF; padding: 36px 40px 34px; box-shadow: 0 12px 26px rgba(27,42,74,0.34); display: flex; flex-wrap: wrap; gap: 26px 48px; align-items: flex-start;">
           <span class="pin" style="background: #2FA36B;"></span>
           <div style="flex: 1 1 270px;">
             <p style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 32px; font-weight: 700;">{{ sel.label }}</p>
@@ -211,7 +209,7 @@ html{scroll-behavior:smooth}
       <div style="flex: 1 1 420px;">
         <p style="margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #A68840;">The Founder package</p>
         <p style="margin: 8px 0 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 34px; font-weight: 700; line-height: 1.15;">Only want Razi, our founder, on every session and every essay?</p>
-        <p style="margin: 10px 0 0; font-size: 17px; color: #3B4A66;">Fully one-on-one with Razi, for 3 or 10 schools. <strong style="color: #1B2A4A;">Starts at $16,000.</strong></p>
+        <p style="margin: 10px 0 0; font-size: 17px; color: #3B4A66;">Fully one-on-one with Razi, for 3 or 10 schools. <strong style="color: #1B2A4A;">Starts at $16,000.</strong> Early sign-up discounts don't apply.</p>
       </div>
       <div style="position: relative;">
         <template data-sc="if" value="{{ askOpen }}" hint-placeholder-val="{{ false }}">
@@ -348,6 +346,9 @@ class Component extends DCLogic {
     this.state = { plan: this.rec || '10', time: null, compare: false, ask: false, req: false, info: null, twice: false, founder: false, faq: -1, switchNote: false };
   }
   renderVals() {
+    const glide = (id, mode) => { try { const el = document.getElementById(id); if (!el) return; const r = el.getBoundingClientRect(); const vh = window.innerHeight; let to = window.scrollY + r.top - 20; if (mode === 'fit' && r.height < vh - 40) to = window.scrollY + r.bottom - vh + 20; to = Math.max(0, to); const from = window.scrollY, d = to - from, t0 = performance.now(), dur = Math.min(1400, 600 + Math.abs(d) * 0.4); const step = (t) => { const k = Math.min(1, (t - t0) / dur); const e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; window.scrollTo(0, from + d * e); if (k < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); } catch (e) {} };
+    const later = (fn) => setTimeout(fn, 60);
+    const stop = (e) => { try { if (e && e.preventDefault) e.preventDefault(); } catch (x) {} };
     const sim = this.props.simulateDate ?? 'today';
     const now = sim === 'after Feb 1' ? new Date(2027, 1, 15) : sim === 'after Apr 1' ? new Date(2027, 3, 15) : new Date();
     const P = {
@@ -411,7 +412,7 @@ class Component extends DCLogic {
         return {
           label: P[k].label, tag: P[k].tag, pin: P[k].pin, rec: this.rec === k, price: fmt(P[k].full * (1 - t.off)), was: t.off ? fmt(P[k].full) : '',
           style: 'position: relative; text-align: left; color: #1B2A4A; background: ' + P[k].bg + '; border: ' + (on ? '3px solid #1B2A4A' : '1px solid rgba(0,0,0,0.06)') + '; padding: 24px 26px 24px; box-shadow: 0 10px 20px rgba(27,42,74,' + (on ? '0.45' : '0.28') + '); transform: rotate(' + (on ? 0 : P[k].tilt) + 'deg) translateY(' + (on ? -6 : 0) + 'px); transition: transform 200ms;',
-          pick: () => { this.setState({ plan: k, compare: false }); setTimeout(() => { try { const d = document.getElementById('detail'); if (d) d.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {} }, 80); }
+          pick: () => { this.setState({ plan: k, compare: false }); later(() => glide('detailcard', 'fit')); }
         };
       }),
       times: Object.keys(T).map((k) => {
@@ -429,7 +430,7 @@ class Component extends DCLogic {
       twiceFront: !s.twice, twiceBack: s.twice, flipTwice: () => this.setState({ twice: !s.twice }),
       founderFront: !s.founder, founderBack: s.founder, flipFounder: () => this.setState({ founder: !s.founder }), sessionsWord: n,
       handleFront: !infoKey, handleBack: !!infoKey, hinfo: infoKey ? INFO[infoKey] : { title: '', body: '' }, closeInfo: () => this.setState({ info: null }),
-      info_ps: () => this.setState({ info: 'ps' }), info_supp: () => this.setState({ info: 'supp' }), info_act: () => this.setState({ info: 'act' }), info_recs: () => this.setState({ info: 'recs' }), info_int: () => this.setState({ info: 'int' }), info_list: () => this.setState({ info: 'list' }),
+      info_ps: (e) => { stop(e); this.setState({ info: 'ps' }); later(() => glide('handle', 'fit')); }, info_supp: (e) => { stop(e); this.setState({ info: 'supp' }); later(() => glide('handle', 'fit')); }, info_act: (e) => { stop(e); this.setState({ info: 'act' }); later(() => glide('handle', 'fit')); }, info_recs: (e) => { stop(e); this.setState({ info: 'recs' }); later(() => glide('handle', 'fit')); }, info_int: (e) => { stop(e); this.setState({ info: 'int' }); later(() => glide('handle', 'fit')); }, info_list: (e) => { stop(e); this.setState({ info: 'list' }); later(() => glide('handle', 'fit')); },
       goSwitch: () => {
         let live = false;
         try { live = /leagueboundconsulting\.com|netlify\.app/.test(window.location.hostname); } catch (e) {}
@@ -445,7 +446,7 @@ class Component extends DCLogic {
         { q: 'Who is my expert advisor?', a: 'One of our Ivy+ advisors, matched to you and your list. You meet one-on-one twice a week, and Razi reviews every essay along the way.' },
         { q: 'How do the early sign-up discounts work?', a: 'Sign up before February 1 for 20% off any package, or before April 1 for 10% off. After that it is standard pricing.' },
         { q: 'Can we pay monthly?', a: 'Yes. Any package can be split into 6 monthly payments.' },
-        { q: 'What is the Founder package?', a: 'Everything is one-on-one with Razi himself: every session and every essay. It starts at $16,000 for 3 schools and $25,000 for 10 schools.' }
+        { q: 'What is the Founder package?', a: 'Everything is one-on-one with Razi himself: every session and every essay. It starts at $16,000 for 3 schools and $25,000 for 10 schools, and early sign-up discounts do not apply.' }
       ].map((f, i) => ({ q: f.q, a: f.a, open: s.faq === i, sign: s.faq === i ? '−' : '+', toggle: () => this.setState({ faq: s.faq === i ? -1 : i }) })),
       reqOpen: s.req, openReq: () => this.setState({ req: true }), closeReq: () => this.setState({ req: false }),
       reqPkg: sel.label, reqPrice: fmt(price), reqMonthly: '6 × ' + fmt(price / 6),
@@ -459,19 +460,19 @@ return Component;
 DC.define("AskRazi", {}, function (DCLogic) {
 
 
-function lbSubmit(formName, fields, done, fail) {
-  let live = false;
-  try { live = /leagueboundconsulting\.com|netlify\.app/.test(window.location.hostname); } catch (e) {}
-  if (!live) { done(); return; }
-  let q = {};
-  try { q = Object.fromEntries(new URLSearchParams(window.location.search)); } catch (e) {}
-  const body = new URLSearchParams(Object.assign({ 'form-name': formName, family: q.f || '', page: window.location.href }, fields)).toString();
-  fetch('/packages/applications.html', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body })
-    .then((r) => (r.ok ? done() : fail())).catch(fail);
-}
 class Component extends DCLogic {
   constructor(p) { super(p); this.state = { step: 'ask', name: '', email: '', grade: '', note: '', sending: false, err: '' }; }
   renderVals() {
+    const lbSubmit = (formName, fields, done, fail) => {
+      let live = false;
+      try { live = /leagueboundconsulting\.com|netlify\.app/.test(window.location.hostname); } catch (e) {}
+      if (!live) { done(); return; }
+      let q = {};
+      try { q = Object.fromEntries(new URLSearchParams(window.location.search)); } catch (e) {}
+      const body = new URLSearchParams(Object.assign({ 'form-name': formName, family: q.f || '', page: window.location.href }, fields)).toString();
+      fetch('/packages/applications.html', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body })
+        .then((r) => (r.ok ? done() : fail())).catch(fail);
+    };
     const s = this.state;
     return {
       stepAsk: s.step === 'ask', stepForm: s.step === 'form', stepNo: s.step === 'no', stepSent: s.step === 'sent',
@@ -497,19 +498,19 @@ return Component;
 DC.define("RequestPackage", {"pkg": "10 Schools", "price": "$18,800", "monthly": "6 \u00d7 $3,133"}, function (DCLogic) {
 
 
-function lbSubmit(formName, fields, done, fail) {
-  let live = false;
-  try { live = /leagueboundconsulting\.com|netlify\.app/.test(window.location.hostname); } catch (e) {}
-  if (!live) { done(); return; }
-  let q = {};
-  try { q = Object.fromEntries(new URLSearchParams(window.location.search)); } catch (e) {}
-  const body = new URLSearchParams(Object.assign({ 'form-name': formName, family: q.f || '', page: window.location.href }, fields)).toString();
-  fetch('/packages/applications.html', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body })
-    .then((r) => (r.ok ? done() : fail())).catch(fail);
-}
 class Component extends DCLogic {
   constructor(p) { super(p); this.state = { step: 'form', name: '', email: '', note: '', sending: false, err: '' }; }
   renderVals() {
+    const lbSubmit = (formName, fields, done, fail) => {
+      let live = false;
+      try { live = /leagueboundconsulting\.com|netlify\.app/.test(window.location.hostname); } catch (e) {}
+      if (!live) { done(); return; }
+      let q = {};
+      try { q = Object.fromEntries(new URLSearchParams(window.location.search)); } catch (e) {}
+      const body = new URLSearchParams(Object.assign({ 'form-name': formName, family: q.f || '', page: window.location.href }, fields)).toString();
+      fetch('/packages/applications.html', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body })
+        .then((r) => (r.ok ? done() : fail())).catch(fail);
+    };
     const s = this.state, pkg = this.props.pkg ?? '10 Schools', price = this.props.price ?? '$18,800', monthly = this.props.monthly ?? '6 × $3,133';
     return {
       pkg, price,
