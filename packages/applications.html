@@ -28,7 +28,7 @@ button:disabled{cursor:not-allowed}
 .side .pol{position:relative}
 @media (max-width:900px){.hero3{grid-template-columns:1fr}.side{display:none}}
 .cmpm{display:none}
-@media (max-width:700px){.cmpt{display:none!important}.cmpm{display:block}.cl a{font-size:15px!important;gap:7px!important}.cl a>span:first-child{width:22px!important;height:22px!important}.cl2 button{font-size:14px!important}}
+@media (max-width:700px){.pkgcard{text-align:center!important}.cmpt{display:none!important}.cmpm{display:block}.cl a{font-size:15px!important;gap:7px!important}.cl a>span:first-child{width:22px!important;height:22px!important}.cl2 button{font-size:14px!important}}
 </style>
 <style>
 @media (max-width: 899px){
@@ -84,7 +84,7 @@ button:disabled{cursor:not-allowed}
     </div>
     <div style="margin-top: 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px;">
       <template data-sc="for" list="{{ plans }}" as="p" hint-placeholder-count="3">
-        <button type="button" onClick="{{ p.pick }}" style="{{ p.style }}">
+        <button type="button" class="pkgcard" onClick="{{ p.pick }}" style="{{ p.style }}">
           <span class="pin" style="background: {{ p.pin }};"></span>
           <span style="display: block; margin-top: 8px; font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #B23A3A; min-height: 16px;">{{ p.tag }}</span>
           <span style="display: block; margin-top: 6px; font-family: 'Source Serif 4', Georgia, serif; font-size: 34px; font-weight: 700;">{{ p.label }}</span>
@@ -104,11 +104,10 @@ button:disabled{cursor:not-allowed}
       <template data-sc="if" value="{{ single }}" hint-placeholder-val="{{ true }}">
         <div id="detailcard" style="margin-top: 24px; position: relative; background: #FFFFFF; padding: 36px 40px 34px; box-shadow: 0 12px 26px rgba(27,42,74,0.34); display: flex; flex-wrap: wrap; gap: 26px 48px; align-items: flex-start;">
           <span class="pin" style="background: #2FA36B;"></span>
-          <div style="flex: 1 1 270px;">
+          <div style="flex: 1 1 270px; align-self: center; text-align: center; display: flex; flex-direction: column; align-items: center;">
             <p style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 32px; font-weight: 700;">{{ sel.label }}</p>
             <p style="margin: 6px 0 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 58px; font-weight: 700; line-height: 1;">{{ sel.price }}</p>
-            <p style="margin: 8px 0 0; font-size: 15px; font-weight: 600; color: #2F6B3A;">{{ sel.saveLine }}</p>
-            <p style="margin: 4px 0 0; font-size: 14px; color: #3B4A66;">{{ sel.monthlyLine }}</p>
+            <p style="margin: 10px 0 0; font-size: 15px; color: #3B4A66;">{{ sel.monthlyLine }}</p>
             <button type="button" onClick="{{ openReq }}" style="margin-top: 20px; display: block; width: 100%; max-width: 300px; padding: 16px 24px; border: none; background: #1B2A4A; color: #FFFFFF; border-radius: 4px; font-size: 15px; font-weight: 800;">Request this package</button>
           </div>
           <div style="flex: 1.5 1 380px; display: flex; flex-direction: column; gap: 12px;">
@@ -122,7 +121,7 @@ button:disabled{cursor:not-allowed}
         </div>
       </template>
       <template data-sc="if" value="{{ compare }}" hint-placeholder-val="{{ false }}">
-        <div class="cmpt" style="margin-top: 24px; overflow-x: auto; background: #FFFFFF; box-shadow: 0 12px 26px rgba(27,42,74,0.34);">
+        <div id="cmpt" class="cmpt" style="margin-top: 24px; overflow-x: auto; background: #FFFFFF; box-shadow: 0 12px 26px rgba(27,42,74,0.34);">
           <table style="width: 100%; min-width: 760px; border-collapse: collapse;">
             <tr>
               <th style="width: 30%;"></th>
@@ -140,7 +139,7 @@ button:disabled{cursor:not-allowed}
             </template>
           </table>
         </div>
-        <div class="cmpm" style="margin-top: 20px; background: #FFFFFF; box-shadow: 0 12px 26px rgba(27,42,74,0.34);">
+        <div id="cmpm" class="cmpm" style="margin-top: 20px; background: #FFFFFF; box-shadow: 0 12px 26px rgba(27,42,74,0.34);">
           <div style="position: sticky; top: 0; z-index: 2; display: grid; grid-template-columns: 1fr 1fr 1fr; background: #FFFDF5; border-bottom: 2px solid #EEE7DA;">
             <template data-sc="for" list="{{ heads }}" as="h" hint-placeholder-count="3">
               <div style="padding: 12px 6px; text-align: center;"><span style="display: block; font-family: 'Source Serif 4', Georgia, serif; font-size: 16px; font-weight: 700;">{{ h.label }}</span><span style="display: block; margin-top: 2px; font-size: 15px; font-weight: 800;">{{ h.price }}</span><button type="button" onClick="{{ h.request }}" style="margin-top: 6px; padding: 6px 10px; border: none; background: #1B2A4A; color: #FFFFFF; font-size: 12px; font-weight: 700; border-radius: 4px;">Request</button></div>
@@ -252,6 +251,14 @@ button:disabled{cursor:not-allowed}
           <p style="margin: 0; font-size: 16px; line-height: 1.65;">"Amitai from League Bound helped me completely transform my application and get into NYU. … He went through every element of my background and helped me think strategically about how to weave the entire application together to position myself as the strongest candidate for NYU."</p>
           <div style="margin-top: 16px; display: flex; gap: 12px; align-items: center;"><img src="/packages/img/shield-nyu.png" alt="NYU" style="width: 44px; height: 44px; object-fit: contain;"><p style="margin: 0; font-size: 15px; font-weight: 700;">Keith Y. <span style="font-weight: 600; color: #6B7890;">· NYU '31</span></p></div>
         </div>
+        <div style="position: relative; background: #FCE38A; padding: 30px 28px 24px; box-shadow: 0 10px 20px rgba(27,42,74,0.28); transform: rotate(0.5deg);"><span class="pin" style="background: #2F7DD9;"></span>
+          <p style="margin: 0; font-size: 16px; line-height: 1.65;">"Razi was instrumental in helping my son get into his top-choice college. His guidance was realistic and grounded in years of experience, giving us clear expectations and honest benchmarks for where to apply."</p>
+          <div style="margin-top: 16px; display: flex; gap: 12px; align-items: center;"><img src="/packages/img/shield-princeton.svg" alt="Princeton" style="width: 44px; height: 44px; object-fit: contain;"><p style="margin: 0; font-size: 15px; font-weight: 700;">Todd G. <span style="font-weight: 600; color: #6B7890;">· Princeton '31 parent</span></p></div>
+        </div>
+        <div style="position: relative; background: #DDEFD5; padding: 30px 28px 24px; box-shadow: 0 10px 20px rgba(27,42,74,0.28); transform: rotate(-0.5deg);"><span class="pin" style="background: #D94848;"></span>
+          <p style="margin: 0; font-size: 16px; line-height: 1.65;">"Razi is truly exceptional. … With his guidance, I was able to completely transform my personal statement into something I was genuinely proud of. … Thanks to Razi’s mentorship, I was admitted to Columbia University through early decision, my dream school!"</p>
+          <div style="margin-top: 16px; display: flex; gap: 12px; align-items: center;"><img src="/packages/img/shield-columbia.svg" alt="Columbia" style="width: 44px; height: 44px; object-fit: contain;"><p style="margin: 0; font-size: 15px; font-weight: 700;">Katie L. <span style="font-weight: 600; color: #6B7890;">· Columbia '30</span></p></div>
+        </div>
     </div>
 
     <h2 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 36px; font-weight: 700;">Questions families ask</h2>
@@ -285,13 +292,13 @@ button:disabled{cursor:not-allowed}
     <h3 style="margin: 8px 0 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 24px; line-height: 1.2;">Tell Razi a little about you</h3>
     <div style="margin-top: 14px; display: flex; flex-direction: column; gap: 12px;">
       <label style="display: flex; flex-direction: column; gap: 5px; font-size: 13px; font-weight: 600;">Parent or student name<input value="{{ name }}" onChange="{{ onName }}" style="padding: 11px 12px; border: 1px solid rgba(27,42,74,0.25); border-radius: 6px; font-size: 15px; font-family: Inter, Arial, sans-serif;"></label>
-      <label style="display: flex; flex-direction: column; gap: 5px; font-size: 13px; font-weight: 600;">Email<input type="email" value="{{ email }}" onChange="{{ onEmail }}" style="padding: 11px 12px; border: 1px solid rgba(27,42,74,0.25); border-radius: 6px; font-size: 15px; font-family: Inter, Arial, sans-serif;"></label>
+      <label style="display: flex; flex-direction: column; gap: 5px; font-size: 13px; font-weight: 600;">Parent email<input type="email" value="{{ email }}" onChange="{{ onEmail }}" style="padding: 11px 12px; border: 1px solid rgba(27,42,74,0.25); border-radius: 6px; font-size: 15px; font-family: Inter, Arial, sans-serif;"></label>
       <label style="display: flex; flex-direction: column; gap: 5px; font-size: 13px; font-weight: 600;">Student's grade and how many schools<input value="{{ grade }}" onChange="{{ onGrade }}" style="padding: 11px 12px; border: 1px solid rgba(27,42,74,0.25); border-radius: 6px; font-size: 15px; font-family: Inter, Arial, sans-serif;"></label>
-      <label style="display: flex; flex-direction: column; gap: 5px; font-size: 13px; font-weight: 600;">Anything Razi should know<textarea value="{{ note }}" onChange="{{ onNote }}" rows="3" style="padding: 11px 12px; border: 1px solid rgba(27,42,74,0.25); border-radius: 6px; font-size: 15px; font-family: Inter, Arial, sans-serif; resize: vertical;"></textarea></label>
+      <label style="display: flex; flex-direction: column; gap: 5px; font-size: 13px; font-weight: 600;">Anything else Razi should know?<textarea value="{{ note }}" onChange="{{ onNote }}" rows="3" style="padding: 11px 12px; border: 1px solid rgba(27,42,74,0.25); border-radius: 6px; font-size: 15px; font-family: Inter, Arial, sans-serif; resize: vertical;"></textarea></label>
     </div>
     <button type="button" onClick="{{ send }}" disabled="{{ sending }}" style="margin-top: 16px; display: block; width: 100%; text-align: center; padding: 14px; border: none; border-radius: 6px; background: #CAAA5F; color: #1B2A4A; font-size: 15px; font-weight: 700;">{{ sendLabel }}</button>
     <template data-sc="if" value="{{ err }}" hint-placeholder-val="{{ false }}"><p style="margin: 8px 0 0; font-size: 13px; font-weight: 600; color: #B23A3A; text-align: center;">{{ err }}</p></template>
-    <p style="margin: 10px 0 0; font-size: 12.5px; color: #6B7890; text-align: center;">Goes straight to Razi. Or email him directly: <a href="mailto:razihecker@leagueboundconsulting.com" target="_blank" rel="noopener" style="font-weight: 700; color: #1B2A4A;">razihecker@leagueboundconsulting.com</a></p>
+    <p style="margin: 10px 0 0; font-size: 12.5px; color: #6B7890; text-align: center;">Goes straight to Razi, just between you and him.</p>
   </template>
   <template data-sc="if" value="{{ stepSent }}" hint-placeholder-val="{{ false }}">
     <h3 style="margin: 8px 0 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 24px; line-height: 1.2;">Sent to Razi</h3>
@@ -315,8 +322,8 @@ button:disabled{cursor:not-allowed}
     <p style="margin: 8px 0 0; font-size: 14.5px; line-height: 1.55; color: #3B4A66;">Tell us a little about you and Razi will reach out within a day to get you started.</p>
     <div style="margin-top: 14px; display: flex; flex-direction: column; gap: 12px;">
       <label style="display: flex; flex-direction: column; gap: 5px; font-size: 13px; font-weight: 600;">Name<input value="{{ name }}" onChange="{{ onName }}" style="padding: 11px 12px; border: 1px solid rgba(27,42,74,0.25); border-radius: 6px; font-size: 15px; font-family: Inter, Arial, sans-serif;"></label>
-      <label style="display: flex; flex-direction: column; gap: 5px; font-size: 13px; font-weight: 600;">Email<input type="email" value="{{ email }}" onChange="{{ onEmail }}" style="padding: 11px 12px; border: 1px solid rgba(27,42,74,0.25); border-radius: 6px; font-size: 15px; font-family: Inter, Arial, sans-serif;"></label>
-      <label style="display: flex; flex-direction: column; gap: 5px; font-size: 13px; font-weight: 600;">Anything else you'd like us to know?<textarea value="{{ note }}" onChange="{{ onNote }}" rows="3" style="padding: 11px 12px; border: 1px solid rgba(27,42,74,0.25); border-radius: 6px; font-size: 15px; font-family: Inter, Arial, sans-serif; resize: vertical;"></textarea></label>
+      <label style="display: flex; flex-direction: column; gap: 5px; font-size: 13px; font-weight: 600;">Parent email<input type="email" value="{{ email }}" onChange="{{ onEmail }}" style="padding: 11px 12px; border: 1px solid rgba(27,42,74,0.25); border-radius: 6px; font-size: 15px; font-family: Inter, Arial, sans-serif;"></label>
+      <label style="display: flex; flex-direction: column; gap: 5px; font-size: 13px; font-weight: 600;">Anything else Razi should know?<textarea value="{{ note }}" onChange="{{ onNote }}" rows="3" style="padding: 11px 12px; border: 1px solid rgba(27,42,74,0.25); border-radius: 6px; font-size: 15px; font-family: Inter, Arial, sans-serif; resize: vertical;"></textarea></label>
     </div>
     <button type="button" onClick="{{ send }}" disabled="{{ sending }}" style="margin-top: 16px; display: block; width: 100%; text-align: center; padding: 14px; border: none; border-radius: 6px; background: #1B2A4A; color: #FFFFFF; font-size: 15px; font-weight: 700;">{{ sendLabel }}</button>
     <template data-sc="if" value="{{ err }}" hint-placeholder-val="{{ false }}"><p style="margin: 8px 0 0; font-size: 13px; font-weight: 600; color: #B23A3A; text-align: center;">{{ err }}</p></template>
@@ -346,7 +353,7 @@ class Component extends DCLogic {
     this.state = { plan: this.rec || '10', time: null, compare: false, ask: false, req: false, info: null, twice: false, founder: false, faq: -1, switchNote: false };
   }
   renderVals() {
-    const glide = (id, mode) => { try { const el = document.getElementById(id); if (!el) return; const r = el.getBoundingClientRect(); const vh = window.innerHeight; let to = window.scrollY + r.top - 20; if (mode === 'fit' && r.height < vh - 40) to = window.scrollY + r.bottom - vh + 20; to = Math.max(0, to); const from = window.scrollY, d = to - from, t0 = performance.now(), dur = Math.min(1400, 600 + Math.abs(d) * 0.4); const step = (t) => { const k = Math.min(1, (t - t0) / dur); const e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; window.scrollTo(0, from + d * e); if (k < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); } catch (e) {} };
+    const glide = (id, mode) => { try { const el = document.getElementById(id); if (!el) return; const r = el.getBoundingClientRect(); const vh = window.innerHeight; let to = window.scrollY + r.top - 20; if (mode === 'fit' && r.height < vh - 40) to = window.scrollY + r.bottom - vh + 20; if (mode === 'center' && r.height < vh - 40) to = window.scrollY + r.top + r.height / 2 - vh / 2; to = Math.max(0, to); const from = window.scrollY, d = to - from, t0 = performance.now(), dur = Math.min(1400, 600 + Math.abs(d) * 0.4); const step = (t) => { const k = Math.min(1, (t - t0) / dur); const e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; window.scrollTo(0, from + d * e); if (k < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); } catch (e) {} };
     const later = (fn) => setTimeout(fn, 60);
     const stop = (e) => { try { if (e && e.preventDefault) e.preventDefault(); } catch (x) {} };
     const sim = this.props.simulateDate ?? 'today';
@@ -412,7 +419,7 @@ class Component extends DCLogic {
         return {
           label: P[k].label, tag: P[k].tag, pin: P[k].pin, rec: this.rec === k, price: fmt(P[k].full * (1 - t.off)), was: t.off ? fmt(P[k].full) : '',
           style: 'position: relative; text-align: left; color: #1B2A4A; background: ' + P[k].bg + '; border: ' + (on ? '3px solid #1B2A4A' : '1px solid rgba(0,0,0,0.06)') + '; padding: 24px 26px 24px; box-shadow: 0 10px 20px rgba(27,42,74,' + (on ? '0.45' : '0.28') + '); transform: rotate(' + (on ? 0 : P[k].tilt) + 'deg) translateY(' + (on ? -6 : 0) + 'px); transition: transform 200ms;',
-          pick: () => { this.setState({ plan: k, compare: false }); later(() => glide('detailcard', 'fit')); }
+          pick: () => { this.setState({ plan: k, compare: false }); later(() => glide('detailcard', 'center')); }
         };
       }),
       times: Object.keys(T).map((k) => {
@@ -420,7 +427,7 @@ class Component extends DCLogic {
         return { label: T[k].label + (ok ? '' : ' · ended'), disabled: !ok, pick: () => { if (ok) this.setState({ time: k }); },
           style: 'padding: 10px 16px; border: none; background: ' + (!ok ? 'rgba(255,255,255,0.55)' : on ? '#FCE38A' : '#FFFFFF') + '; color: ' + (ok ? '#1B2A4A' : '#8A8F99') + '; text-decoration: ' + (ok ? 'none' : 'line-through') + '; font-size: 14px; font-weight: ' + (on ? 800 : 600) + '; box-shadow: ' + (ok ? '0 4px 8px rgba(27,42,74,0.28)' : 'none') + ';' };
       }),
-      toggleCompare: () => this.setState({ compare: !s.compare }),
+      toggleCompare: () => { const open = !s.compare; this.setState({ compare: open }); if (open) later(() => { const m = document.getElementById('cmpm'); glide(m && m.offsetParent ? 'cmpm' : 'cmpt', 'center'); }); },
       compareLabel: s.compare ? 'Back to one' : 'Compare all three',
       compareStyle: 'margin-left: auto; padding: 11px 18px; border: none; background: ' + (s.compare ? '#1B2A4A' : '#DDEFD5') + '; color: ' + (s.compare ? '#FFFFFF' : '#1B2A4A') + '; font-size: 14px; font-weight: 700; box-shadow: 0 4px 8px rgba(27,42,74,0.3);',
       single: !s.compare, compare: s.compare,
@@ -430,7 +437,7 @@ class Component extends DCLogic {
       twiceFront: !s.twice, twiceBack: s.twice, flipTwice: () => this.setState({ twice: !s.twice }),
       founderFront: !s.founder, founderBack: s.founder, flipFounder: () => this.setState({ founder: !s.founder }), sessionsWord: n,
       handleFront: !infoKey, handleBack: !!infoKey, hinfo: infoKey ? INFO[infoKey] : { title: '', body: '' }, closeInfo: () => this.setState({ info: null }),
-      info_ps: (e) => { stop(e); this.setState({ info: 'ps' }); later(() => glide('handle', 'fit')); }, info_supp: (e) => { stop(e); this.setState({ info: 'supp' }); later(() => glide('handle', 'fit')); }, info_act: (e) => { stop(e); this.setState({ info: 'act' }); later(() => glide('handle', 'fit')); }, info_recs: (e) => { stop(e); this.setState({ info: 'recs' }); later(() => glide('handle', 'fit')); }, info_int: (e) => { stop(e); this.setState({ info: 'int' }); later(() => glide('handle', 'fit')); }, info_list: (e) => { stop(e); this.setState({ info: 'list' }); later(() => glide('handle', 'fit')); },
+      info_ps: (e) => { stop(e); this.setState({ info: 'ps' }); later(() => glide('handle', 'center')); }, info_supp: (e) => { stop(e); this.setState({ info: 'supp' }); later(() => glide('handle', 'center')); }, info_act: (e) => { stop(e); this.setState({ info: 'act' }); later(() => glide('handle', 'center')); }, info_recs: (e) => { stop(e); this.setState({ info: 'recs' }); later(() => glide('handle', 'center')); }, info_int: (e) => { stop(e); this.setState({ info: 'int' }); later(() => glide('handle', 'center')); }, info_list: (e) => { stop(e); this.setState({ info: 'list' }); later(() => glide('handle', 'center')); },
       goSwitch: () => {
         let live = false;
         try { live = /leagueboundconsulting\.com|netlify\.app/.test(window.location.hostname); } catch (e) {}
