@@ -6127,9 +6127,10 @@ class Component extends DCLogic {
     const evName = (q.get('event_type_name') || '').toLowerCase();
     const VSL = { ca: 'W_pw1MxY21w', cg: 'kmHFuWG0-hs' };
     // Each Calendly event redirects here with ?vsl=ca|cg|none, so no personal details need to
-    // ride in the URL. Falls back to the event name if Calendly ever passes event details.
+    // ride in the URL. Falls back to the event name if Calendly ever passes event details;
+    // with neither (e.g. Lexi's bookings), no video shows.
     const vq = (q.get('vsl') || '').toLowerCase();
-    const vslKey = ['ca', 'cg', 'none'].indexOf(vq) > -1 ? vq : (/essay/.test(evName) ? 'ca' : 'cg');
+    const vslKey = ['ca', 'cg', 'none'].indexOf(vq) > -1 ? vq : (!evName ? 'none' : /essay/.test(evName) ? 'ca' : 'cg');
     const vslId = VSL[vslKey];
     const hasVsl = !!vslId && !/lexi/i.test(host) && !/paid/.test(evName);
     const vslNode = hasVsl ? this.videoNode('https://www.youtube-nocookie.com/embed/' + vslId + '?rel=0&modestbranding=1&playsinline=1') : null;
