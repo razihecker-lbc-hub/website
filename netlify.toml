@@ -44,3 +44,40 @@
   for = "/packages/*"
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
+
+# Booklet sign-up pages: keep out of search engines (also set via meta tag).
+[[headers]]
+  for = "/booklets/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/harvard-booklet-signup"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/penn-booklet-signup"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/cornell-booklet-signup"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/uc-booklet-signup"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/stanford-yale-booklet-signup"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+
+[[headers]]
+  for = "/booklet-thank-you"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"

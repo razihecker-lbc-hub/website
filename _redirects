@@ -35,6 +35,20 @@ https://packages.leagueboundconsulting.com/*              /packages/applications
 /parent-wrapup     /parent-wrapup.html   200
 /parent-wrapup/    /parent-wrapup.html   200
 
+# Booklet sign-up pages (not linked anywhere, noindex). Must stay above the catch-all.
+/harvard-booklet-signup         /booklets/harvard.html         200
+/penn-booklet-signup            /booklets/upenn.html           200
+/cornell-booklet-signup         /booklets/cornell.html         200
+/uc-booklet-signup              /booklets/uc.html              200
+/stanford-yale-booklet-signup   /booklets/stanford-yale.html   200
+/booklet-thank-you              /booklets/thank-you.html       200
+/harvard-booklet-signup/        /booklets/harvard.html         200
+/penn-booklet-signup/           /booklets/upenn.html           200
+/cornell-booklet-signup/        /booklets/cornell.html         200
+/uc-booklet-signup/             /booklets/uc.html              200
+/stanford-yale-booklet-signup/  /booklets/stanford-yale.html   200
+/booklet-thank-you/             /booklets/thank-you.html       200
+
 # Missing assets should fail as real 404s, not silently return the HTML page.
 /assets/*        /assets/:splat                   404
 /mlp/*           /mlp/:splat                      404
