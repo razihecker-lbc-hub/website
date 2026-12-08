@@ -229,7 +229,7 @@ html{scroll-behavior:smooth}
 <div style="width: 470px; max-width: 100%; box-sizing: border-box; background: #FFFFFF; color: #1B2A4A; font-family: Inter, Arial, sans-serif; border-radius: 12px; padding: 26px 28px 24px; box-shadow: 0 24px 60px rgba(15,26,46,0.35); border-top: 5px solid #CAAA5F; position: relative; text-align: left;">
   <button type="button" aria-label="Close" onClick="{{ close }}" style="position: absolute; top: 12px; right: 12px; width: 36px; height: 36px; border: none; background: transparent; font-size: 22px; color: #6B7890;">×</button>
   <p style="margin: 0; font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #A68840;">Request your package</p>
-  <h3 style="margin: 8px 0 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 26px; line-height: 1.2;">{{ pkg }} · {{ price }}</h3>
+  <h3 style="margin: 8px 0 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 26px; line-height: 1.2;">{{ heading }}</h3>
   <template data-sc="if" value="{{ stepForm }}" hint-placeholder-val="{{ true }}">
     <p style="margin: 8px 0 0; font-size: 14.5px; line-height: 1.55; color: #3B4A66;">Tell us a little about you and Razi will reach out within a day to get you started.</p>
     <div style="margin-top: 14px; display: flex; flex-direction: column; gap: 12px;">
@@ -402,7 +402,7 @@ class Component extends DCLogic {
 
 return Component;
 }, "tpl-Guidance");
-DC.define("RequestPackage", {"pkg": "10 Schools", "price": "$18,800", "monthly": "6 \u00d7 $3,133"}, function (DCLogic) {
+DC.define("RequestPackage", {"pkg": "10 Schools", "price": "$22,300", "monthly": "6 \u00d7 $3,717"}, function (DCLogic) {
 
 
 class Component extends DCLogic {
@@ -418,9 +418,9 @@ class Component extends DCLogic {
       fetch('/packages/applications.html', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body })
         .then((r) => (r.ok ? done() : fail())).catch(fail);
     };
-    const s = this.state, pkg = this.props.pkg ?? '10 Schools', price = this.props.price ?? '$18,800', monthly = this.props.monthly ?? '6 × $3,133';
+    const s = this.state, pkg = this.props.pkg || 'Your package', price = this.props.price || '', monthly = this.props.monthly || '';
     return {
-      pkg, price,
+      pkg, price, heading: price ? pkg + ' · ' + price : pkg,
       stepForm: s.step === 'form', stepSent: s.step === 'sent',
       name: s.name, email: s.email, note: s.note, sending: s.sending, err: s.err,
       sendLabel: s.sending ? 'Sending…' : 'Send request',
