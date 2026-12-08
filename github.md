@@ -41,3 +41,25 @@ note: upload-thankyou/ holds the thank-you page release. Do not upload support.j
   and must stay above the `/` rule. DNS: CNAME `packages` → `league-bound.netlify.app` in Wix.
 - Personal links: `?f=LastName&p=3|10|u` (applications), `?f=LastName&g=9|10|11&p=g|pp|all&ca=3|10|u` (guidance).
 - A fresh full-site export must keep `packages/` and the host rules.
+
+## Booklet sign-up pages (added Dec 8 2026)
+
+Hand-written static pages in `booklets/` (not a Claude Design export, so a fresh export must keep `booklets/`,
+`assets/booklets/`, `mlp/misc/ji-avatar.jpg` and the booklet rules in `_redirects` / `netlify.toml`).
+
+| URL | File | HubSpot form |
+| --- | --- | --- |
+| /harvard-booklet-signup | booklets/harvard.html | ab04c83c-43ed-4181-949a-5a366c6a603e |
+| /penn-booklet-signup | booklets/upenn.html | 583a7384-5bb3-4015-a9a4-dfea681058dd |
+| /cornell-booklet-signup | booklets/cornell.html | bae0ad50-39b2-419a-b39e-2cf3bc02f09b |
+| /uc-booklet-signup | booklets/uc.html | 795f77e1-0386-447b-bc78-d02ea9a0502e |
+| /stanford-yale-booklet-signup | booklets/stanford-yale.html | 1653bcdd-8728-412b-9595-3ecf84758853 |
+| /booklet-thank-you | booklets/thank-you.html | (none) |
+
+- Not linked anywhere and noindex (meta tag + X-Robots-Tag header). The old go.leagueboundconsulting.com/{harvard,upenn,cornell,uc,stanfordandyale}
+  HubSpot pages 302 to these (HubSpot > Settings > Domains & URLs > URL Redirects); delete a redirect to bring a HubSpot page back.
+- The forms are HubSpot's iframe embed, so HubSpot's booklet emails and the Zapier "<school> form to sales email sequence" Zaps keep working.
+- `booklets/booklet.js` reads budget + grad year on submit, stores a segment in sessionStorage (nothing personal in the URL) and sends
+  everyone to /booklet-thank-you, which shows: seniors (a, b) → essay-review Calendly + CA video; under $2k / 2031+ (d) → course;
+  everyone else (c) → guidance-call Calendly + CG video. Calendly links carry utm_source=booklet and utm_campaign=<school>_booklet.
+- Meta pixel PageView only (same as the HubSpot pages had).
