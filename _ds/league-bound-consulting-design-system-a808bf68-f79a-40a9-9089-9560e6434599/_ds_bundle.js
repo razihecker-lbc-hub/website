@@ -924,7 +924,7 @@ function StatBlock() {
     l: 'Ivy+ Acceptance Rate',
     icon: 'M12 2 L14 9 L22 9 L15.5 13.5 L18 21 L12 16.5 L6 21 L8.5 13.5 L2 9 L10 9 Z'
   }, {
-    n: '200+',
+    n: '1,000+',
     l: 'Students Placed',
     icon: 'M12 11a4 4 0 100-8 4 4 0 000 8zM4 20c0-4 4-6 8-6s8 2 8 6v1H4v-1z'
   }, {
