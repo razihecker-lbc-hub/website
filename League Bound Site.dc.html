@@ -5643,6 +5643,61 @@ const LANDINGS = {
     },
     peopleTitle: 'Who You Would Work With', people: [], peopleCards: false
   },
+  cohort: {
+    // College guidance ad landing page (Meta ad: "now accepting applicants for our
+    // 1-on-1 personalized coaching cohort" / "Free Strategy Call With Ivy League Experts").
+    // One CTA, worded the same everywhere: ctaLabel and offer.cta must match.
+    // GUESS (confirm with Razi): intake month, grade range, and the "limited spots" line.
+    path: '/college-guidance-cohort', label: 'Coaching Cohort',
+    calendly: 'https://calendly.com/leaguebound/guidance-call?background_color=ffffff&text_color=1b2a4a&primary_color=caaa5f',
+    ctaLabel: 'Book a Free Strategy Call',
+    overline: 'Next Intake: January 2027 · Limited Spots',
+    title: 'Our 1-on-1 Coaching Cohort', accent: 'Is Now Accepting Applicants.',
+    lead: 'Each 8th to 11th grader is paired one-on-one with an Ivy League consultant for the year to plan courses, testing, activities, summers, and a passion project, then follow through on it. It starts with a free strategy call with our Ivy League experts.',
+    note: 'Free 30 minute strategy call. Limited spots in the January 2027 intake.',
+    image: 'assets/hero-college-guidance.jpg',
+    photoHero: 'light', wideHero: true, heroSteps: true,
+    stats: true,
+    offer: {
+      overline: 'How to join', title: 'Three steps', accent: 'into the cohort.',
+      lead: 'We keep the cohort small so every student gets real one-on-one time. Here is how a family goes from first call to first session.',
+      cta: 'Book a Free Strategy Call', stepsInline: true,
+      steps: [
+        { n: '1', label: 'Step One', title: 'Free Strategy Call', body: 'A 30 minute call with an Ivy League expert. We look at where your student stands today and what the next year could look like.', outcome: 'You leave with an honest read, whether or not you join.' },
+        { n: '2', label: 'Step Two', title: 'Apply for a Spot', body: 'If the cohort is a fit, we invite your student to apply. Spots are limited so each consultant can give every student real attention.', outcome: 'You know quickly whether there is a place.' },
+        { n: '3', label: 'Step Three', title: 'January Kickoff', body: 'Your student is matched with their consultant and we build the personalized roadmap in the first sessions.', outcome: 'You start the year with a written plan.' }
+      ]
+    },
+    intro: {
+      overline: 'Former Harvard Interviewer · Harvard \'20', title: 'Hi, I\'m Razi.', accent: 'I lead the coaching cohort.',
+      body: 'I graduated from Harvard Magna Cum Laude, my own essay was published in 50 Successful Harvard Application Essays, and I spent years as a Harvard alumni interviewer, reading applications from the other side of the table. In the cohort, every student works one-on-one with a consultant from our Ivy League team, and I stay close to every plan.',
+      photo: 'mlp/team/razi.jpg',
+      chips: ['Former Harvard Alumni Interviewer', '2,000+ Hours of College Consulting', 'Published in 50 Successful Harvard Essays', 'Founder of League Bound']
+    },
+    years: [
+      { label: '9th Grade', text: 'Set the course load and find the first real interest.' },
+      { label: '10th Grade', text: 'Go deeper in fewer activities. Start the project.' },
+      { label: '11th Grade', text: 'Testing, leadership, and the summer that matters most.' },
+      { label: 'Senior Fall', text: 'The application writes itself from what was built.' }
+    ],
+    sectionOverline: 'What is included', sectionTitle: 'What’s in', sectionAccent: 'the Cohort',
+    sectionLead: 'Everything below is one-on-one with your student’s consultant. Nothing is a group class.',
+    items: [
+      { n: '01', title: 'A Dedicated 1-on-1 Consultant', body: 'Your student works with the same consultant from our Ivy League team all year, not a counselor splitting time across hundreds of students.' },
+      { n: '02', title: 'A Personalized Roadmap', body: 'Courses, testing, activities, and summers mapped from now to senior fall, written down, and updated as your student grows, with regular parent check-ins along the way.' },
+      { n: '03', title: 'Passion Project and Activities', body: 'We find where your student’s interests meet and build one project admissions readers remember, plus a mix of activities around it.' },
+      { n: '04', title: 'Summer Programs and Testing', body: 'Which selective programs to apply to and help with those applications, plus a SAT or ACT plan that starts with a diagnostic.' }
+    ],
+    storyVideos: LD_STORY_VIDEOS, storyEarly: true, noReviews: true, noCollections: true, noBooks: true,
+    banner: {
+      overline: 'Why a cohort', title: 'One-on-One,', accent: 'From the Start.',
+      paras: [
+        'Your student’s school has a college guidance counselor. At public schools, that counselor is managing hundreds of students at once. At private schools, the ratio is better, but still around 30 to 1. That means limited time, limited attention, and a process that often begins too late.',
+        'In the League Bound cohort, every student works one-on-one with a dedicated consultant. We are not filling out forms. We are building something: a profile, a set of experiences, and a voice that makes the application feel inevitable by the time it is written.'
+      ]
+    },
+    peopleTitle: 'Who You Would Work With', people: [], peopleCards: false
+  },
   essays: {
     path: '/college-essays', label: 'College Essays',
     calendly: 'https://calendly.com/leaguebound/essay-consult',
@@ -5812,7 +5867,7 @@ class Component extends DCLogic {
 
   componentDidMount() {
     // Real URLs per screen (live site only; inert in previews where the path is a filename).
-    const PATHS = { home: '/', applications: '/college-applications', guidance: '/college-guidance', grad: '/graduate-admissions', team: '/team', blog: '/blog', resources: '/resources', testimonials: '/results', law: '/get-started-law-school', johnlocke: '/john-locke-essay', transfer: '/transfer-essays', summer: '/summer-programs', mba: '/mba-admissions', guidancestart: '/founding-strategy', essays: '/college-essays', essayreview: '/free-essay-review', thanks: '/thank-you-league-bound-consulting' };
+    const PATHS = { home: '/', applications: '/college-applications', guidance: '/college-guidance', grad: '/graduate-admissions', team: '/team', blog: '/blog', resources: '/resources', testimonials: '/results', law: '/get-started-law-school', johnlocke: '/john-locke-essay', transfer: '/transfer-essays', summer: '/summer-programs', mba: '/mba-admissions', guidancestart: '/founding-strategy', cohort: '/college-guidance-cohort', essays: '/college-essays', essayreview: '/free-essay-review', thanks: '/thank-you-league-bound-consulting' };
     this._paths = PATHS;
     requestAnimationFrame(() => this.wireReveal());
     setTimeout(() => this.wireReveal(), 600);
@@ -6601,7 +6656,13 @@ class Component extends DCLogic {
           return;
         }
         // Calendly loads lazily on first click, not on page load.
-        const url = (LANDINGS[this.state.view] && LANDINGS[this.state.view].calendly) || 'https://calendly.com/leaguebound/guidance-call';
+        let url = (LANDINGS[this.state.view] && LANDINGS[this.state.view].calendly) || 'https://calendly.com/leaguebound/guidance-call';
+        // Carry ad UTMs into the booking so HubSpot shows which ad a call came from.
+        try {
+          const q = new URLSearchParams(window.location.search);
+          const utm = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].filter(k => q.get(k)).map(k => k + '=' + encodeURIComponent(q.get(k)));
+          if (utm.length) url += (url.indexOf('?') > -1 ? '&' : '?') + utm.join('&');
+        } catch (err) {}
         const pop = () => { this._calWait = false; window.Calendly.initPopupWidget({ url: url }); };
         if (window.Calendly) { pop(); return; }
         if (this._calWait) return;
