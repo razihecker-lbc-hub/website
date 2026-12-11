@@ -7,28 +7,23 @@
 <title>League Bound · College Applications</title>
 <link rel="icon" href="/assets/logo-lion-gold.png">
 
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&amp;family=Source+Serif+4:opsz,wght@8..60,700&amp;family=Inter:wght@400;500;600;700;800&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&amp;family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
 <style>
-body{margin:0;background:#FFFFFF}
-a{color:#B23A3A}a:hover{color:#1B2A4A}
+body{margin:0;background:#1B2A4A}
+a{color:#1B2A4A}a:hover{color:#8C6C22}
 button{cursor:pointer;font-family:Inter,Arial,sans-serif}
 button:disabled{cursor:not-allowed}
-.cork{background-color:#FFFFFF;background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 35px,#EDF1F6 35px,#EDF1F6 36px)}
-.hl{background:linear-gradient(transparent 12%,#FCE38A 12%,#FCE38A 88%,transparent 88%);padding:0 4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
-.pin{position:absolute;top:-11px;left:50%;margin-left:-42px;width:84px;height:22px;border-radius:0;background:rgba(240,222,150,0.9)!important;box-shadow:none}
-.pol{position:absolute;background:#FFFFFF;padding:7px 7px 26px;box-shadow:0 8px 16px rgba(27,42,74,0.32)}
-.pol img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
-.pol p{margin:5px 0 0;font-family:Caveat,cursive;font-size:19px;line-height:1;text-align:center;color:#1B2A4A}
-.tip{position:relative;display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;margin-left:8px;border-radius:50%;background:#1B2A4A;color:#FFFFFF;font-size:12px;font-weight:800;font-style:normal;cursor:help;vertical-align:2px}
-.tipbox{display:none;position:absolute;left:50%;bottom:30px;transform:translateX(-50%);width:300px;background:#1B2A4A;color:#FFFFFF;padding:14px 16px;font-size:14.5px;font-weight:500;line-height:1.55;text-align:left;box-shadow:0 10px 22px rgba(0,0,0,0.3);z-index:60}
-.tipbox:after{content:'';position:absolute;left:50%;top:100%;margin-left:-7px;border:7px solid transparent;border-top-color:#1B2A4A}
+.tip{position:relative;display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;margin-left:8px;border-radius:50%;border:1.5px solid #6B7890;color:#4A5670;font-size:11px;font-weight:700;font-style:normal;cursor:help;vertical-align:1px}
+.tipbox{display:none;position:absolute;left:50%;bottom:28px;transform:translateX(-50%);width:290px;background:#1B2A4A;color:#FFFFFF;padding:12px 14px;border-radius:6px;font-size:14px;font-weight:500;line-height:1.55;text-align:left;box-shadow:0 10px 24px rgba(0,0,0,0.22);z-index:60}
 .tip:hover .tipbox,.tip:focus .tipbox{display:block}
-.hero3{display:grid;grid-template-columns:176px 1fr 176px;gap:26px;align-items:center}
-.side{display:flex;flex-direction:column;align-items:center}
-.side .pol{position:relative}
-@media (max-width:900px){.hero3{grid-template-columns:1fr}.side{display:none}}
 .cmpm{display:none}
-@media (max-width:700px){.pkgcard{text-align:center!important}.cmpt{display:none!important}.cmpm{display:block}.cl a{font-size:15px!important;gap:7px!important}.cl a>span:first-child{width:22px!important;height:22px!important}.cl2 button{font-size:14px!important}}
+.hl{background:linear-gradient(transparent 14%,#FCE38A 14%,#FCE38A 88%,transparent 88%);padding:0 4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.ruled{background-color:#FFFFFF;background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 35px,#F0F3F7 35px,#F0F3F7 36px)}
+.pol{margin:0;background:#FFFFFF;padding:8px 8px 6px;box-shadow:0 6px 16px rgba(27,42,74,0.18)}
+.pol img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.pol figcaption{margin:6px 0 0;font-family:Caveat,cursive;font-size:21px;line-height:1.1;text-align:center;color:#1B2A4A}
+@media (max-width:700px){.stats{flex-wrap:nowrap!important}.stats>div{flex:1 1 0!important;padding:0 10px!important}.stats>div:first-child{padding-left:0!important}.stats>div>p:first-child{font-size:26px!important;flex-wrap:wrap;gap:4px!important}}
+@media (max-width:760px){.cmpt{display:none!important}.cmpm{display:block}.hero{padding:40px 20px 36px!important}.sec{padding-left:20px!important;padding-right:20px!important}.band{padding:30px 22px!important}}
 </style>
 <style>
 @media (max-width: 899px){
@@ -57,158 +52,189 @@ button:disabled{cursor:not-allowed}
 <div id="app"></div>
 <template id="tpl-Applications">
 
-<div class="cork" style="font-family: Inter, Arial, sans-serif; color: #1B2A4A; padding: 32px 18px 0;">
-  <div style="max-width: 1300px; margin: 0 auto;">
-    <div style="display: flex; justify-content: flex-end; margin: -10px 0 18px;">
-      <button type="button" onClick="{{ goSwitch }}" style="position: relative; border: none; background: #FFFFFF; color: #1B2A4A; padding: 12px 18px 11px; font-size: 15px; font-weight: 700; box-shadow: 0 6px 12px rgba(27,42,74,0.28); transform: rotate(1.5deg);"><span class="pin" style="background: #2FA36B; top: -11px;"></span>Student in 9th to 11th grade? <span style="font-weight: 800; text-decoration: underline; text-underline-offset: 4px;">Check out our college guidance →</span></button>
+<div style="font-family: Inter, Arial, sans-serif; color: #1B2A4A; background: #FFFFFF;">
+
+  <div style="border-bottom: 1px solid #E4E0D6;">
+    <div style="max-width: 1200px; margin: 0 auto; padding: 18px 32px; display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between;">
+      <p style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 22px; font-weight: 700; letter-spacing: 0.01em;">League Bound</p>
+      <button type="button" onClick="{{ goSwitch }}" style="border: none; background: transparent; padding: 8px 0; color: #4A5670; font-size: 14px; font-weight: 500;">Student in 9th to 11th grade? <span style="color: #1B2A4A; font-weight: 700; text-decoration: underline; text-underline-offset: 4px;">See college guidance</span></button>
     </div>
-    <template data-sc="if" value="{{ switchNote }}" hint-placeholder-val="{{ false }}"><p style="margin: -6px 0 14px; text-align: right;"><span style="display: inline-block; background: #1B2A4A; color: #FFFFFF; padding: 6px 12px; font-size: 13px; font-weight: 700;">On the live site this opens {{ switchPath }}</span></p></template>
-    <div class="hero3">
-      <div class="side"><div class="pol" style="position: relative; display: block; width: 158px; margin-top: 6px; transform: rotate(-5deg);"><span class="pin" style="background: #F2C230; top: -11px;"></span><img src="/packages/img/harvard.jpg" alt="Harvard"><p>Harvard</p></div><div class="pol" style="position: relative; display: block; width: 158px; margin-top: 18px; transform: rotate(3deg);"><span class="pin" style="background: #2F7DD9; top: -11px;"></span><img src="/packages/img/yale.jpg" alt="Yale"><p>Yale</p></div></div>
-      <div style="position: relative; background: #FFFFFF; padding: 34px 38px 30px; box-shadow: 0 10px 22px rgba(27,42,74,0.3); transform: rotate(-0.6deg);">
-        <span class="pin" style="background: #D94848;"></span>
-        <p style="margin: 6px 0 0; font-size: 12px; font-weight: 700; letter-spacing: 0.2em; color: #A68840;">LEAGUE BOUND · COLLEGE APPLICATIONS</p>
-        <h1 style="margin: 12px 0 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 46px; line-height: 1.08; font-weight: 700;">Pick your package. <span class="hl">We'll handle everything else.</span></h1>
-        <template data-sc="if" value="{{ hasFamily }}" hint-placeholder-val="{{ false }}"><p style="margin: 14px 0 0; display: inline-block; background: #FCE38A; padding: 10px 16px; font-size: 16px; font-weight: 700; transform: rotate(-1deg);">Prepared for {{ familyLine }}</p></template>
-          <div class="cl" style="margin-top: 18px; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(3, auto); grid-auto-flow: column; gap: 2px 18px;"><a href="#handle" onClick="{{ info_ps }}" style="display: flex; gap: 10px; align-items: center; padding: 6px 0; font-size: 18px; font-weight: 700; color: #1B2A4A; text-decoration: none;"><span style="flex: 0 0 auto; width: 26px; height: 26px; border-radius: 50%; background: #2F6B3A; display: flex; align-items: center; justify-content: center;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"></path></svg></span><span style="text-decoration: underline; text-decoration-color: rgba(27,42,74,0.25); text-underline-offset: 5px;">Personal statement</span></a><a href="#handle" onClick="{{ info_supp }}" style="display: flex; gap: 10px; align-items: center; padding: 6px 0; font-size: 18px; font-weight: 700; color: #1B2A4A; text-decoration: none;"><span style="flex: 0 0 auto; width: 26px; height: 26px; border-radius: 50%; background: #2F6B3A; display: flex; align-items: center; justify-content: center;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"></path></svg></span><span style="text-decoration: underline; text-decoration-color: rgba(27,42,74,0.25); text-underline-offset: 5px;">Supplementals</span></a><a href="#handle" onClick="{{ info_act }}" style="display: flex; gap: 10px; align-items: center; padding: 6px 0; font-size: 18px; font-weight: 700; color: #1B2A4A; text-decoration: none;"><span style="flex: 0 0 auto; width: 26px; height: 26px; border-radius: 50%; background: #2F6B3A; display: flex; align-items: center; justify-content: center;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"></path></svg></span><span style="text-decoration: underline; text-decoration-color: rgba(27,42,74,0.25); text-underline-offset: 5px;">Activities list</span></a><a href="#handle" onClick="{{ info_recs }}" style="display: flex; gap: 10px; align-items: center; padding: 6px 0; font-size: 18px; font-weight: 700; color: #1B2A4A; text-decoration: none;"><span style="flex: 0 0 auto; width: 26px; height: 26px; border-radius: 50%; background: #2F6B3A; display: flex; align-items: center; justify-content: center;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"></path></svg></span><span style="text-decoration: underline; text-decoration-color: rgba(27,42,74,0.25); text-underline-offset: 5px;">Rec letters + brag sheets</span></a><a href="#handle" onClick="{{ info_int }}" style="display: flex; gap: 10px; align-items: center; padding: 6px 0; font-size: 18px; font-weight: 700; color: #1B2A4A; text-decoration: none;"><span style="flex: 0 0 auto; width: 26px; height: 26px; border-radius: 50%; background: #2F6B3A; display: flex; align-items: center; justify-content: center;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"></path></svg></span><span style="text-decoration: underline; text-decoration-color: rgba(27,42,74,0.25); text-underline-offset: 5px;">Interview prep</span></a><a href="#handle" onClick="{{ info_list }}" style="display: flex; gap: 10px; align-items: center; padding: 6px 0; font-size: 18px; font-weight: 700; color: #1B2A4A; text-decoration: none;"><span style="flex: 0 0 auto; width: 26px; height: 26px; border-radius: 50%; background: #2F6B3A; display: flex; align-items: center; justify-content: center;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"></path></svg></span><span style="text-decoration: underline; text-decoration-color: rgba(27,42,74,0.25); text-underline-offset: 5px;">School list + ED</span></a></div>
+  </div>
+  <template data-sc="if" value="{{ switchNote }}" hint-placeholder-val="{{ false }}"><p style="margin: 10px auto 0; max-width: 1200px; padding: 0 32px; text-align: right; font-size: 13px; font-weight: 600; color: #4A5670;">On the live site this opens {{ switchPath }}</p></template>
+
+  <div class="ruled">
+  <div class="hero" style="max-width: 1200px; margin: 0 auto; padding: 64px 32px 56px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center;">
+    <div style="flex: 1.25 1 460px; min-width: 0;">
+      <p style="margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.18em; color: #8C6C22;">COLLEGE APPLICATIONS</p>
+      <h1 style="margin: 14px 0 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 52px; line-height: 1.08; font-weight: 700; letter-spacing: -0.01em;">Pick your package.<br><span class="hl">We'll handle everything else.</span></h1>
+      <template data-sc="if" value="{{ hasFamily }}" hint-placeholder-val="{{ false }}">
+        <p style="margin: 22px 0 0; display: inline-flex; gap: 10px; align-items: center; padding: 9px 16px; border: 1px solid #E8D59A; border-radius: 999px; background: #FDF5DC; font-size: 14px; font-weight: 600; color: #1B2A4A;"><span style="width: 7px; height: 7px; border-radius: 50%; background: #8C6C22;"></span>Prepared for {{ familyLine }}</p>
+      </template>
+      <div style="margin-top: 28px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 24px; max-width: 520px;">
+        <template data-sc="for" list="{{ heroItems }}" as="h" hint-placeholder-count="6">
+          <a href="#handle" onClick="{{ h.go }}" style="display: flex; gap: 10px; align-items: center; padding: 8px 0; font-size: 16px; font-weight: 600; color: #1B2A4A; text-decoration: none; border-bottom: 1px solid #EEEBE3;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2F6B3A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: 0 0 auto;"><path d="M5 12l5 5L19 7"></path></svg>{{ h.label }}</a>
+        </template>
       </div>
-      <div class="side"><div class="pol" style="position: relative; display: block; width: 158px; margin-top: 14px; transform: rotate(5deg);"><span class="pin" style="background: #2FA36B; top: -11px;"></span><img src="/packages/img/princeton.jpg" alt="Princeton"><p>Princeton</p></div><div class="pol" style="position: relative; display: block; width: 158px; margin-top: 18px; transform: rotate(-3deg);"><span class="pin" style="background: #D94848; top: -11px;"></span><img src="/packages/img/mit.jpg" alt="MIT"><p>MIT</p></div></div>
+      <div class="stats" style="margin-top: 28px; display: flex; flex-wrap: wrap; gap: 14px 0; max-width: 560px; padding-top: 22px; border-top: 1px solid #E4E0D6;">
+        <div style="flex: 1 1 150px; padding-right: 20px;"><p style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 34px; font-weight: 700; line-height: 1;">92%</p><p style="margin: 6px 0 0; font-size: 13px; font-weight: 600; color: #4A5670;">placed into Ivy+</p></div>
+        <div style="flex: 1 1 150px; padding: 0 20px; border-left: 1px solid #E4E0D6;"><p style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 34px; font-weight: 700; line-height: 1;">1,000+</p><p style="margin: 6px 0 0; font-size: 13px; font-weight: 600; color: #4A5670;">students placed</p></div>
+        <div style="flex: 1 1 150px; padding-left: 20px; border-left: 1px solid #E4E0D6;"><p style="margin: 0; display: flex; gap: 8px; align-items: center; font-family: 'Source Serif 4', Georgia, serif; font-size: 34px; font-weight: 700; line-height: 1;">5.0<span role="img" aria-label="5 stars" style="display: inline-flex; gap: 1px;"><svg width="15" height="15" viewBox="0 0 24 24" fill="#C99A2E" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"></path></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="#C99A2E" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"></path></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="#C99A2E" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"></path></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="#C99A2E" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"></path></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="#C99A2E" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"></path></svg></span></p><p style="margin: 6px 0 0; font-size: 13px; font-weight: 600; color: #4A5670;">average rating</p></div>
+      </div>
     </div>
+    <div style="flex: 1 1 340px; min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 20px; padding: 8px;">
+      <figure class="pol" style="transform: rotate(-2deg);"><img src="/packages/img/harvard.jpg" alt="Harvard"><figcaption>Harvard</figcaption></figure>
+      <figure class="pol" style="transform: rotate(1.5deg);"><img src="/packages/img/princeton.jpg" alt="Princeton"><figcaption>Princeton</figcaption></figure>
+      <figure class="pol" style="transform: rotate(1.5deg);"><img src="/packages/img/yale.jpg" alt="Yale"><figcaption>Yale</figcaption></figure>
+      <figure class="pol" style="transform: rotate(-1.5deg);"><img src="/packages/img/mit.jpg" alt="MIT"><figcaption>MIT</figcaption></figure>
+    </div>
+  </div>
+  </div>
 
-    <h2 style="margin: 28px 0 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 36px; font-weight: 700;">Pick your package</h2>
-    <div style="margin-top: 14px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
-      <template data-sc="for" list="{{ times }}" as="t" hint-placeholder-count="3">
-        <button type="button" onClick="{{ t.pick }}" disabled="{{ t.disabled }}" style="{{ t.style }}">{{ t.label }}</button>
-      </template>
-      <button type="button" onClick="{{ toggleCompare }}" style="{{ compareStyle }}">{{ compareLabel }}</button>
-    </div>
-    <div style="margin-top: 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px;">
-      <template data-sc="for" list="{{ plans }}" as="p" hint-placeholder-count="3">
-        <button type="button" class="pkgcard" onClick="{{ p.pick }}" style="{{ p.style }}">
-          <span class="pin" style="background: {{ p.pin }};"></span>
-          <span style="display: block; margin-top: 8px; font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #B23A3A; min-height: 16px;">{{ p.tag }}</span>
-          <span style="display: block; margin-top: 6px; font-family: 'Source Serif 4', Georgia, serif; font-size: 34px; font-weight: 700;">{{ p.label }}</span>
-          <span style="display: block; margin-top: 8px; font-family: 'Source Serif 4', Georgia, serif; font-size: 42px; font-weight: 700; line-height: 1;">{{ p.price }}</span>
-          <span style="display: block; margin-top: 6px; font-size: 15px; color: #6B7890; min-height: 18px; text-decoration: line-through;">{{ p.was }}</span>
-          <template data-sc="if" value="{{ p.rec }}" hint-placeholder-val="{{ false }}"><span style="display: inline-block; margin-top: 10px; background: #1B2A4A; color: #FFFFFF; padding: 5px 10px; font-size: 12px; font-weight: 700; letter-spacing: 0.06em;">RAZI RECOMMENDS</span></template>
-        </button>
-      </template>
-    </div>
+  <div style="background: #F5F0E6; border-top: 1px solid #E4E0D6; border-bottom: 1px solid #E4E0D6;">
+    <div class="sec" style="max-width: 1200px; margin: 0 auto; padding: 56px 32px 64px;">
+      <div style="display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: flex-end; justify-content: space-between;">
+        <div>
+          <p style="margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.18em; color: #8C6C22;">PACKAGES</p>
+          <h2 style="margin: 10px 0 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 36px; font-weight: 700;">Choose how many schools</h2>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
+          <div role="group" aria-label="Sign-up timing" style="display: inline-flex; flex-wrap: wrap; padding: 4px; background: #FFFFFF; border: 1px solid #DDD8CC; border-radius: 8px;">
+            <template data-sc="for" list="{{ times }}" as="t" hint-placeholder-count="3">
+              <button type="button" onClick="{{ t.pick }}" disabled="{{ t.disabled }}" style="{{ t.style }}">{{ t.label }}</button>
+            </template>
+          </div>
+          <button type="button" onClick="{{ toggleCompare }}" style="{{ compareStyle }}">{{ compareLabel }}</button>
+        </div>
+      </div>
 
-    <div style="position: relative;">
-      <template data-sc="if" value="{{ reqOpen }}" hint-placeholder-val="{{ false }}">
-        <div class="popwrap" style="position: absolute; top: 18px; left: 50%; margin-left: -235px; z-index: 40;">
-          <dc-import name="RequestPackage" pkg="{{ reqPkg }}" price="{{ reqPrice }}" monthly="{{ reqMonthly }}" on-close="{{ closeReq }}" hint-size="470px,560px"></dc-import>
-        </div>
-      </template>
-      <template data-sc="if" value="{{ single }}" hint-placeholder-val="{{ true }}">
-        <div id="detailcard" style="margin-top: 24px; position: relative; background: #FFFFFF; padding: 36px 40px 34px; box-shadow: 0 12px 26px rgba(27,42,74,0.34); display: flex; flex-wrap: wrap; gap: 26px 48px; align-items: flex-start;">
-          <span class="pin" style="background: #2FA36B;"></span>
-          <div style="flex: 1 1 270px; align-self: center; text-align: center; display: flex; flex-direction: column; align-items: center;">
-            <p style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 32px; font-weight: 700;">{{ sel.label }}</p>
-            <p style="margin: 6px 0 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 58px; font-weight: 700; line-height: 1;">{{ sel.price }}</p>
-            <p style="margin: 10px 0 0; font-size: 15px; color: #3B4A66;">{{ sel.monthlyLine }}</p>
-            <button type="button" onClick="{{ openReq }}" style="margin-top: 20px; display: block; width: 100%; max-width: 300px; padding: 16px 24px; border: none; background: #1B2A4A; color: #FFFFFF; border-radius: 4px; font-size: 15px; font-weight: 800;">Request this package</button>
+      <div style="margin-top: 28px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px;">
+        <template data-sc="for" list="{{ plans }}" as="p" hint-placeholder-count="3">
+          <button type="button" onClick="{{ p.pick }}" style="{{ p.style }}">
+            <span style="display: flex; justify-content: space-between; align-items: center; gap: 10px; min-height: 24px;">
+              <span style="font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #8C6C22;">{{ p.tag }}</span>
+              <template data-sc="if" value="{{ p.rec }}" hint-placeholder-val="{{ false }}"><span style="padding: 4px 9px; border-radius: 4px; background: #1B2A4A; color: #FFFFFF; font-size: 11px; font-weight: 700; letter-spacing: 0.08em;">RAZI RECOMMENDS</span></template>
+            </span>
+            <span style="display: block; margin-top: 10px; font-family: 'Source Serif 4', Georgia, serif; font-size: 28px; font-weight: 700;">{{ p.label }}</span>
+            <span style="display: flex; gap: 10px; align-items: baseline; margin-top: 14px;">
+              <span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 40px; font-weight: 700; line-height: 1;">{{ p.price }}</span>
+              <span style="font-size: 15px; color: #6B7890; text-decoration: line-through;">{{ p.was }}</span>
+            </span>
+            <span style="display: block; margin-top: 8px; font-size: 14px; color: #4A5670;">{{ p.monthly }}</span>
+            <span style="display: block; margin-top: 18px; padding-top: 16px; border-top: 1px solid #EEEBE3; font-size: 14px; font-weight: 600; color: #4A5670;">{{ p.summary }}</span>
+          </button>
+        </template>
+      </div>
+
+      <div style="position: relative;">
+        <template data-sc="if" value="{{ reqOpen }}" hint-placeholder-val="{{ false }}">
+          <div class="popwrap" style="position: absolute; top: 18px; left: 50%; margin-left: -235px; z-index: 40;">
+            <dc-import name="RequestPackage" pkg="{{ reqPkg }}" price="{{ reqPrice }}" monthly="{{ reqMonthly }}" on-close="{{ closeReq }}" hint-size="470px,560px"></dc-import>
           </div>
-          <div style="flex: 1.5 1 380px; display: flex; flex-direction: column; gap: 12px;">
-            <template data-sc="for" list="{{ sel.items }}" as="i" hint-placeholder-count="7">
-              <div style="display: flex; gap: 12px; align-items: flex-start; font-size: 17px; line-height: 1.45;">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2F6B3A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: 0 0 auto; margin-top: 1px;"><path d="M5 12l5 5L19 7"></path></svg>
-                <span><strong>{{ i.b }}</strong>{{ i.t }}<template data-sc="if" value="{{ i.tip }}" hint-placeholder-val="{{ false }}"><span class="tip" tabindex="0">i<span class="tipbox">{{ i.tip }}</span></span></template></span>
-              </div>
-            </template>
-          </div>
-        </div>
-      </template>
-      <template data-sc="if" value="{{ compare }}" hint-placeholder-val="{{ false }}">
-        <div id="cmpt" class="cmpt" style="margin-top: 24px; overflow-x: auto; background: #FFFFFF; box-shadow: 0 12px 26px rgba(27,42,74,0.34);">
-          <table style="width: 100%; min-width: 760px; border-collapse: collapse;">
-            <tr>
-              <th style="width: 30%;"></th>
-              <template data-sc="for" list="{{ heads }}" as="h" hint-placeholder-count="3">
-                <th style="{{ h.style }}"><span style="display: block; font-family: 'Source Serif 4', Georgia, serif; font-size: 24px;">{{ h.label }}</span><span style="display: block; margin-top: 4px; font-family: 'Source Serif 4', Georgia, serif; font-size: 30px;">{{ h.price }}</span><button type="button" onClick="{{ h.request }}" style="margin-top: 10px; padding: 9px 16px; border: none; background: #1B2A4A; color: #FFFFFF; font-size: 13px; font-weight: 700; border-radius: 4px;">Request</button></th>
-              </template>
-            </tr>
-            <template data-sc="for" list="{{ rows }}" as="r" hint-placeholder-count="9">
-              <tr style="border-top: 1px solid #EEE7DA;">
-                <td style="padding: 15px 24px; font-size: 15px; font-weight: {{ r.w }}; color: #3B4A66;">{{ r.k }}</td>
-                <td style="padding: 15px; text-align: center; font-size: 15px; font-weight: 700; color: {{ r.c0 }};">{{ r.a }}</td>
-                <td style="padding: 15px; text-align: center; font-size: 15px; font-weight: 700; color: {{ r.c1 }};">{{ r.b }}</td>
-                <td style="padding: 15px; text-align: center; font-size: 15px; font-weight: 700; color: {{ r.c2 }};">{{ r.c }}</td>
-              </tr>
-            </template>
-          </table>
-        </div>
-        <div id="cmpm" class="cmpm" style="margin-top: 20px; background: #FFFFFF; box-shadow: 0 12px 26px rgba(27,42,74,0.34);">
-          <div style="position: sticky; top: 0; z-index: 2; display: grid; grid-template-columns: 1fr 1fr 1fr; background: #FFFDF5; border-bottom: 2px solid #EEE7DA;">
-            <template data-sc="for" list="{{ heads }}" as="h" hint-placeholder-count="3">
-              <div style="padding: 12px 6px; text-align: center;"><span style="display: block; font-family: 'Source Serif 4', Georgia, serif; font-size: 16px; font-weight: 700;">{{ h.label }}</span><span style="display: block; margin-top: 2px; font-size: 15px; font-weight: 800;">{{ h.price }}</span><button type="button" onClick="{{ h.request }}" style="margin-top: 6px; padding: 6px 10px; border: none; background: #1B2A4A; color: #FFFFFF; font-size: 12px; font-weight: 700; border-radius: 4px;">Request</button></div>
-            </template>
-          </div>
-          <template data-sc="for" list="{{ rows }}" as="r" hint-placeholder-count="9">
-            <div style="padding: 10px 10px 12px; border-top: 1px solid #EEE7DA;">
-              <p style="margin: 0 0 6px; font-size: 13px; font-weight: 700; color: #6B7890;">{{ r.k }}</p>
-              <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; text-align: center;">
-                <span style="font-size: 13.5px; font-weight: 700; color: {{ r.c0 }};">{{ r.a }}</span><span style="font-size: 13.5px; font-weight: 700; color: {{ r.c1 }};">{{ r.b }}</span><span style="font-size: 13.5px; font-weight: 700; color: {{ r.c2 }};">{{ r.c }}</span>
-              </div>
+        </template>
+        <template data-sc="if" value="{{ single }}" hint-placeholder-val="{{ true }}">
+          <div id="detailcard" style="margin-top: 20px; background: #FFFFFF; border: 1px solid #DDD8CC; border-radius: 10px; box-shadow: 0 1px 2px rgba(27,42,74,0.05), 0 12px 32px rgba(27,42,74,0.07); display: flex; flex-wrap: wrap; overflow: hidden;">
+            <div style="flex: 1 1 300px; padding: 40px 36px; background: #FBF8F1; border-right: 1px solid #EEEBE3; display: flex; flex-direction: column; justify-content: center;">
+              <p style="margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.16em; color: #8C6C22;">YOUR PACKAGE</p>
+              <p style="margin: 10px 0 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 30px; font-weight: 700;">{{ sel.label }}</p>
+              <p style="margin: 8px 0 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 54px; font-weight: 700; line-height: 1;">{{ sel.price }}</p>
+              <p style="margin: 10px 0 0; font-size: 15px; color: #4A5670;">{{ sel.monthlyLine }}</p>
+              <p style="margin: 4px 0 0; font-size: 14px; font-weight: 600; color: #2F6B3A;">{{ sel.saveLine }}</p>
+              <button type="button" onClick="{{ openReq }}" style="margin-top: 22px; width: 100%; max-width: 320px; padding: 16px 24px; border: none; background: #1B2A4A; color: #FFFFFF; border-radius: 6px; font-size: 15px; font-weight: 700;">Request this package</button>
+              <p style="margin: 10px 0 0; font-size: 13px; color: #6B7890;">No payment today. We'll send a secure link.</p>
             </div>
-          </template>
-        </div>
-      </template>
+            <div style="flex: 1.6 1 400px; padding: 36px 40px; display: flex; flex-direction: column;">
+              <p style="margin: 0 0 6px; font-size: 12px; font-weight: 700; letter-spacing: 0.16em; color: #6B7890;">WHAT'S INCLUDED</p>
+              <template data-sc="for" list="{{ sel.items }}" as="i" hint-placeholder-count="10">
+                <div style="display: flex; gap: 12px; align-items: flex-start; padding: 11px 0; border-bottom: 1px solid #F0EDE6; font-size: 16px; line-height: 1.45;">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2F6B3A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: 0 0 auto; margin-top: 2px;"><path d="M5 12l5 5L19 7"></path></svg>
+                  <span><strong style="font-weight: 600;">{{ i.b }}</strong><span style="color: #4A5670;">{{ i.t }}</span><template data-sc="if" value="{{ i.tip }}" hint-placeholder-val="{{ false }}"><span class="tip" tabindex="0">i<span class="tipbox">{{ i.tip }}</span></span></template></span>
+                </div>
+              </template>
+            </div>
+          </div>
+        </template>
+        <template data-sc="if" value="{{ compare }}" hint-placeholder-val="{{ false }}">
+          <div id="cmpt" class="cmpt" style="margin-top: 20px; overflow-x: auto; background: #FFFFFF; border: 1px solid #DDD8CC; border-radius: 10px;">
+            <table style="width: 100%; min-width: 760px; border-collapse: collapse;">
+              <tr>
+                <th style="width: 30%;"></th>
+                <template data-sc="for" list="{{ heads }}" as="h" hint-placeholder-count="3">
+                  <th style="{{ h.style }}"><span style="display: block; font-family: 'Source Serif 4', Georgia, serif; font-size: 22px;">{{ h.label }}</span><span style="display: block; margin-top: 4px; font-family: 'Source Serif 4', Georgia, serif; font-size: 28px;">{{ h.price }}</span><button type="button" onClick="{{ h.request }}" style="margin-top: 12px; padding: 9px 16px; border: none; background: #1B2A4A; color: #FFFFFF; border-radius: 6px; font-size: 13px; font-weight: 700;">Request</button></th>
+                </template>
+              </tr>
+              <template data-sc="for" list="{{ rows }}" as="r" hint-placeholder-count="11">
+                <tr style="border-top: 1px solid #EEEBE3;">
+                  <td style="padding: 14px 24px; font-size: 15px; font-weight: 600; color: #4A5670;">{{ r.k }}</td>
+                  <td style="padding: 14px; text-align: center; font-size: 15px; font-weight: 600; color: {{ r.c0 }};">{{ r.a }}</td>
+                  <td style="padding: 14px; text-align: center; font-size: 15px; font-weight: 600; color: {{ r.c1 }};">{{ r.b }}</td>
+                  <td style="padding: 14px; text-align: center; font-size: 15px; font-weight: 600; color: {{ r.c2 }};">{{ r.c }}</td>
+                </tr>
+              </template>
+            </table>
+          </div>
+          <div id="cmpm" class="cmpm" style="margin-top: 20px; background: #FFFFFF; border: 1px solid #DDD8CC; border-radius: 10px; overflow: hidden;">
+            <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); background: #FBF8F1; border-bottom: 1px solid #EEEBE3;">
+              <template data-sc="for" list="{{ heads }}" as="h" hint-placeholder-count="3">
+                <div style="padding: 12px 6px; text-align: center;"><span style="display: block; font-family: 'Source Serif 4', Georgia, serif; font-size: 16px; font-weight: 700;">{{ h.label }}</span><span style="display: block; margin-top: 2px; font-size: 15px; font-weight: 700;">{{ h.price }}</span><button type="button" onClick="{{ h.request }}" style="margin-top: 6px; padding: 6px 10px; border: none; background: #1B2A4A; color: #FFFFFF; border-radius: 4px; font-size: 12px; font-weight: 700;">Request</button></div>
+              </template>
+            </div>
+            <template data-sc="for" list="{{ rows }}" as="r" hint-placeholder-count="11">
+              <div style="padding: 10px 10px 12px; border-top: 1px solid #EEEBE3;">
+                <p style="margin: 0 0 6px; font-size: 13px; font-weight: 600; color: #6B7890;">{{ r.k }}</p>
+                <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; text-align: center;">
+                  <span style="font-size: 13.5px; font-weight: 600; color: {{ r.c0 }};">{{ r.a }}</span><span style="font-size: 13.5px; font-weight: 600; color: {{ r.c1 }};">{{ r.b }}</span><span style="font-size: 13.5px; font-weight: 600; color: {{ r.c2 }};">{{ r.c }}</span>
+                </div>
+              </div>
+            </template>
+          </div>
+        </template>
+      </div>
     </div>
+  </div>
 
-    <div style="margin-top: 52px; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 26px; align-items: stretch;">
-      <div id="handle" style="position: relative; background: #FFFFFF; padding: 30px 28px 24px; box-shadow: 0 10px 20px rgba(27,42,74,0.3); transform: rotate(-1deg); min-height: 300px; box-sizing: border-box; scroll-margin-top: 30px;">
-        <span class="pin" style="background: #2FA36B;"></span>
+  <div id="handle" class="sec" style="max-width: 1200px; margin: 0 auto; padding: 64px 32px 8px; scroll-margin-top: 20px;">
+    <p style="margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.18em; color: #8C6C22;">HOW IT WORKS</p>
+    <h2 style="margin: 10px 0 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 36px; font-weight: 700;">Included in all of our packages</h2>
+    <p style="margin: 10px 0 0; font-size: 18px; line-height: 1.6; color: #4A5670;">We'll give you the best shot at getting into Ivy+ and top 20 schools.</p>
+    <div style="margin-top: 28px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px;">
+      <div style="padding: 28px 28px 26px; border: 1px solid #E4E0D6; border-radius: 10px; background: #FFFFFF;">
         <template data-sc="if" value="{{ handleFront }}" hint-placeholder-val="{{ true }}">
-          <p style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 30px; font-weight: 700; line-height: 1.1;">We'll handle everything else</p>
-          <div class="cl2" style="margin-top: 12px; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(3, auto); grid-auto-flow: column; gap: 0 14px;"><button type="button" onClick="{{ info_ps }}" style="display: flex; gap: 10px; align-items: center; text-align: left; border: none; background: transparent; padding: 5px 0; font-size: 16.5px; font-weight: 700; color: #1B2A4A;"><span style="color: #2F6B3A; font-size: 18px;">✓</span><span style="text-decoration: underline; text-decoration-color: rgba(27,42,74,0.25); text-underline-offset: 4px;">Personal statement</span></button><button type="button" onClick="{{ info_supp }}" style="display: flex; gap: 10px; align-items: center; text-align: left; border: none; background: transparent; padding: 5px 0; font-size: 16.5px; font-weight: 700; color: #1B2A4A;"><span style="color: #2F6B3A; font-size: 18px;">✓</span><span style="text-decoration: underline; text-decoration-color: rgba(27,42,74,0.25); text-underline-offset: 4px;">Supplementals</span></button><button type="button" onClick="{{ info_act }}" style="display: flex; gap: 10px; align-items: center; text-align: left; border: none; background: transparent; padding: 5px 0; font-size: 16.5px; font-weight: 700; color: #1B2A4A;"><span style="color: #2F6B3A; font-size: 18px;">✓</span><span style="text-decoration: underline; text-decoration-color: rgba(27,42,74,0.25); text-underline-offset: 4px;">Activities list</span></button><button type="button" onClick="{{ info_recs }}" style="display: flex; gap: 10px; align-items: center; text-align: left; border: none; background: transparent; padding: 5px 0; font-size: 16.5px; font-weight: 700; color: #1B2A4A;"><span style="color: #2F6B3A; font-size: 18px;">✓</span><span style="text-decoration: underline; text-decoration-color: rgba(27,42,74,0.25); text-underline-offset: 4px;">Rec letters + brag sheets</span></button><button type="button" onClick="{{ info_int }}" style="display: flex; gap: 10px; align-items: center; text-align: left; border: none; background: transparent; padding: 5px 0; font-size: 16.5px; font-weight: 700; color: #1B2A4A;"><span style="color: #2F6B3A; font-size: 18px;">✓</span><span style="text-decoration: underline; text-decoration-color: rgba(27,42,74,0.25); text-underline-offset: 4px;">Interview prep</span></button><button type="button" onClick="{{ info_list }}" style="display: flex; gap: 10px; align-items: center; text-align: left; border: none; background: transparent; padding: 5px 0; font-size: 16.5px; font-weight: 700; color: #1B2A4A;"><span style="color: #2F6B3A; font-size: 18px;">✓</span><span style="text-decoration: underline; text-decoration-color: rgba(27,42,74,0.25); text-underline-offset: 4px;">School list + ED</span></button></div>
+          <p style="margin: 0; font-size: 13px; font-weight: 700; color: #8C6C22;">01</p>
+          <p style="margin: 10px 0 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 24px; font-weight: 700;">Every part of the application</p>
+          <div style="margin-top: 12px; display: flex; flex-direction: column;">
+            <template data-sc="for" list="{{ heroItems }}" as="h" hint-placeholder-count="6">
+              <button type="button" onClick="{{ h.go }}" style="display: flex; justify-content: space-between; align-items: center; border: none; border-bottom: 1px solid #F0EDE6; background: transparent; padding: 9px 0; text-align: left; font-size: 15px; font-weight: 500; color: #1B2A4A;"><span>{{ h.label }}</span><span aria-hidden="true" style="color: #6B7890;">→</span></button>
+            </template>
+          </div>
         </template>
         <template data-sc="if" value="{{ handleBack }}" hint-placeholder-val="{{ false }}">
-          <p style="margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.18em; color: #A68840;">WE'LL HANDLE</p>
-          <p style="margin: 8px 0 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 34px; font-weight: 700; line-height: 1.1;">{{ hinfo.title }}</p>
-          <p style="margin: 12px 0 0; font-size: 17px; line-height: 1.65; color: #3B4A66;">{{ hinfo.body }}</p>
-          <button type="button" onClick="{{ closeInfo }}" style="margin-top: 14px; padding: 0; border: none; background: transparent; color: #1B2A4A; font-size: 14px; font-weight: 700;">← See everything</button>
+          <p style="margin: 0; font-size: 13px; font-weight: 700; color: #8C6C22;">01</p>
+          <p style="margin: 10px 0 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 24px; font-weight: 700;">{{ hinfo.title }}</p>
+          <p style="margin: 12px 0 0; font-size: 15.5px; line-height: 1.65; color: #4A5670;">{{ hinfo.body }}</p>
+          <button type="button" onClick="{{ closeInfo }}" style="margin-top: 14px; padding: 6px 0; border: none; background: transparent; color: #1B2A4A; font-size: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px;">Back to the full list</button>
         </template>
       </div>
-
-      <div style="position: relative; background: #FCE38A; padding: 30px 28px 24px; box-shadow: 0 10px 20px rgba(27,42,74,0.3); transform: rotate(1deg); min-height: 300px; box-sizing: border-box;">
-        <span class="pin" style="background: #D94848;"></span>
-        <template data-sc="if" value="{{ twiceFront }}" hint-placeholder-val="{{ true }}">
-          <p style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 52px; font-weight: 700; line-height: 1;">2x a week</p>
-          <p style="margin: 12px 0 0; font-size: 18px; font-weight: 700;">One-on-one with your expert advisor</p>
-          <p style="margin: 6px 0 0; font-size: 16px; line-height: 1.55;">Every week, until every essay is done.</p>
-          <button type="button" onClick="{{ flipTwice }}" style="margin-top: 14px; padding: 0; border: none; background: transparent; color: #1B2A4A; font-size: 15px; font-weight: 800; text-decoration: underline; text-underline-offset: 4px;">Learn more →</button>
-        </template>
-        <template data-sc="if" value="{{ twiceBack }}" hint-placeholder-val="{{ false }}">
-          <p style="margin: 0; font-size: 16.5px; line-height: 1.6;">We'll pair you with the expert advisor who's the best fit for you, and you'll meet one-on-one twice a week, every week, until every essay is done. If it's not the right match, that's totally fine, we'll switch you. We have ridiculously high standards, and you can see just how high in our book of essays.</p>
-          <a href="https://www.amazon.com/MORE-THAN-PERSONAL-STATEMENT-STUDENTS-ebook/dp/B0FNX52ZZ5" target="_blank" rel="noopener" style="margin-top: 10px; display: inline-block; font-size: 15px; font-weight: 800; color: #1B2A4A;">See our book of essays →</a><br>
-          <button type="button" onClick="{{ flipTwice }}" style="margin-top: 12px; padding: 0; border: none; background: transparent; color: #1B2A4A; font-size: 14px; font-weight: 700;">← Back</button>
-        </template>
+      <div style="padding: 28px 28px 26px; border: 1px solid #E8D08A; border-radius: 10px; background: #FBEFC6;">
+        <p style="margin: 0; font-size: 13px; font-weight: 700; color: #8C6C22;">02</p>
+        <p style="margin: 10px 0 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 40px; font-weight: 700; line-height: 1;">2x a week</p><p style="margin: 8px 0 0; font-size: 16px; font-weight: 700;">One-on-one with your expert advisor</p>
+        <p style="margin: 12px 0 0; font-size: 15.5px; line-height: 1.65; color: #4A5670;">We pair you with the expert advisor who's the best fit for you, and you meet twice a week, every week, until every essay is done. If it's not the right match, we'll switch you.</p>
+        <a href="https://www.amazon.com/MORE-THAN-PERSONAL-STATEMENT-STUDENTS-ebook/dp/B0FNX52ZZ5" target="_blank" rel="noopener" style="margin-top: 14px; display: inline-block; font-size: 14px; font-weight: 600; text-underline-offset: 4px;">See the standard in our book of essays</a>
       </div>
-      <div style="position: relative; background: #FFFFFF; padding: 30px 28px 24px; box-shadow: 0 10px 20px rgba(27,42,74,0.3); transform: rotate(-0.8deg); min-height: 300px; box-sizing: border-box;">
-        <span class="pin" style="background: #2F7DD9;"></span>
-        <template data-sc="if" value="{{ founderFront }}" hint-placeholder-val="{{ true }}">
-          <p style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 40px; font-weight: 700; line-height: 1.05;">Founder review</p>
-          <p style="margin: 12px 0 0; font-size: 18px; font-weight: 700;">Razi reviews every essay</p>
-          <p style="margin: 6px 0 0; font-size: 16px; line-height: 1.55; color: #3B4A66;">Nothing is submitted without his eyes on it.</p>
-          <button type="button" onClick="{{ flipFounder }}" style="margin-top: 14px; padding: 0; border: none; background: transparent; color: #1B2A4A; font-size: 15px; font-weight: 800; text-decoration: underline; text-underline-offset: 4px;">How it works →</button>
-        </template>
-        <template data-sc="if" value="{{ founderBack }}" hint-placeholder-val="{{ false }}">
-          <p style="margin: 0; font-size: 16px; line-height: 1.55;"><strong>1. Strategy sessions:</strong> you, your advisor and Razi meet across the application to make sure every essay and your overall strategy are going well.</p>
-          <p style="margin: 10px 0 0; font-size: 16px; line-height: 1.55;"><strong>2. Every week:</strong> Razi meets with your advisor to review your essays and make sure they match your strategy and tell the strongest story possible.</p>
-          <button type="button" onClick="{{ flipFounder }}" style="margin-top: 12px; padding: 0; border: none; background: transparent; color: #1B2A4A; font-size: 14px; font-weight: 700;">← Back</button>
-        </template>
+      <div style="padding: 28px 28px 26px; border: 1px solid #E4E0D6; border-radius: 10px; background: #FFFFFF;">
+        <p style="margin: 0; font-size: 13px; font-weight: 700; color: #8C6C22;">03</p>
+        <p style="margin: 10px 0 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 24px; font-weight: 700;">Founder review</p>
+        <p style="margin: 12px 0 0; font-size: 15.5px; line-height: 1.65; color: #4A5670;">Razi reviews every essay, and nothing is submitted without his eyes on it. He meets with your advisor every week, and with you and your advisor in your strategy sessions.</p>
       </div>
     </div>
+  </div>
 
-    <div style="margin-top: 48px; position: relative; background: #FFF6D6; border: 3px solid #CAAA5F; padding: 34px 38px; box-shadow: 0 12px 26px rgba(27,42,74,0.3); display: flex; flex-wrap: wrap; gap: 26px; align-items: center; transform: rotate(0.4deg);">
-      <span class="pin" style="background: #F2C230;"></span>
-      <img src="/packages/img/razi.jpg" alt="Razi Hecker" style="width: 104px; height: 104px; border-radius: 50%; object-fit: cover; border: 3px solid #CAAA5F;">
+  <div class="sec" style="max-width: 1200px; margin: 0 auto; padding: 56px 32px 0;">
+    <div id="founder" class="band" style="background: #FDF5DC; color: #1B2A4A; border: 2px solid #C99A2E; border-radius: 10px; padding: 36px 40px; display: flex; flex-wrap: wrap; gap: 24px 32px; align-items: center;">
+      <img src="/packages/img/razi.jpg" alt="Razi Hecker" style="width: 96px; height: 96px; border-radius: 50%; object-fit: cover; border: 3px solid #C99A2E;">
       <div style="flex: 1 1 420px;">
-        <p style="margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #A68840;">The Founder package</p>
-        <p style="margin: 8px 0 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 34px; font-weight: 700; line-height: 1.15;">Only want Razi, our founder, on every session and every essay?</p>
-        <p style="margin: 10px 0 0; font-size: 17px; color: #3B4A66;">Fully one-on-one with Razi, for 3 or 10 schools. <strong style="color: #1B2A4A;">Starts at $16,000.</strong> Early sign-up discounts don't apply.</p>
+        <p style="margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.18em; color: #8C6C22;">THE FOUNDER PACKAGE</p>
+        <p style="margin: 8px 0 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 30px; font-weight: 700; line-height: 1.2;">Want Razi on every session and every essay?</p>
+        <p style="margin: 10px 0 0; font-size: 16px; line-height: 1.6; color: #4A5670;">Fully one-on-one with Razi: <strong style="color: #1B2A4A;">$16,000 for 3 schools or $25,000 for 10.</strong> Early sign-up discounts don't apply.</p>
       </div>
       <div style="position: relative;">
         <template data-sc="if" value="{{ askOpen }}" hint-placeholder-val="{{ false }}">
@@ -216,60 +242,101 @@ button:disabled{cursor:not-allowed}
             <dc-import name="AskRazi" on-close="{{ closeAsk }}" hint-size="460px,520px"></dc-import>
           </div>
         </template>
-        <button type="button" onClick="{{ openAsk }}" style="padding: 16px 26px; border: none; background: #1B2A4A; color: #FFFFFF; font-size: 15px; font-weight: 800; border-radius: 4px;">Ask Razi</button>
+        <button type="button" onClick="{{ openAsk }}" style="padding: 15px 26px; border: none; background: #1B2A4A; color: #FFFFFF; border-radius: 6px; font-size: 15px; font-weight: 700;">Ask Razi</button>
       </div>
     </div>
+  </div>
 
-    <div style="margin-top: 52px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 22px;">
-      <div style="position: relative; background: #FFFDF5; padding: 30px 20px 22px; text-align: center; box-shadow: 0 10px 20px rgba(27,42,74,0.28); transform: rotate(-1.5deg);"><span class="pin" style="background: #D94848;"></span><p style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 52px; font-weight: 700; line-height: 1;">92%</p><p style="margin: 8px 0 0; font-size: 15px; font-weight: 700; color: #3B4A66;">placed into Ivy+</p></div>
-      <div style="position: relative; background: #FFFDF5; padding: 30px 20px 22px; text-align: center; box-shadow: 0 10px 20px rgba(27,42,74,0.28); transform: rotate(1deg);"><span class="pin" style="background: #2F7DD9;"></span><p style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 52px; font-weight: 700; line-height: 1;">1,000+</p><p style="margin: 8px 0 0; font-size: 15px; font-weight: 700; color: #3B4A66;">students placed</p></div>
-      <div style="position: relative; background: #FFFDF5; padding: 30px 20px 22px; text-align: center; box-shadow: 0 10px 20px rgba(27,42,74,0.28); transform: rotate(-0.6deg);"><span class="pin" style="background: #2FA36B;"></span><p style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 52px; font-weight: 700; line-height: 1;">5.0</p><p style="margin: 8px 0 0; font-size: 15px; font-weight: 700; color: #3B4A66;">average rating</p></div>
+  <div class="sec" style="max-width: 1200px; margin: 0 auto; padding: 64px 32px 0; display: flex; flex-wrap: wrap; gap: 36px 48px; align-items: center;">
+    <div style="flex: 1 1 300px;">
+      <p style="margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.18em; color: #8C6C22;">DECISION DAY</p>
+      <h2 style="margin: 10px 0 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 36px; font-weight: 700; line-height: 1.15;">The texts we get every spring</h2>
+      <p style="margin: 14px 0 0; font-size: 16px; line-height: 1.65; color: #4A5670;">Cornell, Caltech, Johns Hopkins, a full ride to Vanderbilt. Straight from our students' phones.</p>
     </div>
+    <div style="flex: 1.6 1 480px; min-width: 0; background: #F5F0E6; border: 1px solid #E4E0D6; border-radius: 10px; padding: 20px;">
+      <img src="/packages/img/texts.jpg" alt="Texts from students: got into Cornell, Caltech, Johns Hopkins, full ride to Vanderbilt" style="width: 100%; display: block; border-radius: 6px;">
+    </div>
+  </div>
 
-    <div style="margin-top: 48px; display: flex; justify-content: center;">
-      <div style="width: 100%; max-width: 820px; position: relative; background: #FDFAF4; padding: 30px 20px 20px; box-shadow: 0 12px 26px rgba(27,42,74,0.34); transform: rotate(-0.6deg);">
-        <span class="pin" style="background: #F2C230;"></span>
-        <p style="margin: 4px 0 0 6px; font-family: 'Source Serif 4', Georgia, serif; font-size: 28px; font-weight: 700;">Texts we get every decision day</p>
-        <img src="/packages/img/texts.jpg" alt="Texts from students: got into Cornell, Caltech, Johns Hopkins, full ride to Vanderbilt" style="margin-top: 12px; width: 100%; display: block;">
+  <div class="sec" style="max-width: 1200px; margin: 0 auto; padding: 72px 32px 0;">
+    <div style="text-align: center;">
+      <p style="margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.18em; color: #8C6C22;">FAMILIES</p>
+      <h2 style="margin: 10px 0 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 38px; font-weight: 700;">What our families say</h2>
+    </div>
+    <div style="margin-top: 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 20px; align-items: stretch;">
+      <figure style="margin: 0; padding: 30px 30px 26px; border: 1px solid #E4E0D6; border-radius: 12px; background: #FFFFFF; display: flex; flex-direction: column; gap: 22px;">
+        <svg width="34" height="26" viewBox="0 0 34 26" aria-hidden="true"><path d="M0 26V15C0 6.7 4.6 1.6 13 0l1.4 3.4C9.6 5 7.4 8 7.2 12H13v14H0zm20 0V15c0-8.3 4.6-13.4 13-15l1 3.4C29.6 5 27.4 8 27.2 12H33v14H20z" fill="#C99A2E"></path></svg>
+        <blockquote style="margin: 0; flex: 1 1 auto; font-family: 'Source Serif 4', Georgia, serif; font-size: 17.5px; font-weight: 600; line-height: 1.5; color: #1B2A4A;">My son got into four Ivies: Harvard, Yale, Dartmouth and Cornell. Razi knew exactly what to do with his story and how to shape it into something truthful and impactful.</blockquote>
+        <figcaption style="display: flex; gap: 14px; align-items: center;">
+          <img src="/packages/img/ji.jpg" alt="Ji L." style="width: 56px; height: 56px; border-radius: 50%; object-fit: cover; border: 2px solid #FFFFFF; box-shadow: 0 2px 8px rgba(27,42,74,0.18);">
+          <span style="flex: 1 1 auto; display: flex; flex-direction: column; gap: 2px;"><span style="font-size: 15px; font-weight: 700;">Ji L.</span><span style="font-size: 13.5px; font-weight: 500; color: #4A5670;">Harvard '29 parent</span></span>
+          <img src="/packages/img/shield-harvard.png" alt="Harvard" style="width: 40px; height: 40px; object-fit: contain;">
+        </figcaption>
+      </figure>
+      <figure style="margin: 0; padding: 30px 30px 26px; border: 1px solid #E8D59A; border-radius: 12px; background: #FDF5DC; display: flex; flex-direction: column; gap: 22px;">
+        <svg width="34" height="26" viewBox="0 0 34 26" aria-hidden="true"><path d="M0 26V15C0 6.7 4.6 1.6 13 0l1.4 3.4C9.6 5 7.4 8 7.2 12H13v14H0zm20 0V15c0-8.3 4.6-13.4 13-15l1 3.4C29.6 5 27.4 8 27.2 12H33v14H20z" fill="#C99A2E"></path></svg>
+        <blockquote style="margin: 0; flex: 1 1 auto; font-family: 'Source Serif 4', Georgia, serif; font-size: 17.5px; font-weight: 600; line-height: 1.5; color: #1B2A4A;">Razi was an absolutely incredible college essay expert. I significantly struggled finding my 'voice' in these essays. I believe these essays were a significant part that led to my acceptance at Stanford.</blockquote>
+        <figcaption style="display: flex; gap: 14px; align-items: center;">
+          <img src="/packages/img/gabriel.jpg" alt="Gabriel N." style="width: 56px; height: 56px; border-radius: 50%; object-fit: cover; border: 2px solid #FFFFFF; box-shadow: 0 2px 8px rgba(27,42,74,0.18);">
+          <span style="flex: 1 1 auto; display: flex; flex-direction: column; gap: 2px;"><span style="font-size: 15px; font-weight: 700;">Gabriel N.</span><span style="font-size: 13.5px; font-weight: 500; color: #4A5670;">Stanford '27</span></span>
+          <img src="/packages/img/shield-stanford.png" alt="Stanford" style="width: 40px; height: 40px; object-fit: contain;">
+        </figcaption>
+      </figure>
+      <figure style="margin: 0; padding: 30px 30px 26px; border: 1px solid #CBD7EA; border-radius: 12px; background: #EEF3FA; display: flex; flex-direction: column; gap: 22px;">
+        <svg width="34" height="26" viewBox="0 0 34 26" aria-hidden="true"><path d="M0 26V15C0 6.7 4.6 1.6 13 0l1.4 3.4C9.6 5 7.4 8 7.2 12H13v14H0zm20 0V15c0-8.3 4.6-13.4 13-15l1 3.4C29.6 5 27.4 8 27.2 12H33v14H20z" fill="#C99A2E"></path></svg>
+        <blockquote style="margin: 0; flex: 1 1 auto; font-family: 'Source Serif 4', Georgia, serif; font-size: 17.5px; font-weight: 600; line-height: 1.5; color: #1B2A4A;">Razi is truly exceptional. He showed me how to convey my life through powerful anecdotes. Even when I thought my essays were good, they were nowhere near the level they reached after working with him.</blockquote>
+        <figcaption style="display: flex; gap: 14px; align-items: center;">
+          <img src="/packages/img/zach.jpg" alt="Zach K." style="width: 56px; height: 56px; border-radius: 50%; object-fit: cover; border: 2px solid #FFFFFF; box-shadow: 0 2px 8px rgba(27,42,74,0.18);">
+          <span style="flex: 1 1 auto; display: flex; flex-direction: column; gap: 2px;"><span style="font-size: 15px; font-weight: 700;">Zach K.</span><span style="font-size: 13.5px; font-weight: 500; color: #4A5670;">Columbia '30</span></span>
+          <img src="/packages/img/shield-columbia.svg" alt="Columbia" style="width: 40px; height: 40px; object-fit: contain;">
+        </figcaption>
+      </figure>
+      <figure style="margin: 0; padding: 30px 30px 26px; border: 1px solid #CBD7EA; border-radius: 12px; background: #EEF3FA; display: flex; flex-direction: column; gap: 22px;">
+        <svg width="34" height="26" viewBox="0 0 34 26" aria-hidden="true"><path d="M0 26V15C0 6.7 4.6 1.6 13 0l1.4 3.4C9.6 5 7.4 8 7.2 12H13v14H0zm20 0V15c0-8.3 4.6-13.4 13-15l1 3.4C29.6 5 27.4 8 27.2 12H33v14H20z" fill="#C99A2E"></path></svg>
+        <blockquote style="margin: 0; flex: 1 1 auto; font-family: 'Source Serif 4', Georgia, serif; font-size: 17.5px; font-weight: 600; line-height: 1.5; color: #1B2A4A;">Working with Razi completely transformed my application. What surprised me most was learning essays should be stories, not formal statements. His feedback was honest and critical.</blockquote>
+        <figcaption style="display: flex; gap: 14px; align-items: center;">
+          <img src="/packages/img/shivank.jpg" alt="Shivank G." style="width: 56px; height: 56px; border-radius: 50%; object-fit: cover; border: 2px solid #FFFFFF; box-shadow: 0 2px 8px rgba(27,42,74,0.18);">
+          <span style="flex: 1 1 auto; display: flex; flex-direction: column; gap: 2px;"><span style="font-size: 15px; font-weight: 700;">Shivank G.</span><span style="font-size: 13.5px; font-weight: 500; color: #4A5670;">Cornell '30</span></span>
+          <img src="/packages/img/cornell.png" alt="Cornell" style="width: 40px; height: 40px; object-fit: contain;">
+        </figcaption>
+      </figure>
+      <figure style="margin: 0; padding: 30px 30px 26px; border: 1px solid #E4E0D6; border-radius: 12px; background: #FFFFFF; display: flex; flex-direction: column; gap: 22px;">
+        <svg width="34" height="26" viewBox="0 0 34 26" aria-hidden="true"><path d="M0 26V15C0 6.7 4.6 1.6 13 0l1.4 3.4C9.6 5 7.4 8 7.2 12H13v14H0zm20 0V15c0-8.3 4.6-13.4 13-15l1 3.4C29.6 5 27.4 8 27.2 12H33v14H20z" fill="#C99A2E"></path></svg>
+        <blockquote style="margin: 0; flex: 1 1 auto; font-family: 'Source Serif 4', Georgia, serif; font-size: 17.5px; font-weight: 600; line-height: 1.5; color: #1B2A4A;">Working with Razi, I got accepted to Columbia! Beyond being an insanely fast and efficient editor, Razi has this incredible ability to see depth in moments I thought were totally surface-level. As someone without any family or friends in any Ivies, his insight was invaluable.</blockquote>
+        <figcaption style="display: flex; gap: 14px; align-items: center;">
+          <img src="/packages/img/johnny.jpg" alt="Jonathan Y." style="width: 56px; height: 56px; border-radius: 50%; object-fit: cover; border: 2px solid #FFFFFF; box-shadow: 0 2px 8px rgba(27,42,74,0.18);">
+          <span style="flex: 1 1 auto; display: flex; flex-direction: column; gap: 2px;"><span style="font-size: 15px; font-weight: 700;">Jonathan Y.</span><span style="font-size: 13.5px; font-weight: 500; color: #4A5670;">Columbia '30</span></span>
+          <img src="/packages/img/shield-columbia.svg" alt="Columbia" style="width: 40px; height: 40px; object-fit: contain;">
+        </figcaption>
+      </figure>
+      <figure style="margin: 0; padding: 30px 30px 26px; border: 1px solid #E8D59A; border-radius: 12px; background: #FDF5DC; display: flex; flex-direction: column; gap: 22px;">
+        <svg width="34" height="26" viewBox="0 0 34 26" aria-hidden="true"><path d="M0 26V15C0 6.7 4.6 1.6 13 0l1.4 3.4C9.6 5 7.4 8 7.2 12H13v14H0zm20 0V15c0-8.3 4.6-13.4 13-15l1 3.4C29.6 5 27.4 8 27.2 12H33v14H20z" fill="#C99A2E"></path></svg>
+        <blockquote style="margin: 0; flex: 1 1 auto; font-family: 'Source Serif 4', Georgia, serif; font-size: 17.5px; font-weight: 600; line-height: 1.5; color: #1B2A4A;">With Razi's guidance, I was able to completely transform my personal statement into something I was genuinely proud of. Thanks to his mentorship, I was admitted to Columbia University through early decision, my dream school!</blockquote>
+        <figcaption style="display: flex; gap: 14px; align-items: center;">
+          <img src="/packages/img/katie.jpg" alt="Katie L." style="width: 56px; height: 56px; border-radius: 50%; object-fit: cover; border: 2px solid #FFFFFF; box-shadow: 0 2px 8px rgba(27,42,74,0.18);">
+          <span style="flex: 1 1 auto; display: flex; flex-direction: column; gap: 2px;"><span style="font-size: 15px; font-weight: 700;">Katie L.</span><span style="font-size: 13.5px; font-weight: 500; color: #4A5670;">Columbia '30</span></span>
+          <img src="/packages/img/shield-columbia.svg" alt="Columbia" style="width: 40px; height: 40px; object-fit: contain;">
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div style="margin-top: 80px; background: #1B2A4A; color: #FFFFFF;">
+    <div class="sec" style="max-width: 1200px; margin: 0 auto; padding: 72px 32px 80px; display: flex; flex-wrap: wrap; gap: 40px 64px; align-items: flex-start;">
+      <div style="flex: 1 1 300px;">
+        <p style="margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.18em; color: #E2C677;">FAQ</p>
+        <h2 style="margin: 10px 0 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 40px; font-weight: 700; line-height: 1.1;">Questions families ask</h2>
+        <p style="margin: 16px 0 0; font-size: 16px; line-height: 1.65; color: #C9D1DF;">Don't see your question? Razi answers every one himself.</p>
+        <button type="button" onClick="{{ askFromFaq }}" style="margin-top: 22px; min-height: 48px; padding: 12px 22px; border: 1px solid #E2C677; border-radius: 6px; background: transparent; color: #FFFFFF; font-size: 15px; font-weight: 700;">Ask Razi a question</button>
       </div>
-    </div>
-    <h2 style="margin: 52px 0 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 36px; font-weight: 700;">What our families say</h2>
-    <div style="margin-top: 18px; padding-bottom: 52px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr)); gap: 26px; align-items: start;">
-        <div style="position: relative; background: #FFFFFF; padding: 30px 28px 24px; box-shadow: 0 10px 20px rgba(27,42,74,0.28); transform: rotate(-0.8deg);"><span class="pin" style="background: #D94848;"></span>
-          <p style="margin: 0; font-size: 16px; line-height: 1.65;">"My son got into four Ivies: Harvard, Yale, Dartmouth and Cornell. Razi knew exactly what to do with his story and how to shape it into something truthful and impactful."</p>
-          <div style="margin-top: 16px; display: flex; gap: 12px; align-items: center;"><img src="/packages/img/shield-harvard.png" alt="Harvard" style="width: 44px; height: 44px; object-fit: contain;"><p style="margin: 0; font-size: 15px; font-weight: 700;">Ji L. <span style="font-weight: 600; color: #6B7890;">· Harvard '29 parent</span></p></div>
-        </div>
-        <div style="position: relative; background: #FCE38A; padding: 30px 28px 24px; box-shadow: 0 10px 20px rgba(27,42,74,0.28); transform: rotate(0.8deg);"><span class="pin" style="background: #2F7DD9;"></span>
-          <p style="margin: 0; font-size: 16px; line-height: 1.65;">"Razi was an absolutely incredible college essay expert. I significantly struggled finding my 'voice' in these essays. I believe these essays were a significant part that led to my acceptance at Stanford."</p>
-          <div style="margin-top: 16px; display: flex; gap: 12px; align-items: center;"><img src="/packages/img/shield-stanford.png" alt="Stanford" style="width: 44px; height: 44px; object-fit: contain;"><p style="margin: 0; font-size: 15px; font-weight: 700;">Gabriel N. <span style="font-weight: 600; color: #6B7890;">· Stanford '27</span></p></div>
-        </div>
-        <div style="position: relative; background: #DDEFD5; padding: 30px 28px 24px; box-shadow: 0 10px 20px rgba(27,42,74,0.28); transform: rotate(0.6deg);"><span class="pin" style="background: #2FA36B;"></span>
-          <p style="margin: 0; font-size: 16px; line-height: 1.65;">"Working with Razi, I got accepted to Columbia! Beyond being an insanely fast and efficient editor, Razi has this incredible ability to see depth in moments I thought were totally surface-level. … As someone without any family or friends in any ivies, his insight was invaluable."</p>
-          <div style="margin-top: 16px; display: flex; gap: 12px; align-items: center;"><img src="/packages/img/shield-columbia.svg" alt="Columbia" style="width: 44px; height: 44px; object-fit: contain;"><p style="margin: 0; font-size: 15px; font-weight: 700;">Jonathan Y. <span style="font-weight: 600; color: #6B7890;">· Columbia '30</span></p></div>
-        </div>
-        <div style="position: relative; background: #FFFFFF; padding: 30px 28px 24px; box-shadow: 0 10px 20px rgba(27,42,74,0.28); transform: rotate(-0.6deg);"><span class="pin" style="background: #F2C230;"></span>
-          <p style="margin: 0; font-size: 16px; line-height: 1.65;">"Amitai from League Bound helped me completely transform my application and get into NYU. … He went through every element of my background and helped me think strategically about how to weave the entire application together to position myself as the strongest candidate for NYU."</p>
-          <div style="margin-top: 16px; display: flex; gap: 12px; align-items: center;"><img src="/packages/img/shield-nyu.png" alt="NYU" style="width: 44px; height: 44px; object-fit: contain;"><p style="margin: 0; font-size: 15px; font-weight: 700;">Keith Y. <span style="font-weight: 600; color: #6B7890;">· NYU '31</span></p></div>
-        </div>
-        <div style="position: relative; background: #FCE38A; padding: 30px 28px 24px; box-shadow: 0 10px 20px rgba(27,42,74,0.28); transform: rotate(0.5deg);"><span class="pin" style="background: #2F7DD9;"></span>
-          <p style="margin: 0; font-size: 16px; line-height: 1.65;">"Razi was instrumental in helping my son get into his top-choice college. His guidance was realistic and grounded in years of experience, giving us clear expectations and honest benchmarks for where to apply."</p>
-          <div style="margin-top: 16px; display: flex; gap: 12px; align-items: center;"><img src="/packages/img/shield-princeton.svg" alt="Princeton" style="width: 44px; height: 44px; object-fit: contain;"><p style="margin: 0; font-size: 15px; font-weight: 700;">Todd G. <span style="font-weight: 600; color: #6B7890;">· Princeton '31 parent</span></p></div>
-        </div>
-        <div style="position: relative; background: #DDEFD5; padding: 30px 28px 24px; box-shadow: 0 10px 20px rgba(27,42,74,0.28); transform: rotate(-0.5deg);"><span class="pin" style="background: #D94848;"></span>
-          <p style="margin: 0; font-size: 16px; line-height: 1.65;">"Razi is truly exceptional. … With his guidance, I was able to completely transform my personal statement into something I was genuinely proud of. … Thanks to Razi’s mentorship, I was admitted to Columbia University through early decision, my dream school!"</p>
-          <div style="margin-top: 16px; display: flex; gap: 12px; align-items: center;"><img src="/packages/img/shield-columbia.svg" alt="Columbia" style="width: 44px; height: 44px; object-fit: contain;"><p style="margin: 0; font-size: 15px; font-weight: 700;">Katie L. <span style="font-weight: 600; color: #6B7890;">· Columbia '30</span></p></div>
-        </div>
-    </div>
-
-    <h2 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 36px; font-weight: 700;">Questions families ask</h2>
-    <div id="faq" style="scroll-margin-top: 30px; margin-top: 16px; margin-bottom: 72px; position: relative; background: #FFFFFF; padding: 26px 32px 18px; box-shadow: 0 10px 20px rgba(27,42,74,0.3);">
-      <span class="pin" style="background: #F2C230;"></span>
-      <template data-sc="for" list="{{ faqs }}" as="q" hint-placeholder-count="6">
-        <div style="border-bottom: 1px solid #EEE7DA; padding: 6px 0;">
-          <button type="button" onClick="{{ q.toggle }}" style="width: 100%; display: flex; justify-content: space-between; gap: 16px; align-items: center; text-align: left; border: none; background: transparent; padding: 12px 0; font-size: 17px; font-weight: 700; color: #1B2A4A;"><span>{{ q.q }}</span><span style="font-size: 22px; font-weight: 400;">{{ q.sign }}</span></button>
-          <template data-sc="if" value="{{ q.open }}" hint-placeholder-val="{{ false }}"><p style="margin: 0 0 12px; font-size: 16px; line-height: 1.65; color: #3B4A66;">{{ q.a }}</p></template>
-        </div>
-      </template>
+      <div id="faq" style="flex: 1.7 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 10px;">
+        <template data-sc="for" list="{{ faqs }}" as="q" hint-placeholder-count="5">
+          <div style="background: #24365C; border: 1px solid #33496F; border-radius: 10px;">
+            <button type="button" onClick="{{ q.toggle }}" style="width: 100%; display: flex; gap: 16px; align-items: center; text-align: left; border: none; background: transparent; padding: 20px 22px; font-size: 17px; font-weight: 600; color: #FFFFFF;"><span style="flex: 0 0 auto; font-family: 'Source Serif 4', Georgia, serif; font-size: 15px; font-weight: 700; color: #E2C677;">{{ q.num }}</span><span style="flex: 1 1 auto;">{{ q.q }}</span><span aria-hidden="true" style="flex: 0 0 auto; width: 28px; height: 28px; border-radius: 50%; border: 1px solid #4A6290; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 400; color: #E2C677;">{{ q.sign }}</span></button>
+            <template data-sc="if" value="{{ q.open }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding: 0 22px 20px 52px; font-size: 16px; line-height: 1.65; color: #C9D1DF;">{{ q.a }}</p></template>
+          </div>
+        </template>
+      </div>
     </div>
   </div>
 </div>
@@ -336,8 +403,8 @@ button:disabled{cursor:not-allowed}
   </template>
 </div>
 </template>
-<form name="package-request" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="bot-field"><input name="package"><input name="price"><input name="monthly"><input name="name"><input type="email" name="email"><textarea name="note"></textarea><input name="family"><input name="page"></form>
-<form name="founder-inquiry" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="bot-field"><input name="name"><input type="email" name="email"><input name="grade"><textarea name="note"></textarea><input name="family"><input name="page"></form>
+<form name="package-request" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="bot-field"><input name="package"><input name="price"><input name="monthly"><input name="name"><input type="email" name="email"><textarea name="note"></textarea><input name="family"><input name="page"><input name="subject"></form>
+<form name="founder-inquiry" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="bot-field"><input name="name"><input type="email" name="email"><input name="grade"><textarea name="note"></textarea><input name="family"><input name="page"><input name="subject"></form>
 <script src="/packages/runtime.js"></script>
 <script>
 DC.define("Applications", {"family": "", "recommend": "none", "simulateDate": "today"}, function (DCLogic) {
@@ -350,18 +417,18 @@ class Component extends DCLogic {
     const map = { '3': '3', '10': '10', u: 'u', '3 Schools': '3', '10 Schools': '10', 'Unlimited': 'u' };
     this.rec = map[q.p] || map[p.recommend] || null;
     this.family = q.f || p.family || '';
-    this.state = { plan: this.rec || '10', time: null, compare: false, ask: false, req: false, info: null, twice: false, founder: false, faq: -1, switchNote: false };
+    this.state = { plan: this.rec || '10', time: null, compare: false, ask: false, req: false, info: null, faq: -1, switchNote: false };
   }
   renderVals() {
-    const glide = (id, mode) => { try { const el = document.getElementById(id); if (!el) return; const r = el.getBoundingClientRect(); const vh = window.innerHeight; let to = window.scrollY + r.top - 20; if (mode === 'fit' && r.height < vh - 40) to = window.scrollY + r.bottom - vh + 20; if (mode === 'center' && r.height < vh - 40) to = window.scrollY + r.top + r.height / 2 - vh / 2; to = Math.max(0, to); const from = window.scrollY, d = to - from, t0 = performance.now(), dur = Math.min(1400, 600 + Math.abs(d) * 0.4); const step = (t) => { const k = Math.min(1, (t - t0) / dur); const e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; window.scrollTo(0, from + d * e); if (k < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); } catch (e) {} };
+    const glide = (id) => { try { const el = document.getElementById(id); if (!el) return; const r = el.getBoundingClientRect(); const vh = window.innerHeight; let to = window.scrollY + r.top - 20; if (r.height < vh - 40) to = window.scrollY + r.top + r.height / 2 - vh / 2; window.scrollTo({ top: Math.max(0, to), behavior: 'smooth' }); } catch (e) {} };
     const later = (fn) => setTimeout(fn, 60);
     const stop = (e) => { try { if (e && e.preventDefault) e.preventDefault(); } catch (x) {} };
     const sim = this.props.simulateDate ?? 'today';
     const now = sim === 'after Feb 1' ? new Date(2027, 1, 15) : sim === 'after Apr 1' ? new Date(2027, 3, 15) : new Date();
     const P = {
-      '3': { i: 0, label: '3 Schools', tag: '', full: 12800, pin: '#F2C230', bg: '#FFF3B8', tilt: -1.5 },
-      '10': { i: 1, label: '10 Schools', tag: 'Most popular', full: 22300, pin: '#D94848', bg: '#FBDDE4', tilt: 1 },
-      'u': { i: 2, label: 'Unlimited', tag: 'Apply to as many as you want', full: 28000, pin: '#2F7DD9', bg: '#DCEEFA', tilt: -0.8 }
+      '3': { i: 0, label: '3 Schools', tag: 'Focused', full: 12800, accent: '#C99A2E', summary: '4 strategy sessions with Razi' },
+      '10': { i: 1, label: '10 Schools', tag: 'Most popular', full: 22300, accent: '#1B2A4A', summary: '6 strategy sessions + former Ivy+ admissions officer' },
+      'u': { i: 2, label: 'Unlimited', tag: 'Apply anywhere', full: 28000, accent: '#C99A2E', summary: '8 strategy sessions + former Ivy+ admissions officer' }
     };
     const T = {
       feb: { label: 'Before Feb 1 · 20% off', off: 0.2, end: new Date(2027, 1, 1), short: 'before Feb 1' },
@@ -392,52 +459,48 @@ class Component extends DCLogic {
       { b: ['4', '6', '8'][i] + ' strategy sessions with Razi', t: '' },
       { b: 'Personal statement', t: ', with unlimited reviews' },
       { b: 'Every supplement', t: ' for ' + ['your 3 schools', 'your 10 schools', 'every school you apply to'][i] },
-      { b: 'Activities list + rec letters + brag sheets', t: '' },
-      { b: 'Interview prep', t: '' },
+      { b: 'Activities list, rec letters and brag sheets', t: '' },
+      { b: 'Interview prep', t: ' with Razi, a Harvard alumni interviewer' },
       i > 0 ? { b: 'Former Ivy+ admissions officer', t: ': game plan + final review' } : null,
       { b: 'College essays course', t: ', built by League Bound' }
     ].filter(Boolean).map((x) => ({ b: x.b, t: x.t, tip: x.tip || '' }));
-    const n = ['4', '6', '8'][P[this.state.plan].i];
     const INFO = {
       ps: { title: 'Personal statement', body: 'Your 650-word Common App essay, start to finish, with unlimited reviews. We help you find the story only you can tell, outline it, and take it through as many drafts as it needs.' },
       supp: { title: 'Supplementals', body: "We'll help you write every single supplemental for every single school, with unlimited revisions until you feel they're perfect." },
       act: { title: 'Activities list', body: "We help you choose, order and write every activity inside the Common App's tight character limits, so each line shows real impact." },
-      recs: { title: 'Rec letters + brag sheets', body: 'We help you pick which teachers to ask and build the brag sheet you hand them, so their letters back up and complement the story the rest of your application tells.' },
-      int: { title: 'Interview prep', body: "We'll go through mock interviews in sessions with Razi, a former Harvard alumni interviewer, to make sure you're prepared for every interview after you apply." },
-      list: { title: 'School list + ED', body: 'We build a balanced list with you and plan your early decision and early action strategy, so your best shot goes where it counts.' },
-      twice: { title: '2x a week, one-on-one', body: 'You meet with your expert advisor twice a week, every week, until every essay is done. We have ridiculously high standards, and you can see just how high in our book of essays.', hasLink: true },
-      founder: { title: 'Founder review of everything', body: 'Founder review happens two ways:\n\n1. Together: you, your advisor and Razi meet ' + n + ' times across the application (with the ' + P[this.state.plan].label + ' package) to make sure every essay is going well.\n\n2. Every week: Razi meets with your advisor to review your essays and make sure everything is coming along perfectly.' }
+      recs: { title: 'Rec letters + brag sheets', body: 'We help you pick which teachers to ask and build the brag sheet you hand them, so their letters back up the story the rest of your application tells.' },
+      int: { title: 'Interview prep', body: "Mock interviews in sessions with Razi, a Harvard alumni interviewer, so you're prepared for every interview after you apply." },
+      list: { title: 'School list + ED', body: 'We build a balanced list with you and plan your early decision and early action strategy, so your best shot goes where it counts.' }
     };
-    const infoKey = this.state.info;
+    const goInfo = (k) => (e) => { stop(e); this.setState({ info: k }); later(() => glide('handle')); };
     const fmt = (n) => '$' + Math.round(n).toLocaleString('en-US');
     const s = this.state, sel = P[s.plan], price = sel.full * (1 - t.off);
     const keys = Object.keys(P);
-    const muted = (v) => v === 'Not included' ? '#9AA3B5' : '#1B2A4A';
+    const muted = (v) => v === 'Not included' ? '#8A93A6' : '#1B2A4A';
     return {
+      heroItems: [['Personal statement', 'ps'], ['Supplementals', 'supp'], ['Activities list', 'act'], ['Rec letters + brag sheets', 'recs'], ['Interview prep', 'int'], ['School list + ED', 'list']].map((x) => ({ label: x[0], go: goInfo(x[1]) })),
       plans: keys.map((k) => {
         const on = !s.compare && k === s.plan;
+        const pr = P[k].full * (1 - t.off);
         return {
-          label: P[k].label, tag: P[k].tag, pin: P[k].pin, rec: this.rec === k, price: fmt(P[k].full * (1 - t.off)), was: t.off ? fmt(P[k].full) : '',
-          style: 'position: relative; text-align: left; color: #1B2A4A; background: ' + P[k].bg + '; border: ' + (on ? '3px solid #1B2A4A' : '1px solid rgba(0,0,0,0.06)') + '; padding: 24px 26px 24px; box-shadow: 0 10px 20px rgba(27,42,74,' + (on ? '0.45' : '0.28') + '); transform: rotate(' + (on ? 0 : P[k].tilt) + 'deg) translateY(' + (on ? -6 : 0) + 'px); transition: transform 200ms;',
-          pick: () => { this.setState({ plan: k, compare: false }); later(() => glide('detailcard', 'center')); }
+          label: P[k].label, tag: P[k].tag, rec: this.rec === k, price: fmt(pr), was: t.off ? fmt(P[k].full) : '', monthly: 'or 6 payments of ' + fmt(pr / 6), summary: P[k].summary,
+          style: 'display: block; width: 100%; text-align: left; color: #1B2A4A; background: #FFFFFF; border: ' + (on ? '2px solid #1B2A4A' : '1px solid #DDD8CC') + '; border-top: 6px solid ' + P[k].accent + '; border-radius: 10px; padding: ' + (on ? '21px 27px 23px' : '22px 28px 24px') + '; box-shadow: ' + (on ? '0 14px 34px rgba(27,42,74,0.14)' : '0 1px 2px rgba(27,42,74,0.05)') + '; transition: box-shadow 200ms, border-color 200ms;',
+          pick: () => { this.setState({ plan: k, compare: false }); later(() => glide('detailcard')); }
         };
       }),
       times: Object.keys(T).map((k) => {
         const ok = open(k), on = k === tk;
         return { label: T[k].label + (ok ? '' : ' · ended'), disabled: !ok, pick: () => { if (ok) this.setState({ time: k }); },
-          style: 'padding: 10px 16px; border: none; background: ' + (!ok ? 'rgba(255,255,255,0.55)' : on ? '#FCE38A' : '#FFFFFF') + '; color: ' + (ok ? '#1B2A4A' : '#8A8F99') + '; text-decoration: ' + (ok ? 'none' : 'line-through') + '; font-size: 14px; font-weight: ' + (on ? 800 : 600) + '; box-shadow: ' + (ok ? '0 4px 8px rgba(27,42,74,0.28)' : 'none') + ';' };
+          style: 'min-height: 40px; padding: 8px 14px; border: none; border-radius: 6px; background: ' + (on ? '#1B2A4A' : 'transparent') + '; color: ' + (on ? '#FFFFFF' : ok ? '#1B2A4A' : '#8A8F99') + '; text-decoration: ' + (ok ? 'none' : 'line-through') + '; font-size: 14px; font-weight: 600;' };
       }),
-      toggleCompare: () => { const open = !s.compare; this.setState({ compare: open }); if (open) later(() => { const m = document.getElementById('cmpm'); glide(m && m.offsetParent ? 'cmpm' : 'cmpt', 'center'); }); },
-      compareLabel: s.compare ? 'Back to one' : 'Compare all three',
-      compareStyle: 'margin-left: auto; padding: 11px 18px; border: none; background: ' + (s.compare ? '#1B2A4A' : '#DDEFD5') + '; color: ' + (s.compare ? '#FFFFFF' : '#1B2A4A') + '; font-size: 14px; font-weight: 700; box-shadow: 0 4px 8px rgba(27,42,74,0.3);',
+      toggleCompare: () => { const o = !s.compare; this.setState({ compare: o }); if (o) later(() => { const m = document.getElementById('cmpm'); glide(m && m.offsetParent ? 'cmpm' : 'cmpt'); }); },
+      compareLabel: s.compare ? 'Back to one package' : 'Compare all three',
+      compareStyle: 'min-height: 48px; padding: 10px 18px; border: 1px solid ' + (s.compare ? '#1B2A4A' : '#DDD8CC') + '; border-radius: 8px; background: ' + (s.compare ? '#1B2A4A' : '#FFFFFF') + '; color: ' + (s.compare ? '#FFFFFF' : '#1B2A4A') + '; font-size: 14px; font-weight: 600;',
       single: !s.compare, compare: s.compare,
-      sel: { label: sel.label, price: fmt(price), saveLine: t.off ? 'You save ' + fmt(sel.full - price) + ' signing up ' + t.short : 'Standard pricing', monthlyLine: 'or split into 6 monthly payments of ' + fmt(price / 6), items: ITEMS(sel.i), sessions: ['4', '6', '8'][sel.i] + ' strategy sessions with Razi' },
-      heads: keys.map((k) => ({ label: P[k].label, price: fmt(P[k].full * (1 - t.off)), request: () => this.setState({ plan: k, req: true }), style: 'padding: 22px 16px; text-align: center; background: ' + (k === s.plan ? '#FCE38A' : '#FFFDF5') + ';' })),
-      rows: ROWS.map((r) => ({ k: r.k, w: r.bold ? 800 : 600, a: r.v[0], b: r.v[1], c: r.v[2], c0: muted(r.v[0]), c1: muted(r.v[1]), c2: muted(r.v[2]) })),
-      twiceFront: !s.twice, twiceBack: s.twice, flipTwice: () => this.setState({ twice: !s.twice }),
-      founderFront: !s.founder, founderBack: s.founder, flipFounder: () => this.setState({ founder: !s.founder }), sessionsWord: n,
-      handleFront: !infoKey, handleBack: !!infoKey, hinfo: infoKey ? INFO[infoKey] : { title: '', body: '' }, closeInfo: () => this.setState({ info: null }),
-      info_ps: (e) => { stop(e); this.setState({ info: 'ps' }); later(() => glide('handle', 'center')); }, info_supp: (e) => { stop(e); this.setState({ info: 'supp' }); later(() => glide('handle', 'center')); }, info_act: (e) => { stop(e); this.setState({ info: 'act' }); later(() => glide('handle', 'center')); }, info_recs: (e) => { stop(e); this.setState({ info: 'recs' }); later(() => glide('handle', 'center')); }, info_int: (e) => { stop(e); this.setState({ info: 'int' }); later(() => glide('handle', 'center')); }, info_list: (e) => { stop(e); this.setState({ info: 'list' }); later(() => glide('handle', 'center')); },
+      sel: { label: sel.label, price: fmt(price), saveLine: t.off ? 'You save ' + fmt(sel.full - price) + ' signing up ' + t.short : '', monthlyLine: 'or split into 6 monthly payments of ' + fmt(price / 6), items: ITEMS(sel.i) },
+      heads: keys.map((k) => ({ label: P[k].label, price: fmt(P[k].full * (1 - t.off)), request: () => this.setState({ plan: k, req: true }), style: 'padding: 24px 16px; text-align: center; background: ' + (k === s.plan ? '#FBF8F1' : '#FFFFFF') + ';' })),
+      rows: ROWS.map((r) => ({ k: r.k, a: r.v[0], b: r.v[1], c: r.v[2], c0: muted(r.v[0]), c1: muted(r.v[1]), c2: muted(r.v[2]) })),
+      handleFront: !s.info, handleBack: !!s.info, hinfo: s.info ? INFO[s.info] : { title: '', body: '' }, closeInfo: () => this.setState({ info: null }),
       goSwitch: () => {
         let live = false;
         try { live = /leagueboundconsulting\.com|netlify\.app/.test(window.location.hostname); } catch (e) {}
@@ -446,7 +509,7 @@ class Component extends DCLogic {
         this.setState({ switchNote: true });
         setTimeout(() => this.setState({ switchNote: false }), 2500);
       },
-      switchNote: this.state.switchNote, switchPath: '/guidance' + (this.family ? '?f=' + encodeURIComponent(this.family) : ''),
+      switchNote: s.switchNote, switchPath: '/guidance' + (this.family ? '?f=' + encodeURIComponent(this.family) : ''),
       hasFamily: !!this.family, familyLine: 'the ' + this.family + ' family' + (this.rec ? ' · Razi recommends ' + P[this.rec].label : ''),
       faqs: [
         { q: 'When do applications start?', a: 'The end of May of junior year. From there we work straight through to your last deadline.' },
@@ -454,10 +517,11 @@ class Component extends DCLogic {
         { q: 'How do the early sign-up discounts work?', a: 'Sign up before February 1 for 20% off any package, or before April 1 for 10% off. After that it is standard pricing.' },
         { q: 'Can we pay monthly?', a: 'Yes. Any package can be split into 6 monthly payments.' },
         { q: 'What is the Founder package?', a: 'Everything is one-on-one with Razi himself: every session and every essay. It starts at $16,000 for 3 schools and $25,000 for 10 schools, and early sign-up discounts do not apply.' }
-      ].map((f, i) => ({ q: f.q, a: f.a, open: s.faq === i, sign: s.faq === i ? '−' : '+', toggle: () => this.setState({ faq: s.faq === i ? -1 : i }) })),
+      ].map((f, i) => ({ q: f.q, a: f.a, num: String(i + 1).padStart(2, '0'), open: s.faq === i, sign: s.faq === i ? '−' : '+', toggle: () => this.setState({ faq: s.faq === i ? -1 : i }) })),
       reqOpen: s.req, openReq: () => this.setState({ req: true }), closeReq: () => this.setState({ req: false }),
       reqPkg: sel.label, reqPrice: fmt(price), reqMonthly: '6 × ' + fmt(price / 6),
-      askOpen: s.ask, openAsk: () => this.setState({ ask: true }), closeAsk: () => this.setState({ ask: false })
+      askOpen: s.ask, openAsk: () => this.setState({ ask: true }),
+      askFromFaq: () => { this.setState({ ask: true }); later(() => { try { const el = document.getElementById('founder'); const r = el.getBoundingClientRect(); window.scrollTo({ top: Math.max(0, window.scrollY + r.bottom - window.innerHeight + 30), behavior: 'smooth' }); } catch (e) {} }); }, closeAsk: () => this.setState({ ask: false })
     };
   }
 }
@@ -476,7 +540,7 @@ class Component extends DCLogic {
       if (!live) { done(); return; }
       let q = {};
       try { q = Object.fromEntries(new URLSearchParams(window.location.search)); } catch (e) {}
-      const body = new URLSearchParams(Object.assign({ 'form-name': formName, family: q.f || '', page: window.location.href }, fields)).toString();
+      const body = new URLSearchParams(Object.assign({ 'form-name': formName, family: q.f || '', page: window.location.href, subject: (formName === 'package-request' ? 'Package request: ' + (fields.package || '') + (fields.price ? ' (' + fields.price + ')' : '') : 'Founder package inquiry') + (q.f ? ' · ' + q.f + ' family' : '') + (fields.name ? ' · ' + fields.name : '') }, fields)).toString();
       fetch('/packages/applications.html', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body })
         .then((r) => (r.ok ? done() : fail())).catch(fail);
     };
@@ -514,7 +578,7 @@ class Component extends DCLogic {
       if (!live) { done(); return; }
       let q = {};
       try { q = Object.fromEntries(new URLSearchParams(window.location.search)); } catch (e) {}
-      const body = new URLSearchParams(Object.assign({ 'form-name': formName, family: q.f || '', page: window.location.href }, fields)).toString();
+      const body = new URLSearchParams(Object.assign({ 'form-name': formName, family: q.f || '', page: window.location.href, subject: (formName === 'package-request' ? 'Package request: ' + (fields.package || '') + (fields.price ? ' (' + fields.price + ')' : '') : 'Founder package inquiry') + (q.f ? ' · ' + q.f + ' family' : '') + (fields.name ? ' · ' + fields.name : '') }, fields)).toString();
       fetch('/packages/applications.html', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body })
         .then((r) => (r.ok ? done() : fail())).catch(fail);
     };
