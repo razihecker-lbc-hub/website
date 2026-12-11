@@ -63,3 +63,14 @@ Hand-written static pages in `booklets/` (not a Claude Design export, so a fresh
   everyone to /booklet-thank-you, which shows: seniors (a, b) → essay-review Calendly + CA video; under $2k / 2031+ (d) → course;
   everyone else (c) → guidance-call Calendly + CG video. Calendly links carry utm_source=booklet and utm_campaign=<school>_booklet.
 - Meta pixel PageView only (same as the HubSpot pages had).
+
+## Course page (added Dec 11 2026)
+
+`/course/` holds the From Applicant to Accepted sales page (`index.html`, `guarantee.html`, `img/`).
+It is served at https://course.leagueboundconsulting.com (Netlify domain alias; Wix CNAME `course` →
+`league-bound.netlify.app`, previously pointed at Course Creator 360's `sites.ludicrous.cloud`) and at
+leagueboundconsulting.com/course. Host rules for it sit near the top of `_redirects`, above the `/` rule.
+The checkout is an iframe of the Course Creator 360 offer page, which only works on a real domain
+(Claude artifacts block it). The page shows a per-visitor 48-hour countdown for coupon ACCEPTED20
+(20% off, set up in CC360 Payments → Coupons); the timer lives in the visitor's localStorage.
+It is hand-built, not a Claude Design export.
