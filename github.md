@@ -74,3 +74,8 @@ The checkout is an iframe of the Course Creator 360 offer page, which only works
 (Claude artifacts block it). The page shows a per-visitor 48-hour countdown for coupon ACCEPTED20
 (20% off, set up in CC360 Payments → Coupons); the timer lives in the visitor's localStorage.
 It is hand-built, not a Claude Design export.
+Personal funnel codes (Dec 11 2026): links like `/?code=RAZI20-AB12&off=20&until=<unix seconds>` show that family's
+code, price and a countdown to `until`, remembered in localStorage (`lbc_course_personal`); the page then strips those
+params from the address bar. Anyone who arrived from a funnel email (`lbc_course_funnel`) never sees ACCEPTED20. The
+codes themselves are created in CC360 Payments → Coupons by the Zapier coupon step (one use, 48 hours), on products
+6b186806ad2c6e8036a24376 and 6b1867dcdc23db86cf101b9c.
