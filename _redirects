@@ -13,7 +13,8 @@ https://course.leagueboundconsulting.com/            /course/index.html       20
 https://course.leagueboundconsulting.com/guarantee   /course/guarantee.html   200
 https://course.leagueboundconsulting.com/guarantee/  /course/guarantee.html   200
 /course/guarantee    /course/guarantee.html   200
-/course              /course/                 301
+/course              /course/index.html       200
+/course/             /course/index.html       200
 
 # Root serves the main site page without exposing the filename.
 /                /League%20Bound%20Site.dc.html   200
