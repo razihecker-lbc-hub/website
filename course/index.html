@@ -1352,24 +1352,61 @@ m.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();ste
 
 <script>
 (function(){
-  var KEY='lbc_course_offer_start', LEN=48*3600*1000, start=Date.now();
-  try{var s=parseInt(localStorage.getItem(KEY),10); if(s>0&&s<=Date.now()) start=s; else localStorage.setItem(KEY,String(start));}catch(e){}
+  // Two kinds of offer:
+  // 1. Personal (funnel emails): ?code=RAZI20-AB12&off=20&until=<unix seconds>. Shows that family's code, price and a
+  //    countdown to the exact minute the code stops working in Course Creator 360. Remembered on this device.
+  //    Anyone who has arrived from a funnel email never sees the public code below.
+  // 2. Public: ACCEPTED20, 48 hours from each visitor's first visit (localStorage).
+  var PRICE=299, PKEY='lbc_course_personal', FKEY='lbc_course_funnel', KEY='lbc_course_offer_start', LEN=48*3600*1000;
   var bar=document.getElementById('offer'), clock=document.getElementById('clock'), lines=document.querySelectorAll('[data-offer]');
+  var label=bar.querySelector('.in span'), costs=document.querySelectorAll('.cost b');
+  var orig={label:label.innerHTML, lines:[], costs:[]};
+  for(var i=0;i<lines.length;i++) orig.lines.push(lines[i].innerHTML);
+  for(var j=0;j<costs.length;j++) orig.costs.push(costs[j].textContent);
+  function money(n){n=Math.round(n*100)/100; return '$'+(n%1?n.toFixed(2):String(n));}
+  function store(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+  function read(k){try{return localStorage.getItem(k)}catch(e){return null}}
+
+  var personal=null;
+  try{
+    var q=new URLSearchParams(location.search), c=(q.get('code')||'').toUpperCase(), off=parseInt(q.get('off'),10), until=parseInt(q.get('until'),10);
+    if(/^[A-Z0-9-]{4,24}$/.test(c) && off>=5 && off<=60 && until>1700000000){
+      personal={code:c, off:off, until:until*1000}; store(PKEY,JSON.stringify(personal)); store(FKEY,'1');
+      ['code','off','until'].forEach(function(k){q.delete(k)});
+      var rest=q.toString(); history.replaceState(null,'',location.pathname+(rest?'?'+rest:'')+location.hash);
+    } else if(q.get('utm_medium')==='email'){ store(FKEY,'1'); }
+  }catch(e){}
+  if(!personal){try{personal=JSON.parse(read(PKEY)||'null')}catch(e){personal=null}}
+  var funnel=read(FKEY)==='1';
+
+  var mode, end, code;
+  if(personal && personal.until>Date.now()){
+    mode='personal'; end=personal.until; code=personal.code;
+    var price=money(PRICE*(1-personal.off/100));
+    label.innerHTML='Your personal code <b>'+code+'</b> takes <b>'+personal.off+'% off</b> ('+price+'). It\'s just for you and ends in';
+    if(lines[0]) lines[0].innerHTML='Your code <b>'+code+'</b> takes '+personal.off+'% off: <b>'+price+'</b>. It ends with the timer at the top.';
+    if(lines[1]) lines[1].innerHTML='Enter <b>'+code+'</b> in the coupon box below for '+personal.off+'% off ('+price+'). It only works until the timer at the top runs out.';
+    for(var k=0;k<costs.length;k++) costs[k].textContent=price;
+  } else if(!funnel){
+    mode='public'; code='ACCEPTED20'; end=Date.now()+LEN;
+    var st=parseInt(read(KEY),10); if(st>0&&st<=Date.now()) end=st+LEN; else store(KEY,String(Date.now()));
+  }
   function show(on){bar.hidden=!on; for(var i=0;i<lines.length;i++) lines[i].hidden=!on;}
+  function restore(){label.innerHTML=orig.label; for(var i=0;i<lines.length;i++) lines[i].innerHTML=orig.lines[i]; for(var j=0;j<costs.length;j++) costs[j].textContent=orig.costs[j];}
   function pad(n){return (n<10?'0':'')+n}
   function tick(){
-    var left=start+LEN-Date.now();
-    if(left<=0){show(false);return;}
+    var left=end-Date.now();
+    if(left<=0){show(false); if(mode==='personal') restore(); return;}
     show(true);
     var t=Math.floor(left/1000);
     clock.textContent=pad(Math.floor(t/3600))+':'+pad(Math.floor(t%3600/60))+':'+pad(t%60);
     setTimeout(tick,1000);
   }
-  tick();
+  if(mode) tick(); else show(false);
   var b=document.getElementById('copycode');
   b.addEventListener('click',function(){
     function done(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy code'},1800)}
-    try{navigator.clipboard.writeText('ACCEPTED20').then(done,done)}catch(e){done()}
+    try{navigator.clipboard.writeText(code||'ACCEPTED20').then(done,done)}catch(e){done()}
   });
 })();
 </script>
