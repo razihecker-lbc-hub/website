@@ -37,6 +37,8 @@ https://course.leagueboundconsulting.com/guarantee/  /course/guarantee.html   20
 /privacy-policy    /Privacy%20Policy.dc.html   200
 /privacy-policy/   /Privacy%20Policy.dc.html   200
 /privacy           /privacy-policy             301
+/sms-terms         /privacy-policy#sms         301
+/text-terms        /privacy-policy#sms         301
 
 # Class of 2027 wrap-up forms (student + parent). Post into HubSpot forms.
 /wrapup            /wrapup.html          200
