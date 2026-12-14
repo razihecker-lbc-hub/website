@@ -12,7 +12,10 @@ https://packages.leagueboundconsulting.com/*              /packages/applications
 https://course.leagueboundconsulting.com/            /course/index.html       200
 https://course.leagueboundconsulting.com/guarantee   /course/guarantee.html   200
 https://course.leagueboundconsulting.com/guarantee/  /course/guarantee.html   200
+https://course.leagueboundconsulting.com/book        /course/book.html        200
+https://course.leagueboundconsulting.com/book/       /course/book.html        200
 /course/guarantee    /course/guarantee.html   200
+/course/book         /course/book.html        200
 /course              /course/index.html       200
 /course/             /course/index.html       200
 
