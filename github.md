@@ -24,6 +24,7 @@ note: upload-thankyou/ holds the thank-you page release. Do not upload support.j
 | Home, Services, Results, Resources, Team, Grad, Footer | League Bound Site.dc.html |
 | Law / John Locke / Transfer / Summer / MBA / Founding Strategy / College Essays landings | League Bound Site.dc.html (LANDINGS const) |
 | International Students (/international/college) | International College.dc.html (entry) + League Bound Site.dc.html (LANDINGS.international) |
+| College Guidance Coaching Cohort (/college-guidance-cohort) | League Bound Site.dc.html (LANDINGS.cohort) |
 | Thank You (/thank-you-league-bound-consulting/) | Thank You.dc.html (entry) + League Bound Site.dc.html (LANDINGS.thanks) |
 | Photography, book covers, logos | assets/ |
 | School logos, team photos, testimonial video | mlp/ |
