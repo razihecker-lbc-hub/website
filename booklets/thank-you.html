@@ -9,7 +9,7 @@
 <link rel="icon" href="/assets/logo-lion-gold.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&amp;family=Montserrat:wght@400;500;600;700&amp;display=swap">
-<link rel="stylesheet" href="/booklets/booklet.css">
+<link rel="stylesheet" href="/booklets/booklet.css?v=13">
 <link rel="preload" as="image" href="/assets/booklets/hero-yard.webp">
 <script>
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
@@ -29,6 +29,7 @@ fbq('init','1616404346062246');fbq('track','PageView');
 <span class="over dark">Submission received</span>
 <h1>Thank you. <em>Your essays are on the way.</em></h1>
 <p class="sub">Check your inbox in a minute, and the promotions tab if you don't see it there.</p>
+<div class="ty-vid-top" id="ty-vid-top"></div>
 </div></section>
 <section class="sec" style="padding-top:80px"><div class="wrap">
 <div class="variant" data-variant="plan" hidden>
@@ -64,6 +65,8 @@ fbq('init','1616404346062246');fbq('track','PageView');
   var v = (seg === 'a' || seg === 'b') ? 'review' : (seg === 'd' ? 'course' : 'plan');
   var el = document.querySelector('[data-variant="' + v + '"]'); el.hidden = false;
   var f = el.querySelector('iframe[data-src]'); if (f) f.src = f.getAttribute('data-src');
+  var top = document.getElementById('ty-vid-top'), vw = el.querySelector('.ty-grid > div');
+  if (top && vw && vw.querySelector('.vid')) { top.appendChild(vw); var g = el.querySelector('.ty-grid'); if (g) g.className += ' solo'; }
   var camp = (school ? school.replace(/[^a-z-]/g, '').replace(/-/g, '_') : 'unknown') + '_booklet';
   var c = el.querySelector('.cal[data-cal]');
   if (c && c.getAttribute('data-cal')) {

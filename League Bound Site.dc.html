@@ -2189,7 +2189,13 @@ p  { font-family: var(--font-sans); font-size: var(--type-body-size); line-heigh
           <span style="position: absolute; inset: 0; background: rgba(15,26,46,0.62);"></span>
           <div data-ld-thx style="position: relative; z-index: 2; width: 100%; box-sizing: border-box; max-width: 1280px; margin: 0 auto; padding: 0 24px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 26px;">
             <span style="font-family: var(--font-sans); font-weight: 700; font-size: 12px; letter-spacing: 0.26em; text-transform: uppercase; color: var(--lbc-gold); display: block; align-self: stretch; text-wrap: pretty;">{{ thx.greeting }}</span>
-            <h1 style="font-family: var(--font-serif); font-size: clamp(42px, 7.2vw, 116px); font-weight: 700; line-height: 1.02; color: #FFFFFF; margin: 0; text-wrap: balance;">Your Free Consultation <em style="font-style: italic; color: var(--lbc-gold);">Is Confirmed.</em></h1>
+            <h1 style="font-family: var(--font-serif); font-size: clamp(34px, 4.6vw, 64px); font-weight: 700; line-height: 1.02; color: #FFFFFF; margin: 0; text-wrap: balance;">Your Free Consultation <em style="font-style: italic; color: var(--lbc-gold);">Is Confirmed.</em></h1>
+            <sc-if value="{{ thx.hasVsl }}" hint-placeholder-val="{{ false }}">
+              <div data-thx-vsl style="width: 100%; max-width: 880px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; gap: 12px;">
+                <span style="font-family: var(--font-sans); font-weight: 700; font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--lbc-gold);">Watch before your call &middot; 5 minutes</span>
+                <div style="width: 100%; border-radius: 12px; overflow: hidden; border: 1px solid rgba(202,170,95,0.55); box-shadow: 0 24px 60px rgba(15,26,46,0.5); background: #0B1524;">{{ thx.vslNode }}</div>
+              </div>
+            </sc-if>
             <div style="width: 100%; max-width: 640px; box-sizing: border-box; background: #FEFAF7; border-radius: 12px; padding: 30px 28px 28px; display: flex; flex-direction: column; align-items: center; gap: 14px; box-shadow: 0 24px 60px rgba(15,26,46,0.4);">
               <span style="display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; background: var(--lbc-navy);"><svg width="18" height="14" viewBox="0 0 14 11" aria-hidden="true"><path d="M1 5.5L5 9.5L13 1.5" fill="none" stroke="#CAAA5F" stroke-width="2"></path></svg></span>
               <span style="font-family: var(--font-sans); font-weight: 700; font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--lbc-gold-dark); white-space: nowrap;">Booking received</span>
@@ -2210,14 +2216,7 @@ p  { font-family: var(--font-sans); font-size: var(--type-body-size); line-heigh
               </div>
               <span style="font-size: 14.5px; line-height: 1.6; color: #4A5672; text-wrap: pretty;">Can't find it? Check your spam folder. It will come from <strong style="color: var(--lbc-navy); font-weight: 700;">razihecker@leagueboundconsulting.com</strong> or from Calendly on behalf of Razi Hecker.</span>
             </div>
-            <sc-if value="{{ thx.hasVsl }}" hint-placeholder-val="{{ false }}">
-              <div data-thx-vsl style="width: 100%; max-width: 900px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; gap: 14px; margin-top: 18px;">
-                <span style="font-family: var(--font-sans); font-weight: 700; font-size: 11px; letter-spacing: 0.26em; text-transform: uppercase; color: var(--lbc-gold);">Before your call</span>
-                <h2 style="font-family: var(--font-serif); font-size: clamp(28px, 3.6vw, 44px); font-weight: 700; line-height: 1.12; color: #FFFFFF; margin: 0; text-wrap: balance;">A Quick Video From <em style="font-style: italic; color: var(--lbc-gold);">Razi.</em></h2>
-                <p style="margin: 0 0 6px; max-width: 600px; font-size: 16px; line-height: 1.6; color: rgba(254,250,247,0.86); text-wrap: pretty;">Five minutes on how we work and what we will cover together, so your call can go straight to your student.</p>
-                <div style="width: 100%; border-radius: 12px; overflow: hidden; border: 1px solid rgba(202,170,95,0.55); box-shadow: 0 24px 60px rgba(15,26,46,0.5); background: #0B1524;">{{ thx.vslNode }}</div>
-              </div>
-            </sc-if>
+
           </div>
         </sc-if>
         <sc-if value="{{ ldNotThanks }}" hint-placeholder-val="{{ true }}">
