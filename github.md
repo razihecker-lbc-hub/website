@@ -12,6 +12,12 @@ note: upload-thankyou/ holds the thank-you page release. Do not upload support.j
 - Danya's law school label corrected to "Law School Applicant"
 - Kian videos removed; Jo-An renamed Ju-Li-A
 
+### Repo-only change, 2026-12-14 (not in Claude Design yet)
+- Home hero replaced with the "Blair Arch" design: real Princeton photo (`assets/reserve-princeton-campus.jpg`, flat navy tint, caption), the AI student photo `mlp/bg/hero-bg.jpg` is no longer used on Home. One CTA ("Schedule a Free Consultation"), no extra line under it.
+- Stats moved to a navy band under the hero (4 across, 2x2 on phones, same rise-in animation for each).
+- Written testimonials (`reviewTicker`) now scroll in a strip right under the stats so they show on the first screen; the old lower review marquee on Home was removed. CSS lives in the `[data-bh-*]` block at the end of the helmet styles.
+- A fresh Claude Design export will overwrite this unless the design project is updated to match.
+
 ## Known gaps
 - assets/shanghai-skyline.jpg (9 MB) and assets/international-flags.jpg (6.7 MB) are heavy; compress before or after pushing.
 - mlp/videos/*.mp4 are referenced but binaries can't be verified from here; confirm they exist in the repo.
