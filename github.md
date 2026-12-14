@@ -12,6 +12,9 @@ note: upload-thankyou/ holds the thank-you page release. Do not upload support.j
 - Danya's law school label corrected to "Law School Applicant"
 - Kian videos removed; Jo-An renamed Ju-Li-A
 
+### Repo-only change, 2026-12-14 (not in Claude Design yet)
+- Home hero background swapped from `mlp/bg/hero-bg.jpg` (AI student photo) to `assets/reserve-princeton-campus.jpg` (Blair Arch, Princeton); the hero's desktop and mobile scrims were darkened so text reads on the brighter photo. Layout unchanged. Re-apply after a fresh export.
+
 ## Known gaps
 - assets/shanghai-skyline.jpg (9 MB) and assets/international-flags.jpg (6.7 MB) are heavy; compress before or after pushing.
 - mlp/videos/*.mp4 are referenced but binaries can't be verified from here; confirm they exist in the repo.
