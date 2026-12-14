@@ -648,32 +648,6 @@ p  { font-family: var(--font-sans); font-size: var(--type-body-size); line-heigh
     [data-essay-name] { font-size: 30px !important; }
     [data-essay-tabs] > a { padding: 10px 13px !important; letter-spacing: 0.1em !important; font-size: 10px !important; }
   }
-
-  /* Blair Arch home hero (Dec 2026) */
-  @media (max-width: 1000px) { [data-bh-title] { font-size: 54px !important; } }
-  @media (max-width: 720px) {
-    [data-bh-hero] { min-height: 0 !important; }
-    [data-bh-copy] { padding: 112px 22px 50px !important; }
-    [data-bh-title] { font-size: min(40px, 10vw) !important; line-height: 1.1 !important; }
-    [data-bh-desc] { font-size: 15px !important; line-height: 1.55 !important; margin-top: 16px !important; }
-    [data-bh-cta] { margin-top: 24px !important; }
-    [data-bh-cta] a { display: block !important; text-align: center; padding: 16px 18px !important; }
-    [data-bh-caption] { right: 22px !important; bottom: 18px !important; font-size: 12px !important; }
-    [data-bh-statgrid] { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; padding: 20px 22px !important; gap: 16px 16px !important; }
-    [data-bh-stat] p:first-child { font-size: 30px !important; }
-    [data-bh-stat] p:last-child { font-size: 10px !important; letter-spacing: 0.08em !important; white-space: nowrap; margin-top: 4px !important; }
-    [data-bh-review] { width: 300px !important; }
-  }
-  @media (min-width: 721px) and (max-height: 800px) {
-    [data-bh-hero] { min-height: 0 !important; }
-    [data-bh-copy] { padding: 114px 56px 38px !important; }
-    [data-bh-desc] { margin-top: 16px !important; }
-    [data-bh-cta] { margin-top: 22px !important; }
-    [data-bh-statgrid] { padding: 18px 56px !important; }
-    [data-bh-stat] p:first-child { font-size: 36px !important; }
-    [data-bh-reviews] { padding: 16px 0 !important; }
-  }
-  @media (prefers-reduced-motion: reduce) { [data-bh-stat] { animation: none !important; } }
 </style>
 </helmet>
 
@@ -787,62 +761,65 @@ p  { font-family: var(--font-sans); font-size: var(--type-body-size); line-heigh
   <sc-if value="{{ isHome }}" hint-placeholder-val="{{ false }}">
     <div data-screen-label="Home">
 
-      <section data-bh-hero="true" style="position: relative; overflow: hidden; min-height: max(500px, calc(100svh - 300px)); display: flex; align-items: flex-end; background: #0F1A2E;">
-        <span style="position: absolute; inset: 0; background-image: url('assets/reserve-princeton-campus.jpg'); background-size: cover; background-position: center 35%;"></span>
-        <span style="position: absolute; inset: 0; background: rgba(15,26,46,0.64);"></span>
-        <div data-bh-copy="true" style="position: relative; z-index: 2; width: 100%; max-width: 1400px; margin: 0 auto; padding: 132px 56px 52px; box-sizing: border-box;">
-          <p style="font-weight: 700; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--lbc-gold); margin: 0;">Elite College Consulting</p>
-          <h1 data-bh-title="true" style="font-family: var(--font-serif); font-weight: 700; font-size: clamp(50px, 4.7vw, 68px); line-height: 1.06; letter-spacing: -0.01em; color: #FFFFFF; margin: 18px 0 0; max-width: 820px;">Your Story, <em style="font-style: italic; font-weight: 500; color: #DFC88A;">Told Right.</em><br>For Elite Colleges.</h1>
-          <p data-bh-desc="true" style="font-size: 18px; line-height: 1.6; color: #E4E9F2; margin: 22px 0 0; max-width: 600px;">We help ambitious high school students build standout profiles, master the SAT and ACT, and write applications that sound like them, then get into the schools they've always wanted.</p>
-          <div data-bh-cta="true" style="margin-top: 30px;">
-            <a href="#book-consultation" style="display: inline-block; background: var(--lbc-gold); color: var(--lbc-navy); font-weight: 700; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; padding: 17px 30px; border-radius: 4px;" style-hover="background: var(--lbc-gold-dark); color: var(--lbc-navy);">Schedule a Free Consultation</a>
-          </div>
-        </div>
-        <p data-bh-caption="true" style="position: absolute; z-index: 2; right: 56px; bottom: 22px; margin: 0; font-family: var(--font-serif); font-style: italic; font-size: 14px; color: rgba(255,255,255,0.8);">Blair Arch, Princeton University</p>
-      </section>
-
-      <section data-bh-stats="true" style="background: var(--lbc-navy); border-top: 2px solid var(--lbc-gold);">
-        <div data-bh-statgrid="true" style="max-width: 1400px; margin: 0 auto; padding: 28px 56px; box-sizing: border-box; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px 32px;">
-          <div data-bh-stat="true" style="animation: lbcRise 600ms cubic-bezier(0.16,0.84,0.44,1) 100ms both;">
-            <p style="font-family: var(--font-serif); font-size: 44px; font-weight: 700; line-height: 1.1; color: #FFFFFF; margin: 0;">5.0</p>
-            <p style="font-size: 12px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #C9D1E0; margin: 8px 0 0;">Average Family Rating</p>
-          </div>
-          <div data-bh-stat="true" style="animation: lbcRise 600ms cubic-bezier(0.16,0.84,0.44,1) 220ms both;">
-            <p style="font-family: var(--font-serif); font-size: 44px; font-weight: 700; line-height: 1.1; color: #FFFFFF; margin: 0;">1,000+</p>
-            <p style="font-size: 12px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #C9D1E0; margin: 8px 0 0;">Students Placed</p>
-          </div>
-          <div data-bh-stat="true" style="animation: lbcRise 600ms cubic-bezier(0.16,0.84,0.44,1) 340ms both;">
-            <p style="font-family: var(--font-serif); font-size: 44px; font-weight: 700; line-height: 1.1; color: #FFFFFF; margin: 0;">8x</p>
-            <p style="font-size: 12px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #C9D1E0; margin: 8px 0 0;">Ivy+ Acceptance Rate</p>
-          </div>
-          <div data-bh-stat="true" style="animation: lbcRise 600ms cubic-bezier(0.16,0.84,0.44,1) 460ms both;">
-            <p style="font-family: var(--font-serif); font-size: 44px; font-weight: 700; line-height: 1.1; color: #FFFFFF; margin: 0;">100%</p>
-            <p style="font-size: 12px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #C9D1E0; margin: 8px 0 0;">Ivy+ Consultant Team</p>
-          </div>
-        </div>
-      </section>
-
-      <section data-bh-reviews="true" style="background: #FEFAF7; border-bottom: 1px solid #F0E8DE; padding: 22px 0; overflow-x: clip;">
-        <div data-marquee="true" style="display: flex; width: max-content; animation: lbcMarqueeL 70s linear infinite;">
-          <sc-for list="{{ reviewTicker }}" as="r" hint-placeholder-count="10">
-            <div data-bh-review="true" style="flex-shrink: 0; width: 380px; margin: 0 10px; border-radius: 8px; border: 1px solid #F0E8DE; background: #FFFFFF; padding: 16px 18px; box-sizing: border-box; display: flex; gap: 14px; align-items: flex-start;">
-              <span style="height: 40px; width: 40px; flex-shrink: 0; background-image: url('{{ r.schoolLogo }}'); background-size: contain; background-position: center; background-repeat: no-repeat;"></span>
-              <span style="flex: 1; min-width: 0; display: block;">
-                <span style="display: flex; align-items: center; gap: 8px;">
-                  <span style="display: flex; gap: 2px;">
-                    <img src="assets/star-gold.svg" width="11" height="10" alt="">
-                    <img src="assets/star-gold.svg" width="11" height="10" alt="">
-                    <img src="assets/star-gold.svg" width="11" height="10" alt="">
-                    <img src="assets/star-gold.svg" width="11" height="10" alt="">
-                    <img src="assets/star-gold.svg" width="11" height="10" alt="">
-                  </span>
-                  <span style="font-size: 13px; font-weight: 700; color: var(--lbc-navy); white-space: nowrap;">{{ r.name }}</span>
-                  <span style="font-size: 12px; font-weight: 600; color: var(--lbc-gold-dark); white-space: nowrap;">{{ r.school }}</span>
-                </span>
-                <span data-bh-quote="true" style="display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; margin-top: 6px; font-size: 13.5px; line-height: 1.5; color: #3B4A66;">{{ r.quote }}</span>
-              </span>
+      <section style="position: relative; overflow: hidden; min-height: 100vh; display: flex; align-items: center;">
+        <span style="position: absolute; inset: 0; background-image: url('mlp/bg/hero-bg.jpg'); background-size: cover; background-position: center 35%;"></span>
+        <span data-hero-scrim-d="true" style="position: absolute; inset: 0; background: radial-gradient(ellipse 60% 90% at 45% 50%, rgba(27,42,74,0.04) 0%, rgba(27,42,74,0.35) 55%, rgba(27,42,74,0.65) 100%), linear-gradient(to right, rgba(27,42,74,0.34) 0%, transparent 44%);"></span>
+        <span data-hero-scrim-m="true" style="display: none; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(27,42,74,0.72) 0%, rgba(27,42,74,0.35) 35%, rgba(27,42,74,0.2) 55%, rgba(27,42,74,0.65) 75%, rgba(27,42,74,0.88) 100%);"></span>
+        <div data-hero-grid="true" style="position: relative; z-index: 2; width: 100%; max-width: 1720px; margin: 0 auto; padding: 140px 64px 72px; display: grid; grid-template-columns: minmax(0, 640px) 1fr; column-gap: 48px; align-items: center;">
+          <div data-hero-copy="true" style="grid-column: 1; grid-row: 1; max-width: 640px;">
+            <p data-hero-overline="true" style="font-weight: 700; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--lbc-gold); margin: 0;">Elite College Consulting</p>
+            <h1 data-home-title="true" style="font-family: var(--font-serif); font-weight: 700; font-size: 56px; line-height: 1.15; color: #FFFFFF; margin: 16px 0 0; text-wrap: pretty;">
+              <span>Your Story, <em style="font-style: italic; color: var(--lbc-gold); text-shadow: 1px 1px 2px rgba(0,0,0,0.4);">Told Right.</em></span><br>
+              <span>For Elite Colleges.</span>
+            </h1>
+            <p data-hero-desc="true" style="font-size: 16px; line-height: 1.65; color: rgba(255,255,255,0.8); margin: 24px 0 0; max-width: 460px; text-wrap: pretty;">We help ambitious high-school students build standout profiles, master the SAT/ACT, craft compelling applications, and get accepted to the schools they’ve always dreamed of.</p>
+            <div data-hero-cta="true" style="display: flex; gap: 16px; margin-top: 32px;">
+              <a href="#book-consultation" style="background: var(--lbc-gold); color: #FFFFFF; font-weight: 600; font-size: 15px; padding: 14px 28px; border-radius: 8px;" style-hover="background: #bfa04e; color: #FFFFFF;">Schedule a Free Consultation</a>
             </div>
-          </sc-for>
+          </div>
+          <div data-hero-stats="true" style="grid-column: 1; grid-row: 2; position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 40px; margin-top: 40px; max-width: 460px;">
+            <span style="position: absolute; top: 6px; bottom: 6px; left: 45%; width: 1px; background: rgba(255,255,255,0.25); transform: translateX(-0.5px);"></span>
+            <div>
+              <p style="font-family: var(--font-serif); font-size: 36px; font-weight: 700; color: #FFFFFF; margin: 0;">5.0</p>
+              <p style="font-size: 14px; color: rgba(255,255,255,0.6); margin: 4px 0 0;">Average Rating</p>
+            </div>
+            <div>
+              <p style="font-family: var(--font-serif); font-size: 36px; font-weight: 700; color: #FFFFFF; margin: 0;">1,000+</p>
+              <p style="font-size: 14px; color: rgba(255,255,255,0.6); margin: 4px 0 0;">Students Placed</p>
+            </div>
+            <div>
+              <p style="font-family: var(--font-serif); font-size: 36px; font-weight: 700; color: #FFFFFF; margin: 0;">8X</p>
+              <p style="font-size: 14px; color: rgba(255,255,255,0.6); margin: 4px 0 0;">Ivy+ Acceptance Rate</p>
+            </div>
+            <div>
+              <p style="font-family: var(--font-serif); font-size: 36px; font-weight: 700; color: #FFFFFF; margin: 0;">100%</p>
+              <p style="font-size: 14px; color: rgba(255,255,255,0.6); margin: 4px 0 0;">Ivy+ Consultant Team</p>
+            </div>
+          </div>
+
+          <div data-hero-card="true" style="grid-column: 2; grid-row: 1 / span 2; align-self: center; justify-self: end; width: 400px; margin-right: -24px; flex-shrink: 0;">
+            <div style="border-radius: 12px; background: rgba(15,26,46,0.38); backdrop-filter: blur(14px) saturate(1.1); -webkit-backdrop-filter: blur(14px); border: 1px solid rgba(202,170,95,0.45); box-shadow: 0 18px 44px rgba(15,26,46,0.4); padding: 16px 22px; color: #FFFFFF;">
+              <div style="display: flex; align-items: center; gap: 8px;">
+                <span style="display: flex; gap: 2px;">
+                  <img src="assets/star-gold.svg" width="11" height="10" alt="">
+                  <img src="assets/star-gold.svg" width="11" height="10" alt="">
+                  <img src="assets/star-gold.svg" width="11" height="10" alt="">
+                  <img src="assets/star-gold.svg" width="11" height="10" alt="">
+                  <img src="assets/star-gold.svg" width="11" height="10" alt="">
+                </span>
+                <span style="border-radius: 999px; background: var(--lbc-gold); padding: 3px 11px; font-size: 10px; font-weight: 700; letter-spacing: 0.06em; color: var(--lbc-navy);">{{ heroCard.school }}</span>
+                <span style="margin-left: auto; font-size: 11px; font-weight: 600; color: rgba(255,255,255,0.72);">{{ heroCard.byline }}</span>
+              </div>
+              <div style="margin-top: 10px; height: 58px;">
+                <p style="font-size: 13px; line-height: 1.5; color: #FFFFFF; margin: 0; animation: {{ heroCard.anim }};">{{ heroCard.quote }}</p>
+              </div>
+              <div style="display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: 6px;">
+                <sc-for list="{{ heroDots }}" as="dot" hint-placeholder-count="3">
+                  <button onClick="{{ dot.onClick }}" aria-label="Testimonial" style="border: 0; padding: 0; cursor: pointer; border-radius: 999px; transition: all 300ms cubic-bezier(0.2,0.6,0.2,1); width: {{ dot.w }}; height: 4px; background: {{ dot.bg }};"></button>
+                </sc-for>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -954,7 +931,37 @@ p  { font-family: var(--font-sans); font-size: var(--type-body-size); line-heigh
         </div>
       </section>
 
-            <section style="background: #FFFFFF; border-top: 1px solid rgba(27,42,74,0.07);">
+      <section style="background: #FFFFFF; border-top: 1px solid rgba(27,42,74,0.07); padding: 64px 0; overflow-x: clip;">
+        <div data-marquee="true" style="display: flex; width: max-content; animation: lbcMarqueeL 72s linear infinite;">
+          <sc-for list="{{ reviewTicker }}" as="r" hint-placeholder-count="10">
+            <div style="flex-shrink: 0; width: 360px; margin: 0 12px; border-radius: 16px; border: 1px solid #E5E5E5; background: #FFFFFF; padding: 24px; box-shadow: 0 1px 3px rgba(27,42,74,0.08); display: flex; flex-direction: column;">
+              <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
+                <sc-if value="{{ r.hasAvatar }}" hint-placeholder-val="{{ false }}">
+                  <span style="height: 48px; width: 48px; flex-shrink: 0; border-radius: 50%; background-color: var(--lbc-navy); background-image: url('{{ r.avatar }}'); background-size: cover; background-position: center;"></span>
+                </sc-if>
+                <sc-if value="{{ r.noAvatar }}" hint-placeholder-val="{{ true }}">
+                  <span style="display: flex; height: 48px; width: 48px; align-items: center; justify-content: center; border-radius: 50%; background: var(--lbc-navy); font-size: 16px; font-weight: 600; color: #FFFFFF;">{{ r.initial }}</span>
+                </sc-if>
+                <span style="flex: 1; min-width: 0; display: block;">
+                  <span style="display: block; font-size: 18px; font-weight: 700; color: var(--lbc-navy);">{{ r.name }}</span>
+                  <span style="display: block; font-size: 14px; font-weight: 600; color: var(--lbc-gold);">{{ r.school }}</span>
+                </span>
+                <span style="height: 40px; width: 40px; flex-shrink: 0; background-image: url('{{ r.schoolLogo }}'); background-size: contain; background-position: center; background-repeat: no-repeat;"></span>
+              </div>
+              <span style="display: flex; gap: 3px; margin-bottom: 8px;">
+                <img src="assets/star-gold.svg" width="13" height="12" alt="">
+                <img src="assets/star-gold.svg" width="13" height="12" alt="">
+                <img src="assets/star-gold.svg" width="13" height="12" alt="">
+                <img src="assets/star-gold.svg" width="13" height="12" alt="">
+                <img src="assets/star-gold.svg" width="13" height="12" alt="">
+              </span>
+              <p style="flex: 1; font-size: 14px; line-height: 1.65; color: #404040; margin: 0; text-wrap: pretty;">{{ r.quote }}</p>
+            </div>
+          </sc-for>
+        </div>
+      </section>
+
+      <section style="background: #FFFFFF; border-top: 1px solid rgba(27,42,74,0.07);">
         <div style="position: relative; width: 100%; padding: 40px 32px; text-align: center; overflow: hidden; background-image: url('mlp/bg/service-comparison.jpg'); background-size: cover; background-position: center;">
           <span style="position: absolute; inset: 0; background: rgba(27,42,74,0.8);"></span>
           <div style="position: relative; z-index: 2;">
