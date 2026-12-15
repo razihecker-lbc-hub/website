@@ -7,15 +7,17 @@ https://packages.leagueboundconsulting.com/guidance       /packages/guidance.htm
 https://packages.leagueboundconsulting.com/guidance/      /packages/guidance.html       200
 https://packages.leagueboundconsulting.com/*              /packages/applications.html   200
 
+# /book sends students to the in-course "Before you open the full book" check (Course Creator records who agreed).
 # Course sales page at course.leagueboundconsulting.com (files live in /course).
 # Host rules must stay above the "/" rule below. Also reachable at /course/ on the main domain.
 https://course.leagueboundconsulting.com/            /course/index.html       200
 https://course.leagueboundconsulting.com/guarantee   /course/guarantee.html   200
 https://course.leagueboundconsulting.com/guarantee/  /course/guarantee.html   200
-https://course.leagueboundconsulting.com/book        /course/book.html        200
-https://course.leagueboundconsulting.com/book/       /course/book.html        200
+https://course.leagueboundconsulting.com/book        https://learn.leagueboundconsulting.com/courses/products/85874e0c-fd74-4078-9e96-529b16e24083/modules/999733b7-0d40-487e-8c62-1484e306c876/lessons/df327d83-1f64-4a99-ac57-ebdc6c8cee8c   302
+https://course.leagueboundconsulting.com/book/       https://learn.leagueboundconsulting.com/courses/products/85874e0c-fd74-4078-9e96-529b16e24083/modules/999733b7-0d40-487e-8c62-1484e306c876/lessons/df327d83-1f64-4a99-ac57-ebdc6c8cee8c   302
 /course/guarantee    /course/guarantee.html   200
-/course/book         /course/book.html        200
+/course/book         https://learn.leagueboundconsulting.com/courses/products/85874e0c-fd74-4078-9e96-529b16e24083/modules/999733b7-0d40-487e-8c62-1484e306c876/lessons/df327d83-1f64-4a99-ac57-ebdc6c8cee8c   302
+/course/book.html    https://learn.leagueboundconsulting.com/courses/products/85874e0c-fd74-4078-9e96-529b16e24083/modules/999733b7-0d40-487e-8c62-1484e306c876/lessons/df327d83-1f64-4a99-ac57-ebdc6c8cee8c   302
 /course              /course/index.html       200
 /course/             /course/index.html       200
 
