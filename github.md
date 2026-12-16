@@ -82,3 +82,14 @@ code, price and a countdown to `until`, remembered in localStorage (`lbc_course_
 params from the address bar. Anyone who arrived from a funnel email (`lbc_course_funnel`) never sees ACCEPTED20. The
 codes themselves are created in CC360 Payments → Coupons by the Zapier coupon step (one use, 48 hours), on products
 6b186806ad2c6e8036a24376 and 6b1867dcdc23db86cf101b9c.
+
+## Course sales page (course/, served at course.leagueboundconsulting.com)
+
+Hand-written, not a Claude Design export. Restructured Dec 16 2026 from Jacob Danis's "Webpage notes":
+attention (hero: value prop, overview video, bundle, $299, big shining button, guarantee) → consulting
+testimonials → Our Results (clearly labeled as consulting students) → Benefits → What's inside (features,
+3-module course overview, Admissions Officer's Guide mini-course with the box mockup, no blurred photo) →
+FAQ → Enroll (checkout embed) → About Razi, library, decision-day texts.
+No public sale: the ACCEPTED20 48-hour timer and the $399 strike-through were removed. Personal funnel codes
+(`?code=&off=&until=`) still show in the top bar and update the price. `course/video/course-overview.mp4` is the
+web encode (720p, CRF 30) of "Web video draft 2".
