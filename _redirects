@@ -87,5 +87,10 @@ https://course.leagueboundconsulting.com/book/       https://learn.leagueboundco
 /Elmayat.html    /                                301!
 /elmayat.html    /                                301!
 
+# Unknown nested paths (like /anything/else) used to load the homepage at the wrong depth, so its
+# scripts and images broke and visitors saw raw {{ placeholders }} and the admin panel. Send them home instead.
+# Real files (closing/, booklets/, course/, vendor/...) are still served first; rules above still win.
+/:first/*        /                                302
+
 # Any other path falls back to the single-page site.
 /*               /League%20Bound%20Site.dc.html   200
