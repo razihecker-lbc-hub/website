@@ -195,7 +195,8 @@ const crmEmail = params.get('email') || '';
 const f = document.getElementById('f');
 const em = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 if (!crmEmail) document.getElementById('who').hidden = false;
-const kid = (params.get('student') || '').trim();
+function nameFromPath(base){ const m = location.pathname.match(new RegExp('^/' + base + '/([^/]+)')); if (!m) return ''; let s = ''; try { s = decodeURIComponent(m[1]); } catch(e) { s = m[1]; } return s.replace(/[-_+]+/g,' ').trim().split(/\s+/).filter(Boolean).map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' '); }
+const kid = (params.get('student') || nameFromPath('parent-wrapup')).trim();
 document.querySelectorAll('.kid').forEach(s => s.textContent = kid || '[Child’s name]');
 
 function radio(n){ const el = f.querySelector('input[name="'+n+'"]:checked'); return el ? el.value : ''; }

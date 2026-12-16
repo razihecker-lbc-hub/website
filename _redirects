@@ -52,6 +52,9 @@ https://course.leagueboundconsulting.com/book/       https://learn.leagueboundco
 /wrapup/           /wrapup.html          200
 /parent-wrapup     /parent-wrapup.html   200
 /parent-wrapup/    /parent-wrapup.html   200
+# Personal links like /parent-wrapup/ananya or /wrapup/ananya: the page reads the name from the path.
+/wrapup/*          /wrapup.html          200
+/parent-wrapup/*   /parent-wrapup.html   200
 
 # One-off dental school wrap-up for Yuchen Wang (same student form, no gift card).
 # /closing on its own falls through to the homepage, so the main /wrapup is not guessable from it.
