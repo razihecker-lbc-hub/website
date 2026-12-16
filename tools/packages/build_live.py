@@ -71,5 +71,5 @@ for f in set(IMG.values()): shutil.copy(os.path.join(IMGSRC, LOCAL.get(f,f)), OU
 shutil.copy(os.environ.get('PKG_RUNTIME','/home/claude/canvas/live/runtime.js'), OUT+'/runtime.js') if os.path.exists(os.environ.get('PKG_RUNTIME','/home/claude/canvas/live/runtime.js')) else None
 PAGES=os.environ.get('PKG_PAGES','applications,guidance').split(',')
 if 'applications' in PAGES: build(os.environ.get('PKG_CA','Between.dc.html'),'Applications','League Bound · College Applications',OUT+'/applications.html')
-if 'guidance' in PAGES: build('GuidanceNotebook.dc.html','Guidance','League Bound · College Guidance',OUT+'/guidance.html')
+if 'guidance' in PAGES: build(os.environ.get('PKG_CG','GuidanceBetween.dc.html'),'Guidance','League Bound · College Guidance',OUT+'/guidance.html')
 print('built', os.listdir(OUT))
