@@ -53,6 +53,11 @@ https://course.leagueboundconsulting.com/book/       https://learn.leagueboundco
 /parent-wrapup     /parent-wrapup.html   200
 /parent-wrapup/    /parent-wrapup.html   200
 
+# One-off dental school wrap-up for Yuchen Wang (same student form, no gift card).
+# /closing on its own falls through to the homepage, so the main /wrapup is not guessable from it.
+/closing/yuchen    /closing/yuchen.html  200
+/closing/yuchen/   /closing/yuchen.html  200
+
 # Booklet sign-up pages (not linked anywhere, noindex). Must stay above the catch-all.
 /harvard-booklet-signup         /booklets/harvard.html         200
 /penn-booklet-signup            /booklets/upenn.html           200
