@@ -108,7 +108,7 @@ html{scroll-padding-top:64px}
 </div></header>
 
 <style>
-.hero{position:relative;overflow:hidden;color:#fff;background:radial-gradient(ellipse 90% 60% at 50% 38%,#2E4E8C 0%,#26437A 45%,#1B2F57 100%)}
+.hero{position:relative;overflow:hidden;color:#fff;background:radial-gradient(ellipse 90% 60% at 50% 38%,rgba(46,78,140,.86) 0%,rgba(38,67,122,.9) 45%,rgba(27,47,87,.96) 100%),url(/course/img/bg-princeton.jpg) center 35%/cover}
 .hero .wrap{position:relative;padding-top:clamp(18px,2vw,26px);padding-bottom:0}
 .htitle{text-align:center;display:grid;justify-items:center;gap:6px}
 .htitle h1{display:grid;justify-items:center;line-height:1;margin:0}
@@ -189,6 +189,7 @@ html{scroll-padding-top:64px}
 .htitle .valprop b{color:var(--gold)}
 .trustline{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 14px;margin-top:8px;font:600 14px/1.3 var(--sans);color:#C9D3E6}
 .trustline i{width:4px;height:4px;border-radius:50%;background:var(--gold);display:inline-block}
+@media(max-width:600px){.trustline{flex-direction:column;gap:2px}.trustline i{display:none}}
 .buy .price{display:flex;align-items:baseline;justify-content:center;gap:10px}
 .buy .price b{font:800 clamp(44px,3.8vw,56px)/1 var(--sans);letter-spacing:-.02em}
 .buy .price span{font:600 14px/1.3 var(--sans);color:#C9D3E6;text-align:left}
@@ -229,7 +230,7 @@ html{scroll-padding-top:64px}
 </section>
 
 <style>
-.results{background:var(--cream)}
+.results{background:linear-gradient(180deg,rgba(254,250,247,.94),rgba(254,250,247,.97)),url(/course/img/bg-yale.jpg) center/cover}
 .results .phead p{color:var(--ink2);max-width:760px}
 .results .hshields{box-shadow:0 18px 40px rgba(27,42,74,.10);border:1px solid var(--warm);margin-top:0}
 .rstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;max-width:1240px;margin:22px auto 0}
@@ -238,6 +239,7 @@ html{scroll-padding-top:64px}
 .rstats span{display:block;margin-top:8px;font-size:14px;line-height:1.4;color:var(--ink2)}
 .rnote{max-width:760px;margin:22px auto 0;text-align:center;font-size:14px;line-height:1.55;color:var(--ink3)}
 @media(max-width:900px){.rstats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1001px) and (hover:hover){.hero,.aog,.enroll,.results{background-attachment:fixed}}
 </style>
 <section class="results band" id="results"><div class="wrap">
   <div class="phead"><div class="label">Our results</div><h2>Where our consulting students got in</h2><p>League Bound has worked one-on-one with students for years. These are their results, and the course is built on the same framework we use with them.</p></div>
@@ -255,25 +257,22 @@ html{scroll-padding-top:64px}
 
 <style>
 .benefits{background:#fff}
-.bengrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.bengrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;max-width:1100px;margin:0 auto}
 .ben{background:var(--cream);border:1px solid var(--warm);border-radius:16px;padding:26px 24px;display:grid;gap:10px;align-content:start}
 .ben .bi{width:48px;height:48px;border-radius:12px;background:var(--blue);display:grid;place-items:center}
 .ben h3{font-size:clamp(21px,1.8vw,24px);color:var(--navy)}
 .ben p{font-size:15.5px;line-height:1.6;color:var(--ink2)}
 .bencta{display:grid;justify-items:center;gap:10px;margin-top:38px}
 .bencta small{font-size:14px;color:var(--ink3)}
-@media(max-width:1000px){.bengrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.bengrid{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="benefits band" id="benefits"><div class="wrap">
   <div class="phead"><div class="label">What you walk away with</div><h2>Write your applications with confidence</h2></div>
   <div class="bengrid">
-    <article class="ben"><span class="bi"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#CAAA5F" stroke-width="2" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.4-7 10-4-1.6-7-5.5-7-10V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><h3>Write with confidence</h3><p>You'll know what a strong personal statement looks like before you write one, so you're never staring at a blank page wondering if you're on the right track.</p></article>
-    <article class="ben"><span class="bi"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#CAAA5F" stroke-width="2" aria-hidden="true"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h5"/></svg></span><h3>Know which frameworks actually work</h3><p>The same thesis, outline and revision steps I use with my own students, shown on real essays that got into schools like Harvard, Stanford, Penn and Cornell.</p></article>
-    <article class="ben"><span class="bi"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#CAAA5F" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg></span><h3>Find the story only you can tell</h3><p>No more worrying that you haven't done anything impressive enough. You'll learn where the best ideas actually hide, which is usually in something small.</p></article>
-    <article class="ben"><span class="bi"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#CAAA5F" stroke-width="2" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><h3>See your essay the way a reader does</h3><p>A former Ivy+ admissions officer walks you through what readers notice, what they skip, and the myths that waste most students' time.</p></article>
-    <article class="ben"><span class="bi"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#CAAA5F" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><h3>Finish without the late-night panic</h3><p>A clear order of steps from the first brainstorm to the final 650 words, so you always know exactly what to work on next.</p></article>
-    <article class="ben"><span class="bi"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#CAAA5F" stroke-width="2" aria-hidden="true"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M2 20c0-3 3-5 6-5s6 2 6 5M14 15.2c.6-.1 1.3-.2 2-.2 3 0 6 2 6 5"/></svg></span><h3>One plan the whole family trusts</h3><p>Parents and students learn the same framework from the same source, so the essay stops being an argument at the kitchen table.</p></article>
+    <article class="ben"><span class="bi"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#CAAA5F" stroke-width="2" aria-hidden="true"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h5"/></svg></span><h3>Stop guessing what works</h3><p>Advice online conflicts, and a lot of it is wrong. You get what actually works, with the fluff cut out and everything in the order you'll use it.</p></article>
+    <article class="ben"><span class="bi"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#CAAA5F" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg></span><h3>You don't need a crazy story</h3><p>My students have gotten into top schools writing about karate, ballet and comedy. You'll learn how to turn something ordinary into an essay that stands out.</p></article>
+    <article class="ben"><span class="bi"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#CAAA5F" stroke-width="2" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg></span><h3>Never start at a blank page</h3><p>Before you write a word, you'll have your values, your moments and a three-sentence thesis mapped out, then you revise draft by draft until it's done.</p></article>
+    <article class="ben"><span class="bi"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#CAAA5F" stroke-width="2" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><h3>See how your file actually gets read</h3><p>A former Ivy League admissions officer shows you what readers notice and what makes them fight for a student in committee.</p></article>
   </div>
   <div class="bencta"><a class="btn btn-gold btn-big shine" href="#checkout" data-checkout>Get the bundle</a><small>$299 one time · 30-day money-back guarantee</small></div>
 </div></section>
@@ -281,6 +280,7 @@ html{scroll-padding-top:64px}
 <style>
 .inside{background:var(--cream)}
 .feats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.feat.wide{grid-column:1/-1;text-align:center;padding:26px 24px;background:var(--navy);border-color:var(--navy)}.feat.wide b{color:var(--gold)}.feat.wide span{color:#D6DEEC;font-size:16px}
 .feat{background:#fff;border:1px solid var(--warm);border-radius:14px;padding:22px 20px;display:grid;gap:6px;align-content:start;box-shadow:0 8px 20px rgba(27,42,74,.05)}
 .feat b{font:800 clamp(26px,2.4vw,34px)/1.05 var(--sans);color:var(--blue);letter-spacing:-.01em}
 .feat span{font-size:15px;line-height:1.5;color:var(--ink2)}
@@ -288,6 +288,8 @@ html{scroll-padding-top:64px}
 .modhead h3{font-size:clamp(28px,2.8vw,38px);color:var(--navy)}
 .modhead p{color:var(--ink2);max-width:680px}
 .mods3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.mods3.five{grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}.mods3.five .m3{padding:20px 18px 22px}.mods3.five h4{font-size:20px}.mods3.five p{font-size:14.5px}
+@media(max-width:1200px){.mods3.five{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .m3{background:#fff;border:1px solid var(--warm);border-top:5px solid var(--blue);border-radius:14px;padding:24px 24px 26px;display:grid;gap:8px;align-content:start}
 .m3 .label{color:var(--goldd)}
 .m3 h4{margin:0;font:700 clamp(22px,1.9vw,26px)/1.15 var(--serif);color:var(--navy)}
@@ -295,33 +297,33 @@ html{scroll-padding-top:64px}
 .watchcta{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px 18px;margin-top:30px}
 .watchcta span{color:var(--ink2);font-weight:600}
 .btn-navy{background:var(--navy);color:#fff;border:1.5px solid var(--navy);gap:10px}.btn-navy:hover{background:var(--blue);border-color:var(--blue)}
-@media(max-width:1000px){.feats{grid-template-columns:repeat(2,minmax(0,1fr))}.mods3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1000px){.feats{grid-template-columns:repeat(2,minmax(0,1fr))}.mods3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.mods3{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:520px){.feat{padding:16px 14px}.feat b{font-size:22px}.feat span{font-size:14px}}
 </style>
 <section class="inside band" id="inside"><div class="wrap">
   <div class="phead"><div class="label">What's inside</div><h2>Everything in the bundle</h2></div>
   <div class="feats">
-    <div class="feat"><b>13</b><span>video lessons with Razi, from finding your story to a finished 650 words</span></div>
-    <div class="feat"><b>~2 hours</b><span>of lessons, self-paced, so you can start today and go at your own speed</span></div>
+    <div class="feat wide"><b>20 videos · 2+ hours</b><span>13 lessons with Razi plus 7 from a former Ivy+ admissions officer, all self-paced, so you can start today and go at your own speed</span></div>
     <div class="feat"><b>Homework</b><span>after every lesson, so you're writing from the very first video</span></div>
-    <div class="feat"><b>7 videos</b><span>in a bonus mini-course from a former Ivy+ admissions officer</span></div>
     <div class="feat"><b>Essay books</b><span>real essays that got in, plus the essays that got me into Harvard</span></div>
     <div class="feat"><b>6 guides</b><span>step-by-step how-tos for the thesis, hooks, Why Us essays, the activities list and more</span></div>
     <div class="feat"><b>Community</b><span>a private group where students ask questions and I jump in to answer</span></div>
-    <div class="feat"><b>30 days</b><span>money-back guarantee, no questions asked</span></div>
   </div>
 
-  <div class="modhead" id="course"><div class="label">The course · with Razi</div><h3>The Personal Statement Framework</h3><p>Three modules, thirteen lessons, and every lesson takes apart a real essay that got in.</p></div>
-  <div class="mods3">
-    <article class="m3"><span class="label">Module 1 · 5 lessons</span><h4>Find Your Story</h4><p>Brainstorm until you find the story only you can tell, starting with your values and the small moments most students overlook.</p></article>
-    <article class="m3"><span class="label">Module 2 · 3 lessons</span><h4>From Idea to Draft</h4><p>Turn that story into a three-sentence thesis and an outline, then write a real first draft.</p></article>
-    <article class="m3"><span class="label">Module 3 · 5 lessons</span><h4>Revise and Finish</h4><p>Revise pass by pass, sharpen the growth, the hook and the ending, and cut to 650 words that sound like you.</p></article>
+  <div class="modhead" id="course"><div class="label">The course · with Razi</div><h3>The Personal Statement Framework</h3><p>Five sections and thirteen lessons, each with homework and real essays from my students taken apart line by line.</p></div>
+  <div class="mods3 five">
+    <article class="m3"><span class="label">Section 1</span><h4>Know what the essay does</h4><p>The three mistakes that sink most essays (no examples, no growth, nothing unique), and real essays that turned the ordinary into the extraordinary.</p></article>
+    <article class="m3"><span class="label">Section 2</span><h4>Brainstorm</h4><p>Your values, objects and rituals, mapped onto growth and meaningful moments, so you never start at a blank page.</p></article>
+    <article class="m3"><span class="label">Section 3</span><h4>Choose your topic and outline</h4><p>Pick your story with the three-sentence thesis, then turn it into an outline that holds together.</p></article>
+    <article class="m3"><span class="label">Section 4</span><h4>Write and revise</h4><p>Examples, examples and more examples, then layering in growth and how to revise every draft.</p></article>
+    <article class="m3"><span class="label">Section 5</span><h4>Hooks and conclusions</h4><p>How to open, how to close, and the last line that brings the reader full circle.</p></article>
   </div>
   <div class="watchcta"><span>Want the full walkthrough?</span><a class="btn btn-navy" href="#top" data-playvideo><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>Watch the course overview</a></div>
 </div></section>
 
 <style>
-.aog{background:radial-gradient(ellipse 90% 70% at 50% 30%,#2A4985,#1B2F57 80%);color:#fff}
+.aog{background:radial-gradient(ellipse 90% 70% at 50% 30%,rgba(42,73,133,.86),rgba(27,47,87,.95) 80%),url(/course/img/bg-harvard-hall.jpg) center 40%/cover;color:#fff}
 .aosplit{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(30px,5vw,72px);align-items:center;max-width:1180px;margin:0 auto}
 .aobox{display:grid;place-items:center;position:relative}
 .aobox::before{content:"";position:absolute;width:80%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(202,170,95,.28),rgba(202,170,95,0) 68%)}
@@ -341,12 +343,13 @@ html{scroll-padding-top:64px}
     <h2>The Admissions Officer's Guide</h2>
     <p class="lead">Seven videos from a former Ivy+ admissions officer on how your file actually gets read on the other side of the table.</p>
     <ul class="aotopics">
-      <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#CAAA5F" stroke-width="2.6" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>How a file is actually read</li>
+      <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#CAAA5F" stroke-width="2.6" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>How an officer reads a file, and what happens in committee</li>
+      <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#CAAA5F" stroke-width="2.6" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>What makes a reader fight for a student</li>
+      <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#CAAA5F" stroke-width="2.6" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Supplements, including short answers</li>
+      <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#CAAA5F" stroke-width="2.6" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>How the activities list is read</li>
+      <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#CAAA5F" stroke-width="2.6" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Recommendation letters: who to ask and how</li>
       <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#CAAA5F" stroke-width="2.6" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Ten personal statement myths</li>
-      <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#CAAA5F" stroke-width="2.6" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Supplemental essays</li>
-      <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#CAAA5F" stroke-width="2.6" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>The activities list</li>
-      <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#CAAA5F" stroke-width="2.6" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Recommendation letters</li>
-      <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#CAAA5F" stroke-width="2.6" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Rapid-fire Q&amp;A: what families ask most</li>
+      <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#CAAA5F" stroke-width="2.6" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>A rapid-fire round of tips</li>
     </ul>
   </div>
 </div></section>
@@ -380,7 +383,7 @@ html{scroll-padding-top:64px}
 <details><summary><span class="qn">02</span><span class="qt">How much does it cost?</span><span class="pm" aria-hidden="true"></span></summary><div class="ans">$299, one time, for the whole bundle: the 13-lesson Personal Statement Framework, the Admissions Officer's Guide, the essay books and how-to guides, and the community. There's no subscription and nothing extra to buy.</div></details>
 <details><summary><span class="qn">03</span><span class="qt">Is this the same as working with League Bound one-on-one?</span><span class="pm" aria-hidden="true"></span></summary><div class="ans">No, and we want that to be clear. The results and reviews on this page come from our one-on-one consulting students. The course is the framework we use with them, taught step by step so any student can follow it on their own, without individual feedback on your drafts. If you want someone working on your essays with you, you can <a href="https://leagueboundconsulting.com/">book a free consult</a> with our team.</div></details>
 <details><summary><span class="qn">04</span><span class="qt">What questions does it answer?</span><span class="pm" aria-hidden="true"></span></summary><div class="ans">"I haven't done anything impressive enough, so what do I even write about?" "Does it have to be a sad story or some huge moment?" "How do I pick one topic when I have five half-ideas?" "How do I make sure my first draft doesn't suck?" "I'm at 900 words, how do I get to 650 without losing what matters?" "What does an admissions officer actually notice?" The course answers every one of these, the same way I answer them for my students one-on-one.</div></details>
-<details><summary><span class="qn">05</span><span class="qt">How long does it take?</span><span class="pm" aria-hidden="true"></span></summary><div class="ans">About two hours of lessons, plus the writing you do between them. Most students work through it over a few weeks.</div></details>
+<details><summary><span class="qn">05</span><span class="qt">How long does it take?</span><span class="pm" aria-hidden="true"></span></summary><div class="ans">About two hours of lessons with me plus the admissions officer mini-course, and the writing you do between them. Most students work through it over a few weeks.</div></details>
 <details><summary><span class="qn">06</span><span class="qt">Is there a money-back guarantee?</span><span class="pm" aria-hidden="true"></span></summary><div class="ans">Yes. If you go through the course and don't feel you got real value from it, email us within 30 days for a full refund, no questions asked. The one exception is the full essay book, More Than a Personal Statement: opening it inside the course ends the guarantee, and you'll be asked to confirm before it opens. <a href="/guarantee">How it works</a>.</div></details>
 <details><summary><span class="qn">07</span><span class="qt">How do I access the course?</span><span class="pm" aria-hidden="true"></span></summary><div class="ans">You'll get a login by email right after you enroll, and you can start lesson one right away.</div></details>
 <details><summary><span class="qn">08</span><span class="qt">Does someone review my essay?</span><span class="pm" aria-hidden="true"></span></summary><div class="ans">Essay editing isn't included in the course. You can ask questions in the course community, and if you want feedback on your drafts, you can book a free essay consult with our team.</div></details>
@@ -389,8 +392,8 @@ html{scroll-padding-top:64px}
 </div></section>
 
 <style>
-.enroll{background:var(--cream)}
-.enroll .phead p{color:var(--ink2);max-width:720px}
+.enroll{background:linear-gradient(180deg,rgba(20,35,63,.88),rgba(27,47,87,.93)),url(/course/img/bg-harvard-bridge.jpg) center 55%/cover;color:#fff}
+.enroll .phead h2{color:#fff}.enroll .phead .label{color:var(--gold)}.enroll .phead p{color:#D6DEEC;max-width:720px}.enroll .bbuy small{color:#C9D3E6}.enroll .bbuy small a,.enroll .bbuy .fallback{color:var(--gold)}.enroll .codeline{color:#E6ECF7}.enroll .codeline b{color:var(--gold)}.enroll .cohead{border:1px solid rgba(255,255,255,.18);border-bottom:0}
 .ecard{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;max-width:1000px;margin:0 auto 34px;background:#fff;border:1px solid var(--warm);border-radius:18px;padding:clamp(22px,3vw,36px);box-shadow:0 16px 40px rgba(27,42,74,.08)}
 .ecard ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .ecard li{display:flex;gap:10px;align-items:flex-start;font-size:15.5px;line-height:1.45;color:var(--ink)}
@@ -413,10 +416,9 @@ html{scroll-padding-top:64px}
   <div class="phead"><div class="label">Ready when you are</div><h2>Get the From Applicant to Accepted bundle</h2><p>Everything on this page, in one place, for one price.</p></div>
   <div class="ecard">
     <ul>
-      <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8C6F2C" stroke-width="2.6" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>The Personal Statement Framework: 13 video lessons with Razi</li>
+      <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8C6F2C" stroke-width="2.6" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>20 videos, 2+ hours: 13 lessons with Razi and 7 from a former Ivy+ admissions officer</li>
       <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8C6F2C" stroke-width="2.6" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Homework after every lesson</li>
-      <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8C6F2C" stroke-width="2.6" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>The Admissions Officer's Guide mini-course</li>
-      <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8C6F2C" stroke-width="2.6" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>The essay books and 6 how-to guides</li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8C6F2C" stroke-width="2.6" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>The essay books and 6 how-to guides</li>
       <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8C6F2C" stroke-width="2.6" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>A private community of students</li>
     </ul>
     <div class="ebuy">
@@ -1490,6 +1492,45 @@ html,body{overflow-x:clip}
   var h=document.querySelector('.nav'),b=h&&h.querySelector('.burger'); if(!b) return;
   b.addEventListener('click',function(){var o=h.classList.toggle('open');b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu')});
   h.querySelectorAll('nav a').forEach(function(a){a.addEventListener('click',function(){h.classList.remove('open');b.setAttribute('aria-expanded','false')})});
+})();
+</script>
+<style>
+/* Scroll-in motion: content is hidden only once this script has started (html.rv), so the page never sits blank */
+.progress{position:fixed;left:0;top:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--gold),#E9CC7E);z-index:60;pointer-events:none}
+html.rv .rv{opacity:0;transform:translateY(38px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s);will-change:opacity,transform}
+html.rv .rv.rv-l{transform:translateX(-70px)}
+html.rv .rv.rv-r{transform:translateX(70px)}
+html.rv .rv.rv-s{transform:scale(.9)}
+html.rv .rv.rv-pop{transform:translateY(18px) scale(.55)}
+html.rv .rv.rv-tilt{transform:perspective(900px) rotateX(14deg) translateY(40px)}
+html.rv .rv.in{opacity:1;transform:none}
+</style>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<script>
+(function(){
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var bar=document.getElementById('progress');
+  function prog(){var h=document.documentElement,m=h.scrollHeight-h.clientHeight;bar.style.transform='scaleX('+(m>0?h.scrollTop/m:0)+')'}
+  addEventListener('scroll',prog,{passive:true});prog();
+  if(reduce||!('IntersectionObserver' in window)) return;
+  function tag(sel,cls,step,base){document.querySelectorAll(sel).forEach(function(el,i){el.classList.add('rv');if(cls)el.classList.add(cls);el.style.setProperty('--d',((base||0)+i*(step||0))+'s')})}
+  tag('.htitle',null);tag('.watch','rv-l',0,.15);tag('.buy','rv-r',0,.25);tag('.tlabel',null,0,.2);
+  tag('.phead,.modhead',null);
+  tag('.hshields img','rv-pop',.07);tag('.rstats div',null,.1);tag('.rnote',null);
+  tag('.ben',null,.12);document.querySelectorAll('.ben').forEach(function(b,i){b.classList.add(i%2?'rv-r':'rv-l')});tag('.bencta','rv-s',0,.2);
+  tag('.feat','rv-s',.08);tag('.m3','rv-tilt',.1);tag('.watchcta',null);
+  tag('.aobox','rv-l');tag('.aosplit>div:last-child','rv-r',0,.1);tag('.aotopics li',null,.07,.3);
+  tag('.fside','rv-l');tag('.faq2 details',null,.06);
+  tag('.ecard','rv-s');tag('.bbuy',null,0,.1);
+  tag('.pframe','rv-l');tag('.ag2>div:last-child','rv-r',0,.1);
+  tag('.libside.ess','rv-l');tag('.libside.gds','rv-r',0,.1);
+  document.documentElement.classList.add('rv');
+  function count(el){var t=el.textContent,m=t.match(/^([\d,]+)(\D*)$/);if(!m)return;var n=+m[1].replace(/,/g,''),suf=m[2],t0=null;
+    function f(ts){if(!t0)t0=ts;var p=Math.min(1,(ts-t0)/1400),v=Math.round(n*(1-Math.pow(1-p,3)));el.textContent=v.toLocaleString('en-US')+suf;if(p<1)requestAnimationFrame(f)}
+    requestAnimationFrame(f)}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var el=e.target;el.classList.add('in');io.unobserve(el);
+    if(el.parentNode&&el.parentNode.classList&&el.parentNode.classList.contains('rstats')){var b=el.querySelector('b');if(b)count(b)}})},{rootMargin:'0px 0px -8% 0px',threshold:.12});
+  document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
 })();
 </script>
 </body>

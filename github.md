@@ -93,3 +93,8 @@ FAQ → Enroll (checkout embed) → About Razi, library, decision-day texts.
 No public sale: the ACCEPTED20 48-hour timer and the $399 strike-through were removed. Personal funnel codes
 (`?code=&off=&until=`) still show in the top bar and update the price. `course/video/course-overview.mp4` is the
 web encode (720p, CRF 30) of "Web video draft 2".
+Dec 16 2026 (round 2, Jacob's follow-up): benefits cut to the four that hold up, worded from Razi's overview video;
+videos combined into one "20 videos · 2+ hours" tile (exact runtime of the AO videos not confirmed); course overview shows
+the video's five sections; AO topics match the seven in the video; campus photos behind hero (Princeton), results (Yale),
+AO (Harvard Memorial Hall) and enroll (Weeks Bridge), fixed/parallax on desktop; scroll-in reveal animations, count-up
+stats and a gold scroll-progress line (script at the bottom of course/index.html; respects reduced motion).
