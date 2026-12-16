@@ -98,3 +98,9 @@ videos combined into one "20 videos · 2+ hours" tile (exact runtime of the AO v
 the video's five sections; AO topics match the seven in the video; campus photos behind hero (Princeton), results (Yale),
 AO (Harvard Memorial Hall) and enroll (Weeks Bridge), fixed/parallax on desktop; scroll-in reveal animations, count-up
 stats and a gold scroll-progress line (script at the bottom of course/index.html; respects reduced motion).
+Dec 16 2026 (round 3, Razi): byline pill at the top of the hero ("By Razi Hecker, Harvard '20 · Published in 50 Successful
+Harvard Application Essays", photo course/img/razi-face.jpg); "essay booklets" and "how-to guides" wording; the five course
+sections are photo cards that open an auto-playing walkthrough modal (lessons, what you walk away with; Esc/arrows/close;
+data lives in the script after the cards); order is now FAQ → Enroll → Library → About → texts, with About restyled light
+so two navy bands never touch; faint campus photos added behind benefits (Columbia), FAQ card (Yale), library (Princeton)
+and About (MIT).
