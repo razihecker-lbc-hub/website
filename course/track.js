@@ -30,6 +30,29 @@
     else utm = JSON.parse(sessionStorage.getItem('lbc_course_utm') || '{}');
   } catch (e) {}
   var src = utm.utm_source || 'direct';
+
+  // Who clicked: emails can add &e=<base64url email> (same encoding as the open pixel). Each visit and the
+  // first "Get the bundle" click become notes on that HubSpot contact via the sales email tracking Zap.
+  var HOOK = 'https://hooks.zapier.com/hooks/catch/26892911/455iqdo/';
+  var lead = '';
+  try {
+    var qe = new URLSearchParams(location.search).get('e');
+    if (qe) {
+      lead = qe; sessionStorage.setItem('lbc_course_lead', qe);
+      var q2 = new URLSearchParams(location.search); q2.delete('e');
+      var rest2 = q2.toString(); history.replaceState(null, '', location.pathname + (rest2 ? '?' + rest2 : '') + location.hash);
+    } else { lead = sessionStorage.getItem('lbc_course_lead') || ''; }
+  } catch (e) {}
+  var campaignTag = utm.utm_campaign || 'course';
+  function ping(n, t) {
+    if (!lead) return;
+    try { (new Image()).src = HOOK + '?e=' + encodeURIComponent(lead) + '&n=' + encodeURIComponent(n) + '&t=' + encodeURIComponent(t) + '&k=' + encodeURIComponent(campaignTag); } catch (e) {}
+  }
+  if (lead) {
+    clar('set', 'lead', 'yes');
+    try { var em = atob(lead.replace(/-/g, '+').replace(/_/g, '/')); clar('identify', em); } catch (e) {}
+    try { if (!sessionStorage.getItem('lbc_course_visit_sent')) { sessionStorage.setItem('lbc_course_visit_sent', '1'); ping('link', 'clicked, visited the course page'); } } catch (e) { ping('link', 'clicked, visited the course page'); }
+  }
   clar('set', 'source', src);
   if (utm.utm_campaign) clar('set', 'campaign', utm.utm_campaign);
 
@@ -66,7 +89,7 @@
       if (a.hasAttribute('data-close')) where = 'walkthrough';
       fb('trackCustom', 'CourseCTAClick', { location: where, source: src });
       clar('event', 'cta_' + where);
-      if (!started) { started = true; fb('track', 'InitiateCheckout', content); clar('event', 'initiate_checkout'); }
+      if (!started) { started = true; fb('track', 'InitiateCheckout', content); clar('event', 'initiate_checkout'); ping('course page', 'Get the bundle clicked'); }
     }, true);
 
     // Checkout embed actually seen
