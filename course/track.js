@@ -51,7 +51,7 @@
   if (lead) {
     clar('set', 'lead', 'yes');
     try { var em = atob(lead.replace(/-/g, '+').replace(/_/g, '/')); clar('identify', em); } catch (e) {}
-    try { if (!sessionStorage.getItem('lbc_course_visit_sent')) { sessionStorage.setItem('lbc_course_visit_sent', '1'); ping('link', 'clicked, visited the course page'); } } catch (e) { ping('link', 'clicked, visited the course page'); }
+    try { if (!sessionStorage.getItem('lbc_course_visit_sent')) { sessionStorage.setItem('lbc_course_visit_sent', '1'); ping('course link clicked, course page', 'opened'); } } catch (e) { ping('course link clicked, course page', 'opened'); }
   }
   clar('set', 'source', src);
   if (utm.utm_campaign) clar('set', 'campaign', utm.utm_campaign);
@@ -89,7 +89,7 @@
       if (a.hasAttribute('data-close')) where = 'walkthrough';
       fb('trackCustom', 'CourseCTAClick', { location: where, source: src });
       clar('event', 'cta_' + where);
-      if (!started) { started = true; fb('track', 'InitiateCheckout', content); clar('event', 'initiate_checkout'); ping('course page', 'Get the bundle clicked'); }
+      if (!started) { started = true; fb('track', 'InitiateCheckout', content); clar('event', 'initiate_checkout'); ping('Get the bundle clicked, checkout', 'opened'); }
     }, true);
 
     // Checkout embed actually seen
