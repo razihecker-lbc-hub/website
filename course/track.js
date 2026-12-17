@@ -6,7 +6,7 @@
    - Carries utm_* tags from the page URL into the Course Creator 360 checkout (iframe + fallback link),
      so orders can be tied to the email, site link or ad that sent them. */
 (function () {
-  var CLARITY_ID = ''; // e.g. 'abc123xyz' from clarity.microsoft.com > Settings > Setup
+  var CLARITY_ID = 'zu94pkkann'; // e.g. 'abc123xyz' from clarity.microsoft.com > Settings > Setup
   var PRICE = 299;
 
   // Clarity
