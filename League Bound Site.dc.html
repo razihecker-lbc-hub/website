@@ -396,7 +396,7 @@ p  { font-family: var(--font-sans); font-size: var(--type-body-size); line-heigh
     [data-ct-ctas] { justify-content: center; }
     [data-ct-hero] img { max-width: 360px !important; margin: 0 auto; }
     [data-ct-parts] { grid-template-columns: 1fr !important; max-width: 520px; margin: 0 auto; }
-    [data-ct-sec] { grid-template-columns: 1fr !important; }
+    [data-ct-sec] { grid-template-columns: 1fr !important; position: static !important; margin-bottom: 24px !important; transform: none !important; filter: none !important; }
     [data-ct-sec-side] { min-height: 220px !important; }
     [data-ct-lib] { grid-template-columns: repeat(3, 1fr) !important; }
   }
@@ -585,7 +585,6 @@ p  { font-family: var(--font-sans); font-size: var(--type-body-size); line-heigh
   @media (prefers-reduced-motion: reduce) {
     [data-site-footer] [style*="lbcPop"] { animation: none !important; opacity: 1 !important; }
   }
-
 
   /* ===== Ad landing pages ===== */
   @media (min-width: 981px) {
@@ -1860,9 +1859,9 @@ p  { font-family: var(--font-sans); font-size: var(--type-body-size); line-heigh
             <span style="display: block; width: 48px; height: 2px; background: var(--lbc-gold); margin: 0 auto 20px;"></span>
             <p style="font-size: 17px; line-height: 1.65; color: var(--fg-2); margin: 0; text-wrap: pretty;">Five sections and thirteen lessons. Every lesson takes apart real essays from our students line by line, and ends with homework that moves your own essay forward.</p>
           </div>
-          <div style="display: flex; flex-direction: column; gap: 28px;">
+          <div data-ct-stack="true" style="display: flex; flex-direction: column; padding-bottom: 40px;">
             <sc-for list="{{ ctSections }}" as="sec" hint-placeholder-count="5">
-              <div data-ct-sec="true" style="display: grid; grid-template-columns: 380px minmax(0, 1fr); border: 1px solid var(--border-warm, #F0E8DE); border-radius: 14px; overflow: hidden; background: #FFFFFF;">
+              <div data-ct-sec="true" style="position: sticky; top: {{ sec.top }}; margin-bottom: {{ sec.gap }}; display: grid; grid-template-columns: 380px minmax(0, 1fr); border: 1px solid var(--border-warm, #F0E8DE); border-radius: 14px; overflow: hidden; background: #FFFFFF; box-shadow: 0 -6px 40px rgba(27,42,74,0.10); transform-origin: 50% 0; will-change: transform;">
                 <div data-ct-sec-side="true" style="position: relative; min-height: 300px; background: var(--lbc-navy);">
                   <span style="position: absolute; inset: 0; display: block; background-image: url('{{ sec.img }}'); background-size: cover; background-position: center;"></span>
                   <span style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(15,26,46,0.35) 0%, rgba(15,26,46,0.88) 100%);"></span>
@@ -1893,6 +1892,18 @@ p  { font-family: var(--font-sans); font-size: var(--type-body-size); line-heigh
               </div>
             </sc-for>
           </div>
+        </div>
+      </section>
+
+      <section style="position: relative; overflow: hidden; background: var(--lbc-navy);">
+        <span style="position: absolute; inset: 0; display: block; background-image: url('course/img/bg-princeton.jpg'); background-size: cover; background-position: center;"></span>
+        <span style="position: absolute; inset: 0; background: rgba(15,26,46,0.84);"></span>
+        <div style="position: relative; z-index: 2; max-width: 760px; margin: 0 auto; padding: 96px 32px 100px; text-align: center;">
+          <span style="display: block; font-weight: 700; font-size: 11px; letter-spacing: 0.26em; text-transform: uppercase; color: var(--lbc-gold); margin-bottom: 18px;">Ready when you are</span>
+          <h2 style="font-family: var(--font-serif); font-weight: 700; font-size: 46px; line-height: 1.1; color: #FFFFFF; margin: 0 0 20px; text-wrap: pretty;">Everything in one place</h2>
+          <p style="font-size: 17px; line-height: 1.7; color: rgba(255,255,255,0.8); margin: 0 auto 30px; max-width: 580px; text-wrap: pretty;">$299 one time for the whole bundle: the thirteen lessons, the Admissions Officer's Guide and the full essay library. It's self-paced, you can start lesson one today, and if it isn't for you, you get a full refund within 30 days, no questions asked.</p>
+          <a href="https://course.leagueboundconsulting.com/?utm_source=website&utm_medium=course_tab&utm_campaign=middle" style="display: inline-block; background: var(--lbc-gold); color: #FFFFFF; font-weight: 700; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; padding: 18px 34px; border-radius: 4px;" style-hover="background: var(--lbc-gold-dark); color: #FFFFFF;">Get the course</a>
+          <p style="font-size: 12.5px; line-height: 1.6; color: rgba(255,255,255,0.55); margin: 30px auto 0; max-width: 560px; text-wrap: pretty;">The course is self-paced and doesn't include one-on-one help or essay editing. If you want someone working on your essays with you, <a href="#" onClick="{{ openCalendly }}" style="color: var(--lbc-gold); text-decoration: underline;">book a free consult</a> with our team.</p>
         </div>
       </section>
 
@@ -1946,18 +1957,6 @@ p  { font-family: var(--font-sans); font-size: var(--type-body-size); line-heigh
               </span>
             </sc-for>
           </div>
-        </div>
-      </section>
-
-      <section style="position: relative; overflow: hidden; background: var(--lbc-navy);">
-        <span style="position: absolute; inset: 0; display: block; background-image: url('course/img/bg-princeton.jpg'); background-size: cover; background-position: center;"></span>
-        <span style="position: absolute; inset: 0; background: rgba(15,26,46,0.84);"></span>
-        <div style="position: relative; z-index: 2; max-width: 760px; margin: 0 auto; padding: 96px 32px 100px; text-align: center;">
-          <span style="display: block; font-weight: 700; font-size: 11px; letter-spacing: 0.26em; text-transform: uppercase; color: var(--lbc-gold); margin-bottom: 18px;">Ready when you are</span>
-          <h2 style="font-family: var(--font-serif); font-weight: 700; font-size: 46px; line-height: 1.1; color: #FFFFFF; margin: 0 0 20px; text-wrap: pretty;">Everything above, in one place</h2>
-          <p style="font-size: 17px; line-height: 1.7; color: rgba(255,255,255,0.8); margin: 0 auto 30px; max-width: 580px; text-wrap: pretty;">$299 one time for the whole bundle, self-paced, and you can start lesson one today. Go through it, and if it isn't for you, you get a full refund within 30 days, no questions asked.</p>
-          <a href="https://course.leagueboundconsulting.com/?utm_source=website&utm_medium=course_tab&utm_campaign=bottom" style="display: inline-block; background: var(--lbc-gold); color: #FFFFFF; font-weight: 700; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; padding: 18px 34px; border-radius: 4px;" style-hover="background: var(--lbc-gold-dark); color: #FFFFFF;">Get the course</a>
-          <p style="font-size: 12.5px; line-height: 1.6; color: rgba(255,255,255,0.55); margin: 30px auto 0; max-width: 560px; text-wrap: pretty;">The course is self-paced and doesn't include one-on-one help or essay editing. If you want someone working on your essays with you, <a href="#" onClick="{{ openCalendly }}" style="color: var(--lbc-gold); text-decoration: underline;">book a free consult</a> with our team.</p>
         </div>
       </section>
 
@@ -2275,7 +2274,6 @@ p  { font-family: var(--font-sans); font-size: var(--type-body-size); line-heigh
       </div>
     </article>
   </sc-if>
-
 
   <sc-if value="{{ isLanding }}" hint-placeholder-val="{{ false }}">
     <div data-screen-label="Landing" style="display: flex; flex-direction: column;">
@@ -2623,7 +2621,6 @@ p  { font-family: var(--font-sans); font-size: var(--type-body-size); line-heigh
       </sc-if>
 
       
-
 
     <sc-if value="{{ ldStoryEarly }}" hint-placeholder-val="{{ false }}">
       <section data-ld-storysec data-thx="{{ ldThxAttr }}" style="order: 50; padding: 84px 0 92px; background: #FFFFFF; border-bottom: 1px solid rgba(27,42,74,0.07);">
@@ -2985,7 +2982,6 @@ p  { font-family: var(--font-sans); font-size: var(--type-body-size); line-heigh
       </section>
       </sc-if>
 
-
       <sc-if value="{{ ldHasGantt }}" hint-placeholder-val="{{ false }}">
       <section style="order: 110; background: #FFFFFF; padding: 92px 0;">
         <div style="max-width: 1200px; margin: 0 auto; padding: 0 40px; box-sizing: border-box;">
@@ -3334,7 +3330,6 @@ p  { font-family: var(--font-sans); font-size: var(--type-body-size); line-heigh
               <a href="#" onClick="{{ setEssayStudent }}" style="white-space: nowrap; font-family: var(--font-sans); font-weight: 700; font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; text-decoration: none; padding: 11px 20px; border-radius: 999px; background: {{ essayTabStuBg }}; color: {{ essayTabStuFg }}; transition: background 140ms, color 140ms;">League Bound Student</a>
             </div>
           </div>
-
 
 <sc-if value="{{ ldEssayMaia }}" hint-placeholder-val="{{ true }}">
           <div data-essay-card style="background: #FEFAF7; border: 1px solid #EADFD1; border-radius: 4px; box-shadow: 0 18px 48px rgba(27,42,74,0.10); padding: 46px 44px 0; max-width: 1060px; margin: 0 auto;">
@@ -3704,9 +3699,7 @@ p  { font-family: var(--font-sans); font-size: var(--type-body-size); line-heigh
       </section>
       </sc-if>
 
-
       
-
 
 
       <sc-if value="{{ ldHasHooks }}" hint-placeholder-val="{{ false }}">
@@ -4705,7 +4698,6 @@ p  { font-family: var(--font-sans); font-size: var(--type-body-size); line-heigh
     </div>
   </sc-if>
 
-
   <sc-if value="{{ videoOpen }}" hint-placeholder-val="{{ false }}">
     <div onClick="{{ closeVideo }}" style="position: fixed; inset: 0; z-index: 90; background: rgba(15,26,46,0.72); display: flex; align-items: center; justify-content: center; padding: 48px;">
       <div style="width: 100%; max-width: 1000px;">
@@ -5136,7 +5128,7 @@ const SEED_WRITTEN = [
     quote: "Josh was very responsive before the session. He helped point out topics/ideas I could focus the essay on and offered several questions to prompt me to dive further into my ideas after our session." },
   { id: 'w31', name: "Beth F.", role: "Parent", school: "UF Honors '29", pinLast: true,
     quote: "Razi made my engineer a writer! JJ was very proud of the essay he produced!" },
-  { id: 'w32', name: "Beth F.", role: "Parent", school: "Nursing", pinLast: true,
+  { id: 'w32', name: "Beth F.", role: "Parent", school: "Penn State BSN", pinLast: true,
     quote: "Gabriel was easy for Leah to connect with and very kind and supportive." }
 
 ];
@@ -6092,6 +6084,26 @@ class Component extends DCLogic {
   };
 
   componentDidMount() {
+    // Course tab: framework cards stack as you scroll; the one underneath shrinks and dims.
+    this._ctFx = () => {
+      if (this._ctRaf) return;
+      this._ctRaf = requestAnimationFrame(() => {
+        this._ctRaf = null;
+        if (this.state.view !== 'coursetour') return;
+        const cards = document.querySelectorAll('[data-ct-sec]');
+        const off = window.innerWidth <= 980 || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+        cards.forEach((c, i) => {
+          const next = cards[i + 1];
+          if (off || !next) { c.style.transform = ''; c.style.filter = ''; return; }
+          const r = c.getBoundingClientRect(), nr = next.getBoundingClientRect();
+          const k = Math.max(0, Math.min(1, (r.bottom - nr.top) / r.height));
+          c.style.transform = 'scale(' + (1 - 0.06 * k).toFixed(4) + ')';
+          c.style.filter = 'brightness(' + (1 - 0.3 * k).toFixed(3) + ')';
+        });
+      });
+    };
+    window.addEventListener('scroll', this._ctFx, { passive: true });
+    window.addEventListener('resize', this._ctFx);
     // Real URLs per screen (live site only; inert in previews where the path is a filename).
     const PATHS = { home: '/', applications: '/college-applications', guidance: '/college-guidance', grad: '/graduate-admissions', team: '/team', blog: '/blog', resources: '/resources', testimonials: '/results', law: '/get-started-law-school', johnlocke: '/john-locke-essay', transfer: '/transfer-essays', summer: '/summer-programs', mba: '/mba-admissions', guidancestart: '/founding-strategy', essays: '/college-essays', essayreview: '/free-essay-review', coursetour: '/the-course', thanks: '/thank-you-league-bound-consulting' };
     this._paths = PATHS;
@@ -6377,6 +6389,7 @@ class Component extends DCLogic {
   }
 
   componentWillUnmount() {
+    if (this._ctFx) { window.removeEventListener('scroll', this._ctFx); window.removeEventListener('resize', this._ctFx); }
     clearInterval(this.heroTimer);
     if (this._raf) cancelAnimationFrame(this._raf);
     this._raf = null;
@@ -6777,6 +6790,7 @@ class Component extends DCLogic {
       isResourcesPage: isResources,
       isCourseTour,
       ...COURSE_TOUR,
+      ctSections: COURSE_TOUR.ctSections.map((x, i, a) => ({ ...x, top: (112 + i * 18) + 'px', gap: i === a.length - 1 ? '0px' : '26vh' })),
       ctParts: COURSE_TOUR.ctParts.map(p => ({ ...p, onClick: (e) => { if (e) e.preventDefault(); const el = document.getElementById(p.target); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } })),
       goCourseTour: (e) => { if (e) e.preventDefault(); this.setState({ view: 'coursetour', menuOpen: false, mobileOpen: false }); window.scrollTo(0, 0); },
       ctPlayOverview: (e) => { if (e) e.preventDefault(); this.setState({ videoOpen: true, videoSrc: 'course/video/course-overview.mp4', videoTitle: 'From Applicant to Accepted: course overview' }); },
