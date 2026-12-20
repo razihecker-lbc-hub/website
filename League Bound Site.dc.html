@@ -391,6 +391,23 @@ p  { font-family: var(--font-sans); font-size: var(--type-body-size); line-heigh
     [data-an-paper] [style*="font-size: 18px"] { font-size: 16px !important; }
   }
   @media (max-width: 980px) {
+    [data-ct-hero] { grid-template-columns: 1fr !important; gap: 40px !important; padding: 150px 24px 72px !important; text-align: center; }
+    [data-ct-hero] p { margin-left: auto !important; margin-right: auto !important; }
+    [data-ct-ctas] { justify-content: center; }
+    [data-ct-hero] img { max-width: 360px !important; margin: 0 auto; }
+    [data-ct-parts] { grid-template-columns: 1fr !important; max-width: 520px; margin: 0 auto; }
+    [data-ct-sec] { grid-template-columns: 1fr !important; }
+    [data-ct-sec-side] { min-height: 220px !important; }
+    [data-ct-lib] { grid-template-columns: repeat(3, 1fr) !important; }
+  }
+  @media (max-width: 640px) {
+    [data-ct-hero] h1 { font-size: 44px !important; }
+    [data-ct-sec-body] { padding: 26px 20px 24px !important; }
+    [data-ct-ao] { grid-template-columns: 1fr !important; }
+    [data-ct-lib] { grid-template-columns: repeat(2, 1fr) !important; gap: 18px !important; }
+    [data-ct-extras] { flex-direction: column; align-items: center; }
+  }
+  @media (max-width: 980px) {
     [data-res-feature] { grid-template-columns: 1fr !important; gap: 40px !important; text-align: center; }
     [data-res-feature] > div:last-child > span:nth-child(3) { margin-left: auto; margin-right: auto; }
     [data-res-feature] > a:first-child { flex-direction: column !important; text-align: center; padding: 24px !important; gap: 18px !important; }
@@ -723,9 +740,9 @@ p  { font-family: var(--font-sans); font-size: var(--type-body-size); line-heigh
                   <span style="display: block; font-family: var(--font-sans); font-size: 14.5px; font-weight: 700; color: var(--lbc-navy); margin-bottom: 3px;">Resources</span>
                   <span style="display: block; font-size: 11.5px; line-height: 1.45; color: var(--fg-3);">Guides, workbooks, timelines, and recorded teardowns you can use today.</span>
                 </a>
-                <a href="https://course.leagueboundconsulting.com/?utm_source=website&utm_medium=nav&utm_campaign=resources_menu" style="display: block; padding: 14px 18px;" style-hover="background: rgba(27,42,74,0.05);">
+                <a href="/the-course" onClick="{{ goCourseTour }}" style="display: block; padding: 14px 18px;" style-hover="background: rgba(27,42,74,0.05);">
                   <span style="display: block; font-family: var(--font-sans); font-size: 14.5px; font-weight: 700; color: var(--lbc-navy); margin-bottom: 3px;">The Course</span>
-                  <span style="display: block; font-size: 11.5px; line-height: 1.45; color: var(--fg-3);">From Applicant to Accepted, my self-paced personal statement course, built on real essays that got in.</span>
+                  <span style="display: block; font-size: 11.5px; line-height: 1.45; color: var(--fg-3);">From Applicant to Accepted: every lesson, the admissions officer's guide and the essay library, all in one place.</span>
                 </a>
               </span>
             </span>
@@ -757,7 +774,7 @@ p  { font-family: var(--font-sans); font-size: var(--type-body-size); line-heigh
           <a href="#" onClick="{{ goTestimonials }}" style="padding: 16px 0; border-bottom: 1px solid var(--border-warm, #F0E8DE); font-family: var(--font-serif); font-size: 20px; font-weight: 600; color: var(--lbc-navy);" style-hover="color: var(--lbc-gold);">Results</a>
           <a href="#" onClick="{{ goBlog }}" style="padding: 16px 0; border-bottom: 1px solid var(--border-warm, #F0E8DE); font-family: var(--font-serif); font-size: 20px; font-weight: 600; color: var(--lbc-navy);" style-hover="color: var(--lbc-gold);">Blog</a>
           <a href="#" onClick="{{ goResources }}" style="padding: 16px 0; border-bottom: 1px solid var(--border-warm, #F0E8DE); font-family: var(--font-serif); font-size: 20px; font-weight: 600; color: var(--lbc-navy);" style-hover="color: var(--lbc-gold);">Resources</a>
-          <a href="https://course.leagueboundconsulting.com/?utm_source=website&utm_medium=nav&utm_campaign=mobile_menu" style="padding: 16px 0; font-family: var(--font-serif); font-size: 20px; font-weight: 600; color: var(--lbc-navy);" style-hover="color: var(--lbc-gold);">The Course</a>
+          <a href="/the-course" onClick="{{ goCourseTour }}" style="padding: 16px 0; font-family: var(--font-serif); font-size: 20px; font-weight: 600; color: var(--lbc-navy);" style-hover="color: var(--lbc-gold);">The Course</a>
         </div>
       </div>
     </sc-if>
@@ -1773,6 +1790,174 @@ p  { font-family: var(--font-sans); font-size: var(--type-body-size); line-heigh
           <span style="font-weight: 700; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--lbc-gold-dark);">The Admissions Edge</span>
           <span style="font-family: var(--font-serif); font-size: 19px; color: var(--lbc-navy);">Want to see more ideas like this? Subscribe on Substack.</span>
           <a href="https://theadmissionsedge.substack.com" target="_blank" rel="noopener" style="background: var(--lbc-gold); color: var(--lbc-navy); font-weight: 700; font-size: 11.5px; letter-spacing: 0.1em; text-transform: uppercase; padding: 13px 24px; border-radius: 4px;" style-hover="background: var(--lbc-gold-dark); color: var(--lbc-navy);">Subscribe on Substack</a>
+        </div>
+      </section>
+
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ isCourseTour }}" hint-placeholder-val="{{ false }}">
+    <div data-screen-label="The Course">
+
+      <section style="position: relative; overflow: hidden; background: var(--lbc-navy);">
+        <span style="position: absolute; inset: 0; display: block; background-image: url('course/img/bg-harvard-hall.jpg'); background-size: cover; background-position: center 30%;"></span>
+        <span style="position: absolute; inset: 0; background: linear-gradient(100deg, rgba(15,26,46,0.9) 0%, rgba(15,26,46,0.78) 45%, rgba(15,26,46,0.55) 100%);"></span>
+        <div data-ct-hero="true" style="position: relative; z-index: 2; max-width: 1200px; margin: 0 auto; padding: 180px 32px 96px; display: grid; grid-template-columns: minmax(0, 1fr) 460px; gap: 56px; align-items: center;">
+          <div>
+            <span style="display: block; font-weight: 700; font-size: 12px; letter-spacing: 0.26em; text-transform: uppercase; color: var(--lbc-gold); margin-bottom: 22px;">The course · self-paced</span>
+            <h1 data-home-title="true" style="font-family: var(--font-serif); font-weight: 800; font-size: 70px; line-height: 1.04; letter-spacing: -0.025em; color: #FFFFFF; margin: 0 0 24px; text-wrap: pretty;">From Applicant <em style="font-style: italic; color: var(--lbc-gold);">to Accepted.</em></h1>
+            <p style="font-size: 18px; line-height: 1.65; color: rgba(255,255,255,0.82); margin: 0 0 34px; max-width: 560px; text-wrap: pretty;">The same personal statement framework we use with our one-on-one students, taught step by step, from the first brainstorm all the way to the final 650 words. Here is everything inside it.</p>
+            <div data-ct-ctas="true" style="display: flex; gap: 14px; flex-wrap: wrap; align-items: center;">
+              <a href="https://course.leagueboundconsulting.com/?utm_source=website&utm_medium=course_tab&utm_campaign=hero" style="background: var(--lbc-gold); color: #FFFFFF; font-weight: 700; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; padding: 17px 30px; border-radius: 4px;" style-hover="background: var(--lbc-gold-dark); color: #FFFFFF;">Get the course</a>
+              <a href="#" onClick="{{ ctPlayOverview }}" style="display: inline-flex; align-items: center; gap: 12px; color: #FFFFFF; font-weight: 700; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; padding: 16px 24px; border: 1px solid rgba(255,255,255,0.4); border-radius: 4px;" style-hover="border-color: var(--lbc-gold); color: var(--lbc-gold);">
+                <svg width="10" height="11" viewBox="0 0 20 22" aria-hidden="true"><path d="M19 11L0.999999 21.3923L1 0.607696L19 11Z" fill="currentColor"></path></svg>
+                Watch the overview
+              </a>
+            </div>
+          </div>
+          <div style="display: flex; justify-content: center;">
+            <img src="course/img/bundle3d.png" alt="From Applicant to Accepted: the Personal Statement Framework, the Admissions Officer's Guide and the resources" style="width: 100%; max-width: 460px; height: auto; display: block; filter: drop-shadow(0 30px 50px rgba(0,0,0,0.45));">
+          </div>
+        </div>
+      </section>
+
+      <section style="background: var(--bg-warm, #FEFAF7); border-bottom: 1px solid var(--border-warm, #F0E8DE);">
+        <div style="max-width: 1200px; margin: 0 auto; padding: 88px 32px 92px;">
+          <div style="text-align: center; max-width: 700px; margin: 0 auto 48px;">
+            <span style="display: block; font-weight: 700; font-size: 11px; letter-spacing: 0.26em; text-transform: uppercase; color: var(--lbc-gold-dark); margin-bottom: 16px;">What's inside</span>
+            <h2 style="font-family: var(--font-serif); font-weight: 700; font-size: 46px; line-height: 1.1; color: var(--lbc-navy); margin: 0 0 18px; text-wrap: pretty;">Three parts, one bundle</h2>
+            <span style="display: block; width: 48px; height: 2px; background: var(--lbc-gold); margin: 0 auto 20px;"></span>
+            <p style="font-size: 17px; line-height: 1.65; color: var(--fg-2); margin: 0; text-wrap: pretty;">Twenty videos in total, homework after every lesson so you're writing from the very first one, and the essays that actually got our students in.</p>
+          </div>
+          <div data-ct-parts="true" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px;">
+            <sc-for list="{{ ctParts }}" as="p" hint-placeholder-count="3">
+              <a href="#" onClick="{{ p.onClick }}" style="display: flex; flex-direction: column; background: #FFFFFF; border: 1px solid var(--border-warm, #F0E8DE); border-radius: 12px; overflow: hidden; transition: box-shadow 140ms cubic-bezier(0.2,0.6,0.2,1);" style-hover="box-shadow: 0 18px 44px rgba(27,42,74,0.14);">
+                <img src="{{ p.img }}" alt="{{ p.title }}" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block;">
+                <span style="display: flex; flex-direction: column; gap: 10px; padding: 26px 26px 28px;">
+                  <span style="font-weight: 700; font-size: 10.5px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--lbc-gold-dark);">{{ p.count }}</span>
+                  <span style="font-family: var(--font-serif); font-size: 24px; font-weight: 700; color: var(--lbc-navy); line-height: 1.2;">{{ p.title }}</span>
+                  <span style="font-size: 14.5px; line-height: 1.6; color: var(--fg-2); text-wrap: pretty;">{{ p.text }}</span>
+                </span>
+              </a>
+            </sc-for>
+          </div>
+          <div data-ct-extras="true" style="display: flex; justify-content: center; flex-wrap: wrap; gap: 12px 36px; margin-top: 40px;">
+            <sc-for list="{{ ctExtras }}" as="x" hint-placeholder-count="4">
+              <span style="display: inline-flex; align-items: center; gap: 10px; font-size: 14.5px; color: var(--lbc-navy);">
+                <span style="width: 6px; height: 6px; border-radius: 50%; background: var(--lbc-gold); flex-shrink: 0;"></span>
+                <span><b style="font-weight: 700;">{{ x.b }}</b> {{ x.t }}</span>
+              </span>
+            </sc-for>
+          </div>
+        </div>
+      </section>
+
+      <section id="ct-framework" style="background: #FFFFFF; scroll-margin-top: 70px;">
+        <div style="max-width: 1200px; margin: 0 auto; padding: 92px 32px 40px;">
+          <div style="text-align: center; max-width: 720px; margin: 0 auto 56px;">
+            <span style="display: block; font-weight: 700; font-size: 11px; letter-spacing: 0.26em; text-transform: uppercase; color: var(--lbc-gold-dark); margin-bottom: 16px;">The course · with Razi</span>
+            <h2 style="font-family: var(--font-serif); font-weight: 700; font-size: 46px; line-height: 1.1; color: var(--lbc-navy); margin: 0 0 18px; text-wrap: pretty;">The Personal Statement Framework, lesson by lesson</h2>
+            <span style="display: block; width: 48px; height: 2px; background: var(--lbc-gold); margin: 0 auto 20px;"></span>
+            <p style="font-size: 17px; line-height: 1.65; color: var(--fg-2); margin: 0; text-wrap: pretty;">Five sections and thirteen lessons. Every lesson takes apart real essays from our students line by line, and ends with homework that moves your own essay forward.</p>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 28px;">
+            <sc-for list="{{ ctSections }}" as="sec" hint-placeholder-count="5">
+              <div data-ct-sec="true" style="display: grid; grid-template-columns: 380px minmax(0, 1fr); border: 1px solid var(--border-warm, #F0E8DE); border-radius: 14px; overflow: hidden; background: #FFFFFF;">
+                <div data-ct-sec-side="true" style="position: relative; min-height: 300px; background: var(--lbc-navy);">
+                  <span style="position: absolute; inset: 0; display: block; background-image: url('{{ sec.img }}'); background-size: cover; background-position: center;"></span>
+                  <span style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(15,26,46,0.35) 0%, rgba(15,26,46,0.88) 100%);"></span>
+                  <span style="position: relative; z-index: 2; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; gap: 10px; padding: 32px 30px;">
+                    <span style="font-family: var(--font-serif); font-size: 56px; font-weight: 700; line-height: 1; color: var(--lbc-gold);">{{ sec.num }}</span>
+                    <span style="font-weight: 700; font-size: 10.5px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.72);">{{ sec.meta }}</span>
+                    <span style="font-family: var(--font-serif); font-size: 28px; font-weight: 700; line-height: 1.15; color: #FFFFFF;">{{ sec.title }}</span>
+                  </span>
+                </div>
+                <div data-ct-sec-body="true" style="padding: 34px 38px 32px;">
+                  <p style="font-family: var(--font-serif); font-size: 19px; line-height: 1.5; color: var(--lbc-navy); margin: 0 0 22px; text-wrap: pretty;">{{ sec.lead }}</p>
+                  <div style="display: flex; flex-direction: column;">
+                    <sc-for list="{{ sec.lessons }}" as="l" hint-placeholder-count="3">
+                      <div style="display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 14px; padding: 15px 0; border-top: 1px solid var(--border-warm, #F0E8DE);">
+                        <span style="font-weight: 700; font-size: 12px; letter-spacing: 0.08em; color: var(--lbc-gold-dark); padding-top: 3px;">{{ l.n }}</span>
+                        <span style="display: flex; flex-direction: column; gap: 5px;">
+                          <span style="font-weight: 700; font-size: 15.5px; color: var(--lbc-navy);">{{ l.t }}</span>
+                          <span style="font-size: 14.5px; line-height: 1.6; color: var(--fg-2); text-wrap: pretty;">{{ l.d }}</span>
+                        </span>
+                      </div>
+                    </sc-for>
+                  </div>
+                  <div style="margin-top: 6px; padding: 16px 18px; background: var(--bg-warm, #FEFAF7); border-left: 2px solid var(--lbc-gold); border-radius: 0 6px 6px 0;">
+                    <span style="display: block; font-weight: 700; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--lbc-gold-dark); margin-bottom: 6px;">You walk away with</span>
+                    <span style="font-size: 14.5px; line-height: 1.6; color: var(--lbc-navy);">{{ sec.out }}</span>
+                  </div>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </section>
+
+      <section id="ct-ao" style="background: #FFFFFF; scroll-margin-top: 40px;">
+        <div data-res-feature="true" style="max-width: 1200px; margin: 0 auto; padding: 72px 32px 92px; display: grid; grid-template-columns: 300px 1fr; gap: 72px; align-items: center;">
+          <div style="display: flex; justify-content: center;">
+            <img src="course/img/ao-box.png" alt="The Admissions Officer's Guide" style="width: 100%; max-width: 260px; height: auto; display: block; filter: drop-shadow(0 26px 40px rgba(27,42,74,0.3));">
+          </div>
+          <div>
+            <span style="display: block; font-weight: 700; font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--lbc-gold-dark); margin-bottom: 16px;">Bonus mini-course · 7 videos</span>
+            <h2 style="font-family: var(--font-serif); font-weight: 700; font-size: 44px; line-height: 1.1; color: var(--lbc-navy); margin: 0 0 18px; text-wrap: pretty;">The Admissions Officer's Guide</h2>
+            <span style="display: block; width: 48px; height: 2px; background: var(--lbc-gold); margin-bottom: 22px;"></span>
+            <p style="font-size: 17px; line-height: 1.7; color: var(--fg-2); margin: 0 0 24px; text-wrap: pretty;">Seven videos from a former Ivy+ admissions officer on how your file actually gets read on the other side of the table.</p>
+            <div data-ct-ao="true" style="display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px;">
+              <sc-for list="{{ ctAo }}" as="a" hint-placeholder-count="7">
+                <span style="display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 10px; padding: 12px 0; border-top: 1px solid var(--border-warm, #F0E8DE); text-align: left;">
+                  <span style="font-weight: 700; font-size: 12px; color: var(--lbc-gold-dark); padding-top: 2px;">{{ a.n }}</span>
+                  <span style="font-size: 15px; line-height: 1.5; color: var(--lbc-navy);">{{ a.t }}</span>
+                </span>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="ct-library" style="background: var(--bg-warm, #FEFAF7); border-top: 1px solid var(--border-warm, #F0E8DE); border-bottom: 1px solid var(--border-warm, #F0E8DE); scroll-margin-top: 40px;">
+        <div style="max-width: 1200px; margin: 0 auto; padding: 88px 32px 96px;">
+          <div style="text-align: center; max-width: 700px; margin: 0 auto 52px;">
+            <span style="display: block; font-weight: 700; font-size: 11px; letter-spacing: 0.26em; text-transform: uppercase; color: var(--lbc-gold-dark); margin-bottom: 16px;">Resources · included</span>
+            <h2 style="font-family: var(--font-serif); font-weight: 700; font-size: 46px; line-height: 1.1; color: var(--lbc-navy); margin: 0 0 18px; text-wrap: pretty;">The whole League Bound library</h2>
+            <span style="display: block; width: 48px; height: 2px; background: var(--lbc-gold); margin: 0 auto 20px;"></span>
+            <p style="font-size: 17px; line-height: 1.65; color: var(--fg-2); margin: 0; text-wrap: pretty;">Every essay booklet and how-to guide we've made. Reading what worked is the fastest way to see what an admissions officer actually remembers.</p>
+          </div>
+          <span style="display: block; font-weight: 700; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--lbc-navy); margin-bottom: 20px;">6 essay booklets</span>
+          <div data-ct-lib="true" style="display: grid; grid-template-columns: repeat(6, 1fr); gap: 20px; margin-bottom: 52px;">
+            <sc-for list="{{ ctBooks }}" as="b" hint-placeholder-count="6">
+              <span style="display: flex; flex-direction: column; gap: 12px;">
+                <img src="{{ b.img }}" alt="{{ b.t }}" style="width: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: block; border-radius: 4px; box-shadow: 0 14px 28px rgba(27,42,74,0.18);">
+                <span style="font-family: var(--font-serif); font-size: 16px; font-weight: 700; line-height: 1.25; color: var(--lbc-navy);">{{ b.t }}</span>
+                <span style="font-size: 13px; line-height: 1.5; color: var(--fg-2); text-wrap: pretty;">{{ b.d }}</span>
+              </span>
+            </sc-for>
+          </div>
+          <span style="display: block; font-weight: 700; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--lbc-navy); margin-bottom: 20px;">6 how-to guides</span>
+          <div data-ct-lib="true" style="display: grid; grid-template-columns: repeat(6, 1fr); gap: 20px;">
+            <sc-for list="{{ ctGuides }}" as="g" hint-placeholder-count="6">
+              <span style="display: flex; flex-direction: column; gap: 12px;">
+                <img src="{{ g.img }}" alt="{{ g.t }}" style="width: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: block; border-radius: 4px; box-shadow: 0 14px 28px rgba(27,42,74,0.18);">
+                <span style="font-family: var(--font-serif); font-size: 16px; font-weight: 700; line-height: 1.25; color: var(--lbc-navy);">{{ g.t }}</span>
+                <span style="font-size: 13px; line-height: 1.5; color: var(--fg-2); text-wrap: pretty;">{{ g.d }}</span>
+              </span>
+            </sc-for>
+          </div>
+        </div>
+      </section>
+
+      <section style="position: relative; overflow: hidden; background: var(--lbc-navy);">
+        <span style="position: absolute; inset: 0; display: block; background-image: url('course/img/bg-princeton.jpg'); background-size: cover; background-position: center;"></span>
+        <span style="position: absolute; inset: 0; background: rgba(15,26,46,0.84);"></span>
+        <div style="position: relative; z-index: 2; max-width: 760px; margin: 0 auto; padding: 96px 32px 100px; text-align: center;">
+          <span style="display: block; font-weight: 700; font-size: 11px; letter-spacing: 0.26em; text-transform: uppercase; color: var(--lbc-gold); margin-bottom: 18px;">Ready when you are</span>
+          <h2 style="font-family: var(--font-serif); font-weight: 700; font-size: 46px; line-height: 1.1; color: #FFFFFF; margin: 0 0 20px; text-wrap: pretty;">Everything above, in one place</h2>
+          <p style="font-size: 17px; line-height: 1.7; color: rgba(255,255,255,0.8); margin: 0 auto 30px; max-width: 580px; text-wrap: pretty;">$299 one time for the whole bundle, self-paced, and you can start lesson one today. Go through it, and if it isn't for you, you get a full refund within 30 days, no questions asked.</p>
+          <a href="https://course.leagueboundconsulting.com/?utm_source=website&utm_medium=course_tab&utm_campaign=bottom" style="display: inline-block; background: var(--lbc-gold); color: #FFFFFF; font-weight: 700; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; padding: 18px 34px; border-radius: 4px;" style-hover="background: var(--lbc-gold-dark); color: #FFFFFF;">Get the course</a>
+          <p style="font-size: 12.5px; line-height: 1.6; color: rgba(255,255,255,0.55); margin: 30px auto 0; max-width: 560px; text-wrap: pretty;">The course is self-paced and doesn't include one-on-one help or essay editing. If you want someone working on your essays with you, <a href="#" onClick="{{ openCalendly }}" style="color: var(--lbc-gold); text-decoration: underline;">book a free consult</a> with our team.</p>
         </div>
       </section>
 
@@ -4948,9 +5133,92 @@ const SEED_WRITTEN = [
   { id: 'w29', name: "RAM", role: "Parent", school: "College essays",
     quote: "Heading for more sessions to shape the essay to explain in a better way. Key points were noted in the first session. Good experience and expertise." },
   { id: 'w30', name: "QING", role: "Student", school: "College essays",
-    quote: "Josh was very responsive before the session. He helped point out topics/ideas I could focus the essay on and offered several questions to prompt me to dive further into my ideas after our session." }
+    quote: "Josh was very responsive before the session. He helped point out topics/ideas I could focus the essay on and offered several questions to prompt me to dive further into my ideas after our session." },
+  { id: 'w31', name: "Beth F.", role: "Parent", school: "UF Honors '29", pinLast: true,
+    quote: "Razi made my engineer a writer! JJ was very proud of the essay he produced!" },
+  { id: 'w32', name: "Beth F.", role: "Parent", school: "Nursing", pinLast: true,
+    quote: "Gabriel was easy for Leah to connect with and very kind and supportive." }
 
 ];
+
+const COURSE_TOUR = {
+  ctParts: [
+    { img: 'course/img/card-ps.jpg', count: '13 lessons with Razi', title: 'The Personal Statement Framework', text: 'Five sections that take you from finding your story to a finished, revised 650-word essay.', target: 'ct-framework' },
+    { img: 'course/img/card-ao.jpg', count: '7 videos · bonus', title: "The Admissions Officer's Guide", text: 'A former Ivy+ admissions officer on how your file actually gets read, and what makes a reader fight for you.', target: 'ct-ao' },
+    { img: 'course/img/card-res.jpg', count: '6 booklets · 6 guides', title: 'The Resources', text: 'Real essays that got in, my book, my own Harvard essays, and step-by-step guides for the hardest parts of the application.', target: 'ct-library' }
+  ],
+  ctExtras: [
+    { b: 'Homework', t: 'after every lesson' },
+    { b: 'Private community', t: 'for questions' },
+    { b: 'Self-paced,', t: 'start today' },
+    { b: '30-day', t: 'money-back guarantee' }
+  ],
+  ctSections: [
+    { num: '01', meta: 'Section 1 · 2 lessons', title: 'Know what the essay does', img: 'course/img/guide-1.jpg',
+      lead: "Before you write a word, you'll know what 650 words actually have to do, and why an ordinary topic can get you in.",
+      lessons: [
+        { n: '01', t: 'Welcome', d: "How the course works, what you'll write, and how to get the most out of every lesson." },
+        { n: '02', t: 'What Does the Personal Statement Actually Do?', d: 'What admissions officers are really looking for, and the three mistakes that sink most essays: no examples, no growth, nothing unique.' }
+      ],
+      out: 'A clear picture of what a strong personal statement does, with real essays that turned the ordinary into the extraordinary.' },
+    { num: '02', meta: 'Section 2 · 3 lessons', title: 'Brainstorm', img: 'course/img/guide-2.jpg',
+      lead: "Students tell me all the time they don't know what to write about. These three lessons fix that.",
+      lessons: [
+        { n: '03', t: 'Where Do Ideas Come From?', d: 'Where great essay ideas actually come from, and why your best story is usually hiding in something small.' },
+        { n: '04', t: 'Values and the Phone Audit', d: 'Find your values first, then use a phone audit to see what you actually care about day to day.' },
+        { n: '05', t: 'Objects and the Life Map', d: "Use the objects around you and a Life Map of your story to turn up ideas you wouldn't find on your own." }
+      ],
+      out: 'A page of real moments, values and objects mapped onto growth, so you never start at a blank page.' },
+    { num: '03', meta: 'Section 3 · 2 lessons', title: 'Choose your topic and outline', img: 'course/img/guide-3.jpg',
+      lead: 'Pick your story with the three-sentence thesis, then turn it into an outline that holds together through your whole first draft.',
+      lessons: [
+        { n: '06', t: 'The Three-Sentence Thesis', d: "The exercise I run with every student before they write a single word, so the whole essay knows where it's going." },
+        { n: '07', t: 'Building Your Outline', d: 'Turn your thesis into a structure, with the growth and the moments that prove it mapped out before you draft.' }
+      ],
+      out: "One topic you're sure about, and an outline ready to write from." },
+    { num: '04', meta: 'Section 4 · 4 lessons', title: 'Write and revise', img: 'course/img/bg-columbia.jpg',
+      lead: 'Examples, examples and more examples, then the draft-by-draft process I use with my own students.',
+      lessons: [
+        { n: '08', t: 'Examples and Draft 1', d: 'Real essays that got in, taken apart line by line, and then you write your first full draft.' },
+        { n: '09', t: 'The Shapes of Growth', d: 'The different kinds of internal change an essay can show, and how to pick the one that fits your story.' },
+        { n: '10', t: 'Draft 2: Consolidate and Rebuild', d: 'Step back, keep what works, and rebuild the draft around the strongest version of your story.' },
+        { n: '11', t: 'Drafts 3, 4 and 5', d: 'What to fix on each pass, from showing instead of telling to cutting down to 650 without losing what matters.' }
+      ],
+      out: 'A full draft, revised pass by pass, with the growth layered in and cut to 650 words.' },
+    { num: '05', meta: 'Section 5 · 2 lessons', title: 'Hooks and conclusions', img: 'course/img/bg-harvard-bridge.jpg',
+      lead: 'How to write an introduction, a conclusion, and the last line that brings the reader full circle.',
+      lessons: [
+        { n: '12', t: 'Hooks and Conclusions', d: 'How to open so a reader leans in, and how to end so they remember you.' },
+        { n: '13', t: 'Conclusion', d: 'Final checks before you hit submit, and where to go from here.' }
+      ],
+      out: 'An opening that makes a reader lean in, and an ending they remember.' }
+  ],
+  ctAo: [
+    { n: '01', t: 'How an officer reads a file, and what happens in committee' },
+    { n: '02', t: 'What makes a reader fight for a student' },
+    { n: '03', t: 'Supplements, including short answers' },
+    { n: '04', t: 'How the activities list is read' },
+    { n: '05', t: 'Recommendation letters: who to ask and how' },
+    { n: '06', t: 'Ten personal statement myths' },
+    { n: '07', t: 'A rapid-fire round of tips' }
+  ],
+  ctBooks: [
+    { img: 'course/img/mtps-cover.jpg', t: 'More Than a Personal Statement', d: 'My book: the essays that got my students into every elite college, each one broken down.' },
+    { img: 'course/img/cover-harvard.jpg', t: 'The Essays That Got Me Into Harvard', d: "The three essays from my own application to Harvard's Class of 2020." },
+    { img: 'course/img/cover-stanford-yale.jpg', t: 'Stanford & Yale', d: 'Real essays from League Bound students admitted to Stanford and Yale.' },
+    { img: 'course/img/cover-penn.jpg', t: 'Penn', d: 'Four essays from students admitted to the University of Pennsylvania.' },
+    { img: 'course/img/cover-cornell.jpg', t: 'Cornell', d: 'Five essays from students admitted to Cornell.' },
+    { img: 'course/img/cover-ucla-berkeley.jpg', t: 'UCLA & UC Berkeley', d: 'Essays from League Bound students admitted to UCLA and UC Berkeley.' }
+  ],
+  ctGuides: [
+    { img: 'course/img/gd-thesis.jpg', t: 'The Three-Sentence Thesis', d: 'The exercise I run with every student before they write a single word.' },
+    { img: 'course/img/gd-whyhowwhat.jpg', t: 'Why, How, What', d: 'Rethinking the college essay in three parts, so you know what each paragraph is for.' },
+    { img: 'course/img/gd-hooks.jpg', t: 'Hooks', d: 'How to write an opening line that makes a reader lean in.' },
+    { img: 'course/img/gd-whyus.jpg', t: 'What a Why Us Essay Is', d: 'How to build a Why Us essay that works for every school on your list.' },
+    { img: 'course/img/gd-activities.jpg', t: 'The Activities Guide', d: 'How to order, write and prove the ten activities on your Common App.' },
+    { img: 'course/img/gd-cds.jpg', t: 'The CDS Guide', d: 'What colleges say they look for, in the Common Data Set they publish every year.' }
+  ]
+};
 
 const SEED_RESOURCES = [
   { id: 'r1', title: 'The Common App essay workbook', category: 'Guide', kind: 'PDF Guide', author: 'League Bound', date: '38 pages', image: 'assets/book-more-than-personal-statement.jpg',
@@ -5825,7 +6093,7 @@ class Component extends DCLogic {
 
   componentDidMount() {
     // Real URLs per screen (live site only; inert in previews where the path is a filename).
-    const PATHS = { home: '/', applications: '/college-applications', guidance: '/college-guidance', grad: '/graduate-admissions', team: '/team', blog: '/blog', resources: '/resources', testimonials: '/results', law: '/get-started-law-school', johnlocke: '/john-locke-essay', transfer: '/transfer-essays', summer: '/summer-programs', mba: '/mba-admissions', guidancestart: '/founding-strategy', essays: '/college-essays', essayreview: '/free-essay-review', thanks: '/thank-you-league-bound-consulting' };
+    const PATHS = { home: '/', applications: '/college-applications', guidance: '/college-guidance', grad: '/graduate-admissions', team: '/team', blog: '/blog', resources: '/resources', testimonials: '/results', law: '/get-started-law-school', johnlocke: '/john-locke-essay', transfer: '/transfer-essays', summer: '/summer-programs', mba: '/mba-admissions', guidancestart: '/founding-strategy', essays: '/college-essays', essayreview: '/free-essay-review', coursetour: '/the-course', thanks: '/thank-you-league-bound-consulting' };
     this._paths = PATHS;
     requestAnimationFrame(() => this.wireReveal());
     setTimeout(() => this.wireReveal(), 600);
@@ -6278,6 +6546,7 @@ class Component extends DCLogic {
     const isTestimonials = s.view === 'testimonials';
     const isHome = s.view === 'home';
     const isTeam = s.view === 'team';
+    const isCourseTour = s.view === 'coursetour';
     const onLight = isPost || isTestimonials || isTeam;
 
     const heroCardRaw = HOME_HERO_CARDS[s.heroIdx] || HOME_HERO_CARDS[0];
@@ -6396,7 +6665,7 @@ class Component extends DCLogic {
       id: 'hr-' + r.name, name: r.name, school: r.school, avatar: r.avatar || '',
       role: HOME_ROLES[r.name] || 'Student',
       quote: String(r.quote).replace(/^“|”$/g, '')
-    })).concat(s.written).sort((a, b) => String(a.quote).length - String(b.quote).length);
+    })).concat(s.written).sort((a, b) => ((a.pinLast ? 1 : 0) - (b.pinLast ? 1 : 0)) || (String(a.quote).length - String(b.quote).length));
     const shownCount = Math.min(s.writtenCount, writtenAll.length);
     const batchStart = Math.max(0, shownCount - 9);
     const written = writtenAll.slice(0, shownCount)
@@ -6502,10 +6771,15 @@ class Component extends DCLogic {
       hdrText: onLight ? 'var(--lbc-navy)' : '#FFFFFF',
       hdrMuted: 'var(--lbc-gold)',
       hdrHover: 'var(--lbc-gold)',
-      isIndex: !isPost && !isTestimonials && !isHome && !isTeam && !isResources && !isServicePage && !LANDINGS[s.view],
+      isIndex: !isPost && !isTestimonials && !isHome && !isTeam && !isResources && !isCourseTour && !isServicePage && !LANDINGS[s.view],
       isTeam,
       goTeam: (e) => { if (e) e.preventDefault(); this.setState({ view: 'team', menuOpen: false, mobileOpen: false }); window.scrollTo(0, 0); },
       isResourcesPage: isResources,
+      isCourseTour,
+      ...COURSE_TOUR,
+      ctParts: COURSE_TOUR.ctParts.map(p => ({ ...p, onClick: (e) => { if (e) e.preventDefault(); const el = document.getElementById(p.target); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } })),
+      goCourseTour: (e) => { if (e) e.preventDefault(); this.setState({ view: 'coursetour', menuOpen: false, mobileOpen: false }); window.scrollTo(0, 0); },
+      ctPlayOverview: (e) => { if (e) e.preventDefault(); this.setState({ videoOpen: true, videoSrc: 'course/video/course-overview.mp4', videoTitle: 'From Applicant to Accepted: course overview' }); },
       ...(() => {
         const A = isApplications ? ANATOMY.applications : null;
         this._anCfg = A;

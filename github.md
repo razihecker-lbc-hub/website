@@ -15,6 +15,10 @@ note: upload-thankyou/ holds the thank-you page release. Do not upload support.j
 ### Repo-only change, 2026-12-14 (not in Claude Design yet)
 - Home hero background swapped from `mlp/bg/hero-bg.jpg` (AI student photo) to `assets/reserve-princeton-campus.jpg` (Blair Arch, Princeton); the hero's desktop and mobile scrims were darkened so text reads on the brighter photo. Layout unchanged. Re-apply after a fresh export.
 
+### Repo-only change, 2026-12-20 (not in Claude Design yet)
+- New "The Course" screen at /the-course (view `coursetour`, data in the `COURSE_TOUR` const, markup in the `isCourseTour` block after Resources, `data-ct-*` mobile CSS). It walks through every lesson of From Applicant to Accepted, the Admissions Officer's Guide and the essay library, using images from `course/img/`. The Resources dropdown and mobile menu "The Course" items now open this screen; its buttons go to course.leagueboundconsulting.com with utm_medium=course_tab.
+- Written testimonials can set `pinLast: true` to sort to the very end of the Results wall (used for Beth F., JJ and Leah's mom). Re-apply both after a fresh export.
+
 ## Known gaps
 - assets/shanghai-skyline.jpg (9 MB) and assets/international-flags.jpg (6.7 MB) are heavy; compress before or after pushing.
 - mlp/videos/*.mp4 are referenced but binaries can't be verified from here; confirm they exist in the repo.
