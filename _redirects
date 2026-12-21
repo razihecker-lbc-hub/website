@@ -31,7 +31,13 @@ https://course.leagueboundconsulting.com/book/       https://learn.leagueboundco
 /new/shivank-essay       /new/U4-ChrisEssay.dc.html   200
 
 # Root serves the main site page without exposing the filename.
-/                /League%20Bound%20Site.dc.html   200
+# Redesign Dec 2026: the new homepage, College Applications and About pages are standalone files in /new.
+# The old site file still serves every other screen (guidance, results, resources, team, landings).
+/                        /new/U1-GateScroll.dc.html   200
+/college-applications    /new/U6-CAPage.dc.html       200
+/college-applications/   /new/U6-CAPage.dc.html       200
+/about                   /new/U3-About.dc.html        200
+/about/                  /new/U3-About.dc.html        200
 
 # Standalone international landing page. Its own file, its own <head>, no site
 # nav. The 200 keeps the pretty URL in the address bar; the <base href="/"> in

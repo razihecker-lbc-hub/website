@@ -2,14 +2,16 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Admissions file | League Bound Consulting (preview)</title>
+<title>Admissions file | League Bound Consulting</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
 <script src="/new/media-map.js"></script>
 <script src="/support.js"></script>
 <link rel="stylesheet" href="/_ds/league-bound-consulting-design-system-a808bf68-f79a-40a9-9089-9560e6434599/preview/_base.css">
 <link rel="stylesheet" href="/_ds/league-bound-consulting-design-system-a808bf68-f79a-40a9-9089-9560e6434599/colors_and_type.css">
 <script src="/_ds/league-bound-consulting-design-system-a808bf68-f79a-40a9-9089-9560e6434599/_ds_bundle.js"></script>
+<link rel="icon" href="/assets/logo-lion-gold.png">
+<meta name="robots" content="noindex">
+
 </head>
 <body>
 <x-dc>
@@ -61,7 +63,7 @@ a{color:#CAAA5F}a:hover{color:#DFC88A}
 <div style="font-family:'Playfair Display',serif;font-size:28px;font-weight:600;margin-top:6px">{{name}}</div>
 <p style="margin:8px 0 0;font-size:16px;line-height:1.6;color:#E3E8F1">{{body}}</p>
 </div>
-<div style="margin-top:20px"><a href="/new/college-guidance" target="_top" style="display:inline-block;background:#CAAA5F;color:#1B2A4A;border-radius:6px;padding:14px 22px;font-size:12px;font-family:Montserrat,sans-serif;font-weight:700;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;white-space:nowrap">Build every page with us</a></div>
+<div style="margin-top:20px"><a href="/college-guidance" target="_top" style="display:inline-block;background:#CAAA5F;color:#1B2A4A;border-radius:6px;padding:14px 22px;font-size:12px;font-family:Montserrat,sans-serif;font-weight:700;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;white-space:nowrap">Build every page with us</a></div>
 </div>
 <div style="flex:1.4 1 480px;min-width:0">
 <div class="stage" style="position:relative;height:560px;perspective:1400px">
@@ -131,7 +133,7 @@ a{color:#CAAA5F}a:hover{color:#DFC88A}
 class Component extends DCLogic {
   constructor(p){ super(p); this.state = { sel: 0, flip: false }; }
   renderVals(){
-    const CG = ['/new/college-guidance', 'College Guidance'], CA = ['/new/college-applications', 'College Applications'];
+    const CG = ['/college-guidance', 'College Guidance'], CA = ['/new/college-applications', 'College Applications'];
     const L = [
       ['Transcript and test scores', 'Read first, always. Grades, rigor and scores set the baseline. Get them right, and everything after is subjective.', [['Planning', 'your courses from 9th grade, so the rigor is there when they read it', '9TH\u201311TH GRADE', CG], ['Testing', 'with a plan, target scores and SAT or ACT tutors who teach to your gaps', '10TH\u201311TH GRADE', CG]]],
       ['Recommendation letters', 'Two teachers, your counselor, maybe one more. A teacher can only write what they actually saw.', [['Building', 'real relationships with teachers, in class and after it', '9TH\u201311TH GRADE', CG], ['Choosing', 'the two teachers who saw you at your best', 'SPRING OF 11TH', CG], ['Writing', 'a brag sheet full of stories, so your teachers have something to say', 'FALL OF 12TH', CA]]],

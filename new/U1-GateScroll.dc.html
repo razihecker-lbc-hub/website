@@ -2,14 +2,32 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Home | League Bound Consulting (preview)</title>
+<title>College Consulting &amp; Essay Excellence — League Bound</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
 <script src="/new/media-map.js"></script>
 <script src="/support.js"></script>
 <link rel="stylesheet" href="/_ds/league-bound-consulting-design-system-a808bf68-f79a-40a9-9089-9560e6434599/preview/_base.css">
 <link rel="stylesheet" href="/_ds/league-bound-consulting-design-system-a808bf68-f79a-40a9-9089-9560e6434599/colors_and_type.css">
 <script src="/_ds/league-bound-consulting-design-system-a808bf68-f79a-40a9-9089-9560e6434599/_ds_bundle.js"></script>
+<link rel="icon" href="/assets/logo-lion-gold.png">
+<link rel="canonical" href="https://leagueboundconsulting.com/">
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1616404346062246');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1616404346062246&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
 </head>
 <body>
 <x-dc>
@@ -18,7 +36,7 @@
 <style>
 body{margin:0}
 a{color:#CAAA5F}a:hover{color:#DFC88A}
-.bg{position:absolute;inset:-4%;background:url(/new/media/8d7e4272de830ef83a5d0c484aab841d.jpg) center 50%/cover no-repeat}
+.bg{position:absolute;inset:-4%;background:url(/new/media/45f30f3b70f625d35a0fe9b9e8599abe.jpg) center 60%/cover no-repeat}
 .col{position:absolute;top:0;width:calc(25% - 12px);display:flex;flex-direction:column;gap:14px}
 .qc{background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.24);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-radius:14px;padding:18px 18px 16px;color:#fff}
 .qc p{margin:0;font-family:'Playfair Display',serif;font-size:18px;line-height:1.4}
@@ -79,6 +97,111 @@ a{color:#CAAA5F}a:hover{color:#DFC88A}
 .tph img{width:100%;height:100%;display:block;object-fit:cover;object-position:center 22%}
 @keyframes lbcMarqueeL { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce){[data-marquee]{animation:none !important}}
+
+  /* ===== Site footer (merged from Site Footer.dc.html) ===== */
+  /* Cards surface at the centre and fan out to one of four corners. Consecutive
+     cards take opposite corners so two live cards never sit on top of each other. */
+  @keyframes lbcFanTR {
+    0%, 82% { transform: translate3d(-330px, 56px, -900px); opacity: 0 }
+    85%     { opacity: 1 }
+    91%     { transform: translate3d(-92px, 21px, -210px); opacity: 1 }
+    97%     { transform: translate3d(-6px, 2px, 40px); opacity: 1 }
+    100%    { transform: translate3d(0, 0, 96px); opacity: 0 }
+  }
+  @keyframes lbcFanTL {
+    0%, 82% { transform: translate3d(330px, 56px, -900px); opacity: 0 }
+    85%     { opacity: 1 }
+    91%     { transform: translate3d(92px, 21px, -210px); opacity: 1 }
+    97%     { transform: translate3d(6px, 2px, 40px); opacity: 1 }
+    100%    { transform: translate3d(0, 0, 96px); opacity: 0 }
+  }
+  @keyframes lbcFanBR {
+    0%, 82% { transform: translate3d(-330px, -56px, -900px); opacity: 0 }
+    85%     { opacity: 1 }
+    91%     { transform: translate3d(-92px, -21px, -210px); opacity: 1 }
+    97%     { transform: translate3d(-6px, -2px, 40px); opacity: 1 }
+    100%    { transform: translate3d(0, 0, 96px); opacity: 0 }
+  }
+  @keyframes lbcFanBL {
+    0%, 82% { transform: translate3d(330px, -56px, -900px); opacity: 0 }
+    85%     { opacity: 1 }
+    91%     { transform: translate3d(92px, -21px, -210px); opacity: 1 }
+    97%     { transform: translate3d(6px, -2px, 40px); opacity: 1 }
+    100%    { transform: translate3d(0, 0, 96px); opacity: 0 }
+  }
+  [data-site-footer] [data-fx-band] { height: 322px !important; }
+  [data-site-footer] [data-fx-band] > div[style*="clamp"]:nth-child(4n+1) { top: 8px !important; }
+  [data-site-footer] [data-fx-band] > div[style*="clamp"]:nth-child(4n+4) { top: 8px !important; }
+  [data-site-footer] [data-fx-band] > div[style*="clamp"]:nth-child(4n+2) { top: 82px !important; }
+  [data-site-footer] [data-fx-band] > div[style*="clamp"]:nth-child(4n+3) { top: 82px !important; }
+  [data-site-footer] [data-fx-band] > div[style*="clamp"]:nth-child(4n+1) > [style*="lbcPop"] { animation-name: lbcFanTR !important; }
+  [data-site-footer] [data-fx-band] > div[style*="clamp"]:nth-child(4n+2) > [style*="lbcPop"] { animation-name: lbcFanBL !important; }
+  [data-site-footer] [data-fx-band] > div[style*="clamp"]:nth-child(4n+3) > [style*="lbcPop"] { animation-name: lbcFanBR !important; }
+  [data-site-footer] [data-fx-band] > div[style*="clamp"]:nth-child(4n+4) > [style*="lbcPop"] { animation-name: lbcFanTL !important; }
+  @keyframes lbcPop {
+    0%    { transform: translateZ(-760px); opacity: 0 }
+    84%   { opacity: 0 }
+    86.5% { opacity: 1 }
+    95%   { opacity: 1 }
+    97.5% { opacity: 0 }
+    100%  { transform: translateZ(120px); opacity: 0 }
+  }
+    /* Below 1240px the side lanes would cross the centred headline, so shrink them
+     toward their own outer corner instead of letting them run under the text. */
+  @media (max-width: 1439px) {
+    [data-site-footer] [data-fx-band] { height: 286px !important; }
+    [data-site-footer] [style*="right: clamp"] { transform: scale(.79); transform-origin: 100% 0; }
+    [data-site-footer] [style*="left: clamp"] { transform: scale(.79); transform-origin: 0 0; }
+  }
+  @media (max-width: 1240px) {
+    [data-site-footer] [data-fx-band] { height: 262px !important; }
+    [data-site-footer] [data-fx-band] > div[style*="clamp"]:nth-child(4n+2), [data-site-footer] [data-fx-band] > div[style*="clamp"]:nth-child(4n+3) { top: 66px !important; }
+    [data-site-footer] [style*="right: clamp"] { transform: scale(.63); }
+    [data-site-footer] [style*="left: clamp"] { transform: scale(.63); }
+  }
+  @media (max-width: 1040px) {
+    [data-site-footer] [data-fx-band] { height: 262px !important; }
+    [data-site-footer] [style*="right: clamp"] { transform: scale(.64); }
+    [data-site-footer] [style*="left: clamp"] { transform: scale(.64); }
+    [data-site-footer] [data-fx-headline] { font-size: 26px !important; }
+    [data-site-footer] [data-fx-cta] { font-size: 11px !important; padding: 11px 18px !important; }
+  }
+  /* Phones: stack it. Headline and CTA sit at the top, one full-width card lane
+     runs underneath them, so nothing ever covers the consultation button. */
+  /* Phones: one flat card lane, no Z growth, so nothing reaches the CTA. */
+  @keyframes lbcPopM {
+    0%, 82% { transform: translateZ(-620px); opacity: 0 }
+    85%     { opacity: 1 }
+    97%     { transform: translateZ(18px); opacity: 1 }
+    100%    { transform: translateZ(48px); opacity: 0 }
+  }
+  @media (max-width: 720px) {
+    [data-site-footer] [data-fx-band] { height: 476px !important; }
+    [data-site-footer] [data-fx-block] { top: 40px !important; transform: none !important; gap: 0 !important; padding: 0 20px; box-sizing: border-box; display: block !important; }
+    [data-site-footer] [data-fx-headline] { font-size: 27px !important; }
+    [data-site-footer] [data-fx-cta] { position: absolute !important; left: 50% !important; top: 350px !important; transform: translateX(-50%) !important; font-size: 12.5px !important; letter-spacing: 1.9px !important; padding: 17px 30px !important; white-space: nowrap; }
+    /* Match the specificity of the desktop fan rules so the single lane wins. */
+    [data-site-footer] [data-fx-band] > div[style*="clamp"]:nth-child(n) { top: 130px !important; }
+    [data-site-footer] [style*="right: clamp"], [data-site-footer] [style*="left: clamp"] {
+      left: 50% !important; right: auto !important; top: 130px !important;
+      width: min(340px, calc(100vw - 32px)) !important; height: 232px !important;
+      transform: translateX(-50%) !important; transform-origin: 50% 0 !important;
+    }
+    [data-site-footer] [style*="lbcPop"] { width: 100% !important; max-height: 232px !important; animation-name: lbcPopM !important; }
+    [data-site-footer] [style*="lbcPop"] [style*="font-size: 17px"] { font-size: 13px !important; }
+    [data-site-footer] [style*="lbcPop"] [style*="font-size: 16.5px"] { font-size: 13px !important; }
+    [data-site-footer] [style*="lbcPop"] [style*="font-size: 15px; line-height: 1.38"] { font-size: 12.5px !important; }
+    [data-site-footer] [style*="lbcPop"] [style*="font-size: 13.5px; font-weight: 600"] { font-size: 12px !important; }
+    [data-site-footer] [data-fx-bar] { padding: 0 20px 22px !important; }
+    [data-site-footer] [data-fx-bar] > div:last-child { flex-direction: column !important; gap: 14px !important; align-items: center !important; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-site-footer] [style*="lbcPop"] { animation: none !important; opacity: 1 !important; }
+  }
+
+
+.nl a:hover{color:#DFC88A !important}
+@media (max-width:1180px){.nl{display:none !important}}
 </style>
 </helmet>
 <div onScroll="{{onScroll}}" style="container-type:inline-size;height:100vh;overflow-y:auto;background:#0F1A2E;font-family:Montserrat,Calibri,sans-serif;color:#fff">
@@ -89,11 +212,12 @@ a{color:#CAAA5F}a:hover{color:#DFC88A}
 <div style="position:absolute;inset:0;background:#0F1A2E;opacity:{{shade}}"></div>
 <nav style="position:absolute;left:0;right:0;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;padding:18px 40px;background:rgba(15,26,46,0.35);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)">
 <div style="display:flex;align-items:center;gap:12px"><img src="/new/media/30f377e07bf66957a67b76e4d18ef33f.png" alt="League Bound lion" style="width:34px;height:auto"><div><div style="font-weight:700;letter-spacing:.2em;color:#CAAA5F;font-size:14px">LEAGUE BOUND</div><div style="font-size:9px;letter-spacing:.26em;color:#DFC88A;margin-top:2px">ELITE BOUTIQUE COLLEGE CONSULTING</div></div></div>
-<a href="/#book-consultation" target="_top" style="display:inline-block;background:#CAAA5F;color:#1B2A4A;border-radius:6px;padding:10px 16px;font-size:11px;font-family:Montserrat,sans-serif;font-weight:700;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;white-space:nowrap">Schedule a Free Consultation</a>
+<div class="nl" style="display:flex;align-items:center;gap:20px;font-size:11px;font-weight:600;letter-spacing:.08em;margin-left:auto;margin-right:20px;text-transform:uppercase"><a href="/college-guidance" target="_top" style="color:#fff;text-decoration:none">College Guidance</a><a href="/college-applications" target="_top" style="color:#fff;text-decoration:none">College Applications</a><a href="/results" target="_top" style="color:#fff;text-decoration:none">Results</a><a href="/resources" target="_top" style="color:#fff;text-decoration:none">Resources</a><a href="/team" target="_top" style="color:#fff;text-decoration:none">Team</a></div>
+<a href="https://calendly.com/leaguebound/guidance-call" target="_top" style="display:inline-block;background:#CAAA5F;color:#1B2A4A;border-radius:6px;padding:10px 16px;font-size:11px;font-family:Montserrat,sans-serif;font-weight:700;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;white-space:nowrap">Schedule a Free Consultation</a>
 </nav>
 <div style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:32px;text-align:center;opacity:{{o1}};transform:translateY({{y1}}px)">
 <div style="font-size:13px;font-weight:700;letter-spacing:.28em;color:#DFC88A;transform:translateY(-38px)">ELITE BOUTIQUE COLLEGE CONSULTING</div>
-<h1 style="margin:0;font-family:'Playfair Display',Georgia,serif;font-size:clamp(32px,7cqi,62px);line-height:1.08;font-weight:600;max-width:880px;text-shadow:0 4px 30px rgba(0,0,0,.5)">You're starting outside the gate.<br><em style="font-style:italic;font-weight:500;color:#DFC88A">We'll walk you in.</em></h1>
+<h1 style="margin:0;font-family:'Playfair Display',Georgia,serif;font-size:clamp(24px,3.1cqi,44px);line-height:1.12;font-weight:600;max-width:none;text-shadow:0 4px 30px rgba(0,0,0,.5)">You're starting outside the gate. <em style="font-style:italic;font-weight:500;color:#DFC88A">We'll walk you in.</em></h1>
 <div style="margin-top:30px;display:flex;flex-direction:column;align-items:center;gap:10px;font-size:12px;font-weight:600;letter-spacing:.22em;color:#FEFAF7">SCROLL<span style="width:1px;height:44px;background:#CAAA5F"></span></div>
 </div>
 <div style="position:absolute;left:0;right:0;top:0;bottom:0;max-width:1200px;margin:0 auto;padding:0 20px;opacity:{{oWall}}">
@@ -261,7 +385,7 @@ a{color:#CAAA5F}a:hover{color:#DFC88A}
           </div>
           <div style="flex: 1; position: relative; display: flex; align-items: center; justify-content: center; min-height: 400px; padding: 40px; overflow: hidden; background-color: #1B2A4A; background-image: url('/new/media/ec8ca5a31564a6afa9f29469afecfea1.jpg'); background-size: cover; background-position: center;">
             <span style="position: absolute; inset: 0; background: rgba(27,42,74,0.12);"></span>
-            <a href="https://leagueboundconsulting.com/#book-consultation" target="_top" style="position: relative; display: inline-block; background: var(--lbc-gold); color: #FFFFFF; font-weight: 700; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; padding: 20px 36px; border-radius: 6px; text-align: center;" style-hover="background: var(--lbc-gold-dark); color: #FFFFFF;">{{ ctaText }}</a>
+            <a href="https://calendly.com/leaguebound/guidance-call" target="_top" style="position: relative; display: inline-block; background: var(--lbc-gold); color: #FFFFFF; font-weight: 700; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; padding: 20px 36px; border-radius: 6px; text-align: center;" style-hover="background: var(--lbc-gold-dark); color: #FFFFFF;">{{ ctaText }}</a>
           </div>
         </div>
       </section>
@@ -361,7 +485,7 @@ a{color:#CAAA5F}a:hover{color:#DFC88A}
             <h2 data-sec-title="true" style="font-family: var(--font-serif); font-size: 48px; font-weight: 700; color: var(--lbc-navy); margin: 0;">Published <em style="font-style: italic; color: var(--lbc-gold);">Work &amp; Resources.</em></h2>
           </div>
           <div data-res-feature="true" style="display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center;">
-            <a href="https://leagueboundconsulting.com/resources" target="_top" style="display: flex; align-items: center; gap: 32px; border-radius: 16px; background: var(--bg-warm, #FEFAF7); border: 1px solid var(--border-warm, #F0E8DE); padding: 32px;" style-hover="border-color: var(--lbc-gold);">
+            <a href="/resources" target="_top" style="display: flex; align-items: center; gap: 32px; border-radius: 16px; background: var(--bg-warm, #FEFAF7); border: 1px solid var(--border-warm, #F0E8DE); padding: 32px;" style-hover="border-color: var(--lbc-gold);">
               <img src="/new/media/3a0b11012f1be7384d8541eb41751038.jpg" alt="More Than a Personal Statement" style="width: 150px; height: auto; flex-shrink: 0; border-radius: 3px; box-shadow: 0 14px 34px rgba(27,42,74,0.18);">
               <div>
                 <span style="display: block; font-weight: 700; font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--lbc-gold-dark); margin-bottom: 10px;">A compilation of our students' best essays</span>
@@ -378,7 +502,7 @@ a{color:#CAAA5F}a:hover{color:#DFC88A}
                   <span style="display: block; font-size: 12.5px; color: var(--fg-3); margin-top: 3px;">Razi's essay is featured in the collection.</span>
                 </span>
               </a>
-              <a href="https://leagueboundconsulting.com/resources" target="_top" style="display: flex; align-items: center; gap: 18px; border-radius: 10px; border: 1px solid #E5E5E5; padding: 16px 20px;" style-hover="border-color: var(--lbc-gold);">
+              <a href="/resources" target="_top" style="display: flex; align-items: center; gap: 18px; border-radius: 10px; border: 1px solid #E5E5E5; padding: 16px 20px;" style-hover="border-color: var(--lbc-gold);">
                 <img src="/assets/books/uc-booklet.png" alt="Successful UCLA and Berkeley Essays" style="width: 48px; height: auto; flex-shrink: 0; border-radius: 2px;">
                 <span style="flex: 1;">
                   <span style="display: block; font-family: var(--font-serif); font-size: 17px; font-weight: 700; color: var(--lbc-navy);">Free Guides &amp; Resources</span>
@@ -405,15 +529,759 @@ a{color:#CAAA5F}a:hover{color:#DFC88A}
       </section>
 
 </div>
-<footer style="position:relative;background:radial-gradient(ellipse at 50% 0%,#1E3360 0%,#0B1328 70%);color:#C9D1E0;padding:60px 0 34px;font-size:13px;overflow:hidden">
-<div style="text-align:center;padding:0 24px"><div style="font-size:11px;font-weight:700;letter-spacing:.26em;color:#DFC88A">THESE ARE OUR WINS</div><div style="font-family:'Playfair Display',serif;font-size:clamp(24px,3.6cqi,32px);font-weight:600;color:#fff;margin-top:6px">You could be the next text we get.</div></div>
-<div style="margin-top:30px;display:flex;flex-direction:column;gap:18px">
-<div class="row" style="align-items:center;gap:18px;animation-duration:120s"><sc-for list="{{footA}}" as="c" hint-placeholder-count="8"><sc-if value="{{c.isLogo}}" hint-placeholder-val="{{ false }}"><div class="lgt"><img src="{{c.src}}" alt="{{c.alt}}"></div></sc-if><sc-if value="{{c.isChat}}" hint-placeholder-val="{{ true }}"><div class="mini" style="flex:none;width:280px"><sc-if value="{{c.isWa}}" hint-placeholder-val="{{ true }}"><div class="wa"><div class="wa-h"><span class="wa-pill" style="width:36px;justify-content:center;flex:none"><svg width="11" height="18" viewBox="0 0 13 22"><path d="M11 2 2 11l9 9" fill="none" stroke="#111" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="wa-pill" style="gap:8px;padding:0 12px 0 3px;min-width:0;flex:1"><div class="wa-av"><sc-if value="{{c.anon}}" hint-placeholder-val="{{ false }}"><span style="display:block;width:100%;height:100%;background:radial-gradient(circle at 50% 42%,#8FCB9E,#D5ECDA 70%);filter:blur(1.5px)"></span></sc-if><sc-if value="{{c.named}}" hint-placeholder-val="{{ true }}"><span style="background:#8696A0;width:100%;height:100%;display:flex;align-items:center;justify-content:center">{{c.mono}}</span></sc-if></div><div style="min-width:0"><div class="wa-n" style="filter:{{c.nf}}">{{c.nm}}</div><sc-if value="{{c.hasSt}}" hint-placeholder-val="{{ true }}"><div class="wa-st">{{c.st}}</div></sc-if></div></span><span class="wa-pill wa-ic" style="margin-left:0"><svg width="24" height="18" viewBox="0 0 24 18"><rect x="1.5" y="3" width="14" height="12" rx="3" fill="none" stroke="#111" stroke-width="1.8"/><path d="M16 7.5l6-3.5v10l-6-3.5z" fill="none" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/></svg><svg width="20" height="20" viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" fill="none" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/></svg></span></div><div class="wa-b"><sc-for list="{{c.msgs}}" as="mm" hint-placeholder-count="3"><div class="wa-m" style="align-self:{{mm.al}};background:{{mm.bg}};border-radius:{{mm.rad}};margin-top:{{mm.mt}}"><span style="position:absolute;top:0;width:8px;height:13px;background:{{mm.bg}};{{mm.tc}}"></span><span>{{mm.t}}</span><span class="wa-t">{{mm.time}}<b style="color:#53BDEB;font-weight:400;margin-left:3px">{{mm.tk}}</b></span></div></sc-for></div></div></sc-if><sc-if value="{{c.isEm}}" hint-placeholder-val="{{ false }}"><div class="em"><div class="em-top"><span>‹</span><span>⋮</span></div><sc-if value="{{c.hasS}}" hint-placeholder-val="{{ true }}"><div class="em-s">{{c.s}}</div></sc-if><div class="em-row"><div class="em-av" style="background:{{c.col}}"><sc-if value="{{c.anon}}" hint-placeholder-val="{{ false }}"><span style="display:block;width:100%;height:100%;background:radial-gradient(circle at 50% 42%,#8FCB9E,#D5ECDA 70%);filter:blur(1.5px)"></span></sc-if><sc-if value="{{c.named}}" hint-placeholder-val="{{ true }}">{{c.mono}}</sc-if></div><div><div class="em-n" style="filter:{{c.nf}}">{{c.nm}}</div><div class="em-d">{{c.d}} · to me</div></div></div><div class="em-b"><sc-for list="{{c.bseg}}" as="sg" hint-placeholder-count="2"><span style="filter:{{sg.f}}">{{sg.t}}</span></sc-for></div><sc-if value="{{c.hasR}}" hint-placeholder-val="{{ true }}"><div class="em-r"><div class="em-row" style="margin-top:0"><div class="em-av" style="background:#1B2A4A">R</div><div><div class="em-n">Razi Hecker</div></div></div><div class="em-b">{{c.r}}</div></div></sc-if></div></sc-if></div></sc-if></sc-for></div>
-<div class="row rev" style="align-items:center;gap:18px;animation-duration:130s"><sc-for list="{{footB}}" as="c" hint-placeholder-count="8"><sc-if value="{{c.isLogo}}" hint-placeholder-val="{{ false }}"><div class="lgt"><img src="{{c.src}}" alt="{{c.alt}}"></div></sc-if><sc-if value="{{c.isChat}}" hint-placeholder-val="{{ true }}"><div class="mini" style="flex:none;width:280px"><sc-if value="{{c.isWa}}" hint-placeholder-val="{{ true }}"><div class="wa"><div class="wa-h"><span class="wa-pill" style="width:36px;justify-content:center;flex:none"><svg width="11" height="18" viewBox="0 0 13 22"><path d="M11 2 2 11l9 9" fill="none" stroke="#111" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="wa-pill" style="gap:8px;padding:0 12px 0 3px;min-width:0;flex:1"><div class="wa-av"><sc-if value="{{c.anon}}" hint-placeholder-val="{{ false }}"><span style="display:block;width:100%;height:100%;background:radial-gradient(circle at 50% 42%,#8FCB9E,#D5ECDA 70%);filter:blur(1.5px)"></span></sc-if><sc-if value="{{c.named}}" hint-placeholder-val="{{ true }}"><span style="background:#8696A0;width:100%;height:100%;display:flex;align-items:center;justify-content:center">{{c.mono}}</span></sc-if></div><div style="min-width:0"><div class="wa-n" style="filter:{{c.nf}}">{{c.nm}}</div><sc-if value="{{c.hasSt}}" hint-placeholder-val="{{ true }}"><div class="wa-st">{{c.st}}</div></sc-if></div></span><span class="wa-pill wa-ic" style="margin-left:0"><svg width="24" height="18" viewBox="0 0 24 18"><rect x="1.5" y="3" width="14" height="12" rx="3" fill="none" stroke="#111" stroke-width="1.8"/><path d="M16 7.5l6-3.5v10l-6-3.5z" fill="none" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/></svg><svg width="20" height="20" viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" fill="none" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/></svg></span></div><div class="wa-b"><sc-for list="{{c.msgs}}" as="mm" hint-placeholder-count="3"><div class="wa-m" style="align-self:{{mm.al}};background:{{mm.bg}};border-radius:{{mm.rad}};margin-top:{{mm.mt}}"><span style="position:absolute;top:0;width:8px;height:13px;background:{{mm.bg}};{{mm.tc}}"></span><span>{{mm.t}}</span><span class="wa-t">{{mm.time}}<b style="color:#53BDEB;font-weight:400;margin-left:3px">{{mm.tk}}</b></span></div></sc-for></div></div></sc-if><sc-if value="{{c.isEm}}" hint-placeholder-val="{{ false }}"><div class="em"><div class="em-top"><span>‹</span><span>⋮</span></div><sc-if value="{{c.hasS}}" hint-placeholder-val="{{ true }}"><div class="em-s">{{c.s}}</div></sc-if><div class="em-row"><div class="em-av" style="background:{{c.col}}"><sc-if value="{{c.anon}}" hint-placeholder-val="{{ false }}"><span style="display:block;width:100%;height:100%;background:radial-gradient(circle at 50% 42%,#8FCB9E,#D5ECDA 70%);filter:blur(1.5px)"></span></sc-if><sc-if value="{{c.named}}" hint-placeholder-val="{{ true }}">{{c.mono}}</sc-if></div><div><div class="em-n" style="filter:{{c.nf}}">{{c.nm}}</div><div class="em-d">{{c.d}} · to me</div></div></div><div class="em-b"><sc-for list="{{c.bseg}}" as="sg" hint-placeholder-count="2"><span style="filter:{{sg.f}}">{{sg.t}}</span></sc-for></div><sc-if value="{{c.hasR}}" hint-placeholder-val="{{ true }}"><div class="em-r"><div class="em-row" style="margin-top:0"><div class="em-av" style="background:#1B2A4A">R</div><div><div class="em-n">Razi Hecker</div></div></div><div class="em-b">{{c.r}}</div></div></sc-if></div></sc-if></div></sc-if></sc-for></div>
-</div>
-<div style="max-width:1160px;margin:44px auto 0;padding:24px 24px 0;border-top:1px solid rgba(255,255,255,.12);display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between"><div style="display:flex;align-items:center;gap:12px"><img src="/new/media/30f377e07bf66957a67b76e4d18ef33f.png" alt="League Bound" style="width:46px;height:auto"><div><div style="font-weight:700;letter-spacing:.2em;color:#CAAA5F;font-size:13px">LEAGUE BOUND</div><div style="font-size:9px;letter-spacing:.26em;color:#DFC88A;margin-top:2px">ELITE BOUTIQUE COLLEGE CONSULTING</div></div></div>
-<div style="display:flex;flex-wrap:wrap;gap:18px"><a href="/new/about" target="_top" style="color:#C9D1E0;text-decoration:none">About</a><a href="/new/college-guidance" target="_top" style="color:#C9D1E0;text-decoration:none">College Guidance</a><a href="/new/college-applications" target="_top" style="color:#C9D1E0;text-decoration:none">College Applications</a><a href="/new/results" target="_top" style="color:#C9D1E0;text-decoration:none">Results</a><a href="https://leagueboundconsulting.com/resources" target="_top" style="color:#C9D1E0;text-decoration:none">Resources</a></div>
-</div>
+<footer>
+    <div data-site-footer="true" style="--bx: 6px; --accent: #CAAA5F; font-family: 'Montserrat', sans-serif">
+      <div style="position: relative; width: 100%; overflow: hidden; background: #0F1A2E url('/mlp/bg/call-to-action.jpg') center 30% / cover no-repeat">
+        <div style="position: absolute; inset: 0; background: linear-gradient(rgba(15,26,46,.66), rgba(15,26,46,.54) 55%, rgba(15,26,46,.76))"></div>
+    
+        <div data-fx-band="true" style="position: relative; width: 100%; height: 292px; overflow: hidden; perspective: 3000px; perspective-origin: 50% 50%">
+    
+        <div style="position: absolute; right: clamp(8px, calc(50% - 486px), 50px); top: 36px; z-index: 1; width: 426px; height: 232px; perspective: 1500px; perspective-origin: 50% 50%; transform-style: preserve-3d">
+          <div style="animation: lbcPop 62.5s linear infinite backwards; animation-delay: -0.000s; width: 426px; max-height: 232px; box-sizing: border-box; will-change: transform; background: #0B141A; border-radius: 12px; overflow: hidden; font-family: 'Helvetica Neue', Arial, sans-serif; border: 1px solid rgba(255,255,255,.08); box-shadow: 0 24px 60px rgba(6,12,22,.6)">
+            <div style="display: flex; align-items: center; gap: 8px; padding: 5px 11px; background: #1F2C34">
+              <span style="color: #E9EDEF; font-size: 12px">‹</span>
+              <div style="width: 30px; height: 30px; border-radius: 50%; background: #3B4A54"></div>
+              <div style="display: flex; flex-direction: column">
+                <span style="font-size: 13.5px; font-weight: 600; color: transparent; text-shadow: 0 0 var(--bx, 6px) rgba(228,236,241,.92)">Sam</span>
+                <span style="color: #8696A0; font-size: 11px">last seen today at 20:32</span>
+              </div>
+              <div style="margin-left: auto; display: flex; align-items: center; gap: 12px">
+                <div style="width: 16px; height: 9px; border: 1.5px solid #8696A0; border-radius: 3px; position: relative"><div style="position: absolute; right: -4px; top: 50%; transform: translateY(-50%); width: 0; height: 0; border-top: 4px solid transparent; border-bottom: 4px solid transparent; border-left: 4px solid #8696A0"></div></div>
+                <div style="width: 12px; height: 12px; border: 1.5px solid #8696A0; border-radius: 4px 11px 4px 4px; transform: rotate(8deg)"></div>
+              </div>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 4px; padding: 7px 8px">
+                <div style="align-self: flex-start; max-width: 96%; background: #1F2C34; border-radius: 8px 8px 8px 2px; padding: 4px 9px; display: flex; align-items: flex-end; gap: 6px">
+                  <span style="color: #E9EDEF; font-size: 17px; line-height: 1.34">I <span style="color: transparent; text-shadow: 0 0 var(--bx, 6px) rgba(228,236,241,.92)">FUCKING</span> GOT INTO PRINCETON</span>
+                  <span style="color: #8696A0; font-size: 10.5px; flex-shrink: 0">19:11</span>
+                </div>
+                <div style="align-self: flex-end; max-width: 56%; background: #005C4B; border-radius: 8px 8px 2px 8px; padding: 4px 9px; display: flex; align-items: flex-end; gap: 6px">
+                  <span style="color: #E9EDEF; font-size: 17px; line-height: 1.34">DUDEEEEE</span>
+                  <span style="color: #8696A0; font-size: 10.5px; flex-shrink: 0">22:46</span><span style="color: #53BDEB; font-size: 10.5px; flex-shrink: 0">✓✓</span>
+                </div>
+                <div style="align-self: flex-end; max-width: 70%; background: #005C4B; border-radius: 8px 8px 2px 8px; padding: 4px 9px; display: flex; align-items: flex-end; gap: 6px">
+                  <span style="color: #E9EDEF; font-size: 17px; line-height: 1.34">Letsgoooooo!!!!!!</span>
+                  <span style="color: #8696A0; font-size: 10.5px; flex-shrink: 0">22:46</span><span style="color: #53BDEB; font-size: 10.5px; flex-shrink: 0">✓✓</span>
+                </div>
+                <div style="align-self: flex-start; max-width: 96%; background: #1F2C34; border-radius: 8px 8px 8px 2px; padding: 4px 9px; display: flex; align-items: flex-end; gap: 6px">
+                  <span style="color: #E9EDEF; font-size: 17px; line-height: 1.34">Im on cloud 9 bro. I can't even believe it</span>
+                  <span style="color: #8696A0; font-size: 10.5px; flex-shrink: 0">00:05</span>
+                </div>
+            </div>
+          </div>
+        </div>
+    
+        <div style="position: absolute; left: clamp(8px, calc(50% - 492px), 52px); top: 36px; z-index: 1; width: 444px; height: 232px; perspective: 1500px; perspective-origin: 50% 50%; transform-style: preserve-3d">
+          <div style="animation: lbcPop 62.5s linear infinite backwards; animation-delay: -2.604s; width: 444px; max-height: 232px; box-sizing: border-box; will-change: transform; background: #FFFFFF; border-radius: 12px; overflow: hidden; font-family: 'Helvetica Neue', Arial, sans-serif; border: 1px solid rgba(255,255,255,.14); box-shadow: 0 24px 60px rgba(6,12,22,.6)">
+            <div style="display: flex; align-items: center; gap: 12px; padding: 4px 12px; background: #F1F3F4">
+              <span style="color: #202124; font-size: 13px">‹</span>
+              <div style="margin-left: auto; display: flex; align-items: center; gap: 11px">
+                <div style="width: 10px; height: 12px; border: 1.5px solid #5F6368; border-radius: 2px"></div>
+                <div style="width: 13px; height: 10px; border: 1.5px solid #5F6368; border-radius: 2px"></div>
+                <div style="display: flex; gap: 2.5px"><div style="width: 3px; height: 3px; border-radius: 50%; background: #5F6368"></div><div style="width: 3px; height: 3px; border-radius: 50%; background: #5F6368"></div><div style="width: 3px; height: 3px; border-radius: 50%; background: #5F6368"></div></div>
+              </div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 9px; padding: 6px 12px 4px">
+              <div style="width: 28px; height: 28px; border-radius: 50%; background: #1A73E8"></div>
+              <div style="display: flex; flex-direction: column">
+                <span style="font-size: 13.5px; font-weight: 600; color: transparent; text-shadow: 0 0 var(--bx, 6px) rgba(32,33,36,.92)">Abby Hsu</span>
+                <span style="color: #5F6368; font-size: 11.5px">Mar 28, 2025 · to me</span>
+              </div>
+            </div>
+            <div style="padding: 0 12px 7px">
+              <span style="color: #202124; font-size: 16.5px; line-height: 1.4">I got into Harvard (yayy!!), Columbia, Johns Hopkins, Emory, UMich Ross, and UNC. I also got full-tuition scholarships from WashU and Rice.</span>
+            </div>
+            <div style="border-top: 1px solid #E8EAED; padding: 7px 12px 8px; display: flex; gap: 8px; align-items: flex-start">
+              <div style="width: 20px; height: 20px; border-radius: 50%; background: #5F6368; flex-shrink: 0"></div>
+              <span style="color: #3C4043; font-size: 15px; line-height: 1.38"><span style="color: transparent; text-shadow: 0 0 var(--bx, 6px) rgba(32,33,36,.92)">Abby</span>, that is unreal!! What a crazy list of amazing places.</span>
+            </div>
+          </div>
+        </div>
+    
+        <div style="position: absolute; right: clamp(8px, calc(50% - 486px), 50px); top: 36px; z-index: 1; width: 426px; height: 232px; perspective: 1500px; perspective-origin: 50% 50%; transform-style: preserve-3d">
+          <div style="animation: lbcPop 62.5s linear infinite backwards; animation-delay: -5.208s; width: 426px; max-height: 232px; box-sizing: border-box; will-change: transform; background: #0B141A; border-radius: 12px; overflow: hidden; font-family: 'Helvetica Neue', Arial, sans-serif; border: 1px solid rgba(255,255,255,.08); box-shadow: 0 24px 60px rgba(6,12,22,.6)">
+            <div style="display: flex; align-items: center; gap: 8px; padding: 5px 11px; background: #1F2C34">
+              <span style="color: #E9EDEF; font-size: 12px">‹</span>
+              <div style="width: 30px; height: 30px; border-radius: 50%; background: #3B4A54"></div>
+              <div style="display: flex; flex-direction: column">
+                <span style="font-size: 13.5px; font-weight: 600; color: transparent; text-shadow: 0 0 var(--bx, 6px) rgba(228,236,241,.92)">Chris Wyzant</span>
+                <span style="color: #8696A0; font-size: 11px">last seen Thu at 18:38</span>
+              </div>
+              <div style="margin-left: auto; display: flex; align-items: center; gap: 12px">
+                <div style="width: 16px; height: 9px; border: 1.5px solid #8696A0; border-radius: 3px; position: relative"><div style="position: absolute; right: -4px; top: 50%; transform: translateY(-50%); width: 0; height: 0; border-top: 4px solid transparent; border-bottom: 4px solid transparent; border-left: 4px solid #8696A0"></div></div>
+                <div style="width: 12px; height: 12px; border: 1.5px solid #8696A0; border-radius: 4px 11px 4px 4px; transform: rotate(8deg)"></div>
+              </div>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 4px; padding: 7px 8px">
+                <div style="align-self: flex-start; max-width: 96%; background: #1F2C34; border-radius: 8px 8px 8px 2px; padding: 4px 9px; display: flex; align-items: flex-end; gap: 6px">
+                  <span style="color: #E9EDEF; font-size: 17px; line-height: 1.34">I got the full ride scholarship for Vandy!!!</span>
+                  <span style="color: #8696A0; font-size: 10.5px; flex-shrink: 0">19:57</span>
+                </div>
+                <div style="align-self: flex-start; max-width: 84%; background: #1F2C34; border-radius: 8px 8px 8px 2px; padding: 4px 9px; display: flex; align-items: flex-end; gap: 6px">
+                  <span style="color: #E9EDEF; font-size: 17px; line-height: 1.34">also got USC, Emory, Rice</span>
+                  <span style="color: #8696A0; font-size: 10.5px; flex-shrink: 0">20:54</span>
+                </div>
+                <div style="align-self: flex-end; max-width: 64%; background: #005C4B; border-radius: 8px 8px 2px 8px; padding: 4px 9px; display: flex; align-items: flex-end; gap: 6px">
+                  <span style="color: #E9EDEF; font-size: 17px; line-height: 1.34">Wow that's HUGE</span>
+                  <span style="color: #8696A0; font-size: 10.5px; flex-shrink: 0">01:13</span><span style="color: #53BDEB; font-size: 10.5px; flex-shrink: 0">✓✓</span>
+                </div>
+                <div style="align-self: flex-end; max-width: 62%; background: #005C4B; border-radius: 8px 8px 2px 8px; padding: 4px 9px; display: flex; align-items: flex-end; gap: 6px">
+                  <span style="color: #E9EDEF; font-size: 17px; line-height: 1.34">These are all top</span>
+                  <span style="color: #8696A0; font-size: 10.5px; flex-shrink: 0">01:14</span><span style="color: #53BDEB; font-size: 10.5px; flex-shrink: 0">✓✓</span>
+                </div>
+            </div>
+          </div>
+        </div>
+    
+        <div style="position: absolute; left: clamp(8px, calc(50% - 492px), 52px); top: 36px; z-index: 1; width: 444px; height: 232px; perspective: 1500px; perspective-origin: 50% 50%; transform-style: preserve-3d">
+          <div style="animation: lbcPop 62.5s linear infinite backwards; animation-delay: -7.813s; width: 444px; max-height: 232px; box-sizing: border-box; will-change: transform; background: #FFFFFF; border-radius: 12px; overflow: hidden; font-family: 'Helvetica Neue', Arial, sans-serif; border: 1px solid rgba(255,255,255,.14); box-shadow: 0 24px 60px rgba(6,12,22,.6)">
+            <div style="display: flex; align-items: center; gap: 12px; padding: 4px 12px; background: #F1F3F4">
+              <span style="color: #202124; font-size: 13px">‹</span>
+              <div style="margin-left: auto; display: flex; align-items: center; gap: 11px">
+                <div style="width: 10px; height: 12px; border: 1.5px solid #5F6368; border-radius: 2px"></div>
+                <div style="width: 13px; height: 10px; border: 1.5px solid #5F6368; border-radius: 2px"></div>
+                <div style="display: flex; gap: 2.5px"><div style="width: 3px; height: 3px; border-radius: 50%; background: #5F6368"></div><div style="width: 3px; height: 3px; border-radius: 50%; background: #5F6368"></div><div style="width: 3px; height: 3px; border-radius: 50%; background: #5F6368"></div></div>
+              </div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 9px; padding: 6px 12px 4px">
+              <div style="width: 28px; height: 28px; border-radius: 50%; background: #1A73E8"></div>
+              <div style="display: flex; flex-direction: column">
+                <span style="font-size: 13.5px; font-weight: 600; color: transparent; text-shadow: 0 0 var(--bx, 6px) rgba(32,33,36,.92)">Maya Kanaan</span>
+                <span style="color: #5F6368; font-size: 11.5px">Dec 12, 2021 · to me</span>
+              </div>
+              <span style="margin-left: auto; color: #5F6368; font-size: 9.5px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; flex-shrink: 0">Thank u i got in</span>
+            </div>
+            <div style="padding: 0 12px 7px">
+              <span style="color: #202124; font-size: 16.5px; line-height: 1.4">I have great news!! I got into UVA!! Your support made such a big difference!!<br><br>I wouldn’t have gotten into UVA without your support and assistance!</span>
+            </div>
+    
+          </div>
+        </div>
+    
+        <div style="position: absolute; right: clamp(8px, calc(50% - 486px), 50px); top: 36px; z-index: 1; width: 426px; height: 232px; perspective: 1500px; perspective-origin: 50% 50%; transform-style: preserve-3d">
+          <div style="animation: lbcPop 62.5s linear infinite backwards; animation-delay: -10.417s; width: 426px; max-height: 232px; box-sizing: border-box; will-change: transform; background: #0B141A; border-radius: 12px; overflow: hidden; font-family: 'Helvetica Neue', Arial, sans-serif; border: 1px solid rgba(255,255,255,.08); box-shadow: 0 24px 60px rgba(6,12,22,.6)">
+            <div style="display: flex; align-items: center; gap: 8px; padding: 5px 11px; background: #1F2C34">
+              <span style="color: #E9EDEF; font-size: 12px">‹</span>
+              <div style="width: 30px; height: 30px; border-radius: 50%; background: #3B4A54"></div>
+              <div style="display: flex; flex-direction: column">
+                <span style="font-size: 13.5px; font-weight: 600; color: transparent; text-shadow: 0 0 var(--bx, 6px) rgba(228,236,241,.92)">Olivia Wood</span>
+                <span style="color: #8696A0; font-size: 11px">st seen 8/14/26 at 09:03</span>
+              </div>
+              <div style="margin-left: auto; display: flex; align-items: center; gap: 12px">
+                <div style="width: 16px; height: 9px; border: 1.5px solid #8696A0; border-radius: 3px; position: relative"><div style="position: absolute; right: -4px; top: 50%; transform: translateY(-50%); width: 0; height: 0; border-top: 4px solid transparent; border-bottom: 4px solid transparent; border-left: 4px solid #8696A0"></div></div>
+                <div style="width: 12px; height: 12px; border: 1.5px solid #8696A0; border-radius: 4px 11px 4px 4px; transform: rotate(8deg)"></div>
+              </div>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 4px; padding: 7px 8px">
+                <div style="align-self: flex-start; max-width: 98%; background: #1F2C34; border-radius: 8px 8px 8px 2px; padding: 4px 9px; display: flex; align-items: flex-end; gap: 6px">
+                  <span style="color: #E9EDEF; font-size: 17px; line-height: 1.34">Hi Razi, just wanted to update you that I also got into UNC Chapel Hill and UVA!</span>
+                  <span style="color: #8696A0; font-size: 10.5px; flex-shrink: 0">18:21</span>
+                </div>
+                <div style="align-self: flex-end; max-width: 58%; background: #005C4B; border-radius: 8px 8px 2px 8px; padding: 4px 9px; display: flex; align-items: flex-end; gap: 6px">
+                  <span style="color: #E9EDEF; font-size: 17px; line-height: 1.34">Let's goooo !!!</span>
+                  <span style="color: #8696A0; font-size: 10.5px; flex-shrink: 0">18:30</span><span style="color: #53BDEB; font-size: 10.5px; flex-shrink: 0">✓✓</span>
+                </div>
+                <div style="align-self: flex-end; max-width: 96%; background: #005C4B; border-radius: 8px 8px 2px 8px; padding: 4px 9px; display: flex; align-items: flex-end; gap: 6px">
+                  <span style="color: #E9EDEF; font-size: 17px; line-height: 1.34">Literally every top state school in country</span>
+                  <span style="color: #8696A0; font-size: 10.5px; flex-shrink: 0">18:30</span><span style="color: #53BDEB; font-size: 10.5px; flex-shrink: 0">✓✓</span>
+                </div>
+                <div style="align-self: flex-end; max-width: 90%; background: #005C4B; border-radius: 8px 8px 2px 8px; padding: 4px 9px; display: flex; align-items: flex-end; gap: 6px">
+                  <span style="color: #E9EDEF; font-size: 17px; line-height: 1.34">Now we're coming for the ivies :)</span>
+                  <span style="color: #8696A0; font-size: 10.5px; flex-shrink: 0">18:31</span><span style="color: #53BDEB; font-size: 10.5px; flex-shrink: 0">✓✓</span>
+                </div>
+            </div>
+          </div>
+        </div>
+    
+        <div style="position: absolute; left: clamp(8px, calc(50% - 492px), 52px); top: 36px; z-index: 1; width: 444px; height: 232px; perspective: 1500px; perspective-origin: 50% 50%; transform-style: preserve-3d">
+          <div style="animation: lbcPop 62.5s linear infinite backwards; animation-delay: -13.021s; width: 444px; max-height: 232px; box-sizing: border-box; will-change: transform; background: #FFFFFF; border-radius: 12px; overflow: hidden; font-family: 'Helvetica Neue', Arial, sans-serif; border: 1px solid rgba(255,255,255,.14); box-shadow: 0 24px 60px rgba(6,12,22,.6)">
+            <div style="display: flex; align-items: center; gap: 12px; padding: 4px 12px; background: #F1F3F4">
+              <span style="color: #202124; font-size: 13px">‹</span>
+              <div style="margin-left: auto; display: flex; align-items: center; gap: 11px">
+                <div style="width: 10px; height: 12px; border: 1.5px solid #5F6368; border-radius: 2px"></div>
+                <div style="width: 13px; height: 10px; border: 1.5px solid #5F6368; border-radius: 2px"></div>
+                <div style="display: flex; gap: 2.5px"><div style="width: 3px; height: 3px; border-radius: 50%; background: #5F6368"></div><div style="width: 3px; height: 3px; border-radius: 50%; background: #5F6368"></div><div style="width: 3px; height: 3px; border-radius: 50%; background: #5F6368"></div></div>
+              </div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 9px; padding: 6px 12px 4px">
+              <div style="width: 28px; height: 28px; border-radius: 50%; background: #1A73E8"></div>
+              <div style="display: flex; flex-direction: column">
+                <span style="font-size: 13.5px; font-weight: 600; color: transparent; text-shadow: 0 0 var(--bx, 6px) rgba(32,33,36,.92)">Nicola Kupczyk</span>
+                <span style="color: #5F6368; font-size: 11.5px">Apr 20 · to me</span>
+              </div>
+              <span style="margin-left: auto; color: #5F6368; font-size: 9.5px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; flex-shrink: 0">Wake!!!</span>
+            </div>
+            <div style="padding: 0 12px 7px">
+              <span style="color: #202124; font-size: 16.5px; line-height: 1.4">I just got off the Wake waitlist!!!</span>
+            </div>
+            <div style="border-top: 1px solid #E8EAED; padding: 7px 12px 8px; display: flex; gap: 8px; align-items: flex-start">
+              <div style="width: 20px; height: 20px; border-radius: 50%; background: #5F6368; flex-shrink: 0"></div>
+              <span style="color: #3C4043; font-size: 15px; line-height: 1.38"><span style="color: transparent; text-shadow: 0 0 var(--bx, 6px) rgba(32,33,36,.92)">Nicola</span>!!!! Letsss freakingggg gooo!!!</span>
+            </div>
+          </div>
+        </div>
+    
+        <div style="position: absolute; right: clamp(8px, calc(50% - 486px), 50px); top: 36px; z-index: 1; width: 426px; height: 232px; perspective: 1500px; perspective-origin: 50% 50%; transform-style: preserve-3d">
+          <div style="animation: lbcPop 62.5s linear infinite backwards; animation-delay: -15.625s; width: 426px; max-height: 232px; box-sizing: border-box; will-change: transform; background: #0B141A; border-radius: 12px; overflow: hidden; font-family: 'Helvetica Neue', Arial, sans-serif; border: 1px solid rgba(255,255,255,.08); box-shadow: 0 24px 60px rgba(6,12,22,.6)">
+            <div style="display: flex; align-items: center; gap: 8px; padding: 5px 11px; background: #1F2C34">
+              <span style="color: #E9EDEF; font-size: 12px">‹</span>
+              <div style="width: 30px; height: 30px; border-radius: 50%; background: #3B4A54"></div>
+              <div style="display: flex; flex-direction: column">
+                <span style="font-size: 13.5px; font-weight: 600; color: transparent; text-shadow: 0 0 var(--bx, 6px) rgba(228,236,241,.92)">Charvi</span>
+                <span style="font-size: 11px; color: transparent; text-shadow: 0 0 var(--bx, 6px) rgba(134,150,160,.92)">Charvi, Krishnan, You</span>
+              </div>
+              <div style="margin-left: auto; display: flex; align-items: center; gap: 12px">
+                <div style="width: 16px; height: 9px; border: 1.5px solid #8696A0; border-radius: 3px; position: relative"><div style="position: absolute; right: -4px; top: 50%; transform: translateY(-50%); width: 0; height: 0; border-top: 4px solid transparent; border-bottom: 4px solid transparent; border-left: 4px solid #8696A0"></div></div>
+                <div style="width: 12px; height: 12px; border: 1.5px solid #8696A0; border-radius: 4px 11px 4px 4px; transform: rotate(8deg)"></div>
+              </div>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 4px; padding: 7px 8px">
+                <div style="align-self: flex-start; max-width: 44%; background: #1F2C34; border-radius: 8px 8px 8px 2px; padding: 4px 9px; display: flex; align-items: flex-end; gap: 6px">
+                  <span style="color: #E9EDEF; font-size: 17px; line-height: 1.34">RAZI!!</span>
+                  <span style="color: #8696A0; font-size: 10.5px; flex-shrink: 0">19:12</span>
+                </div>
+                <div style="align-self: flex-start; max-width: 74%; background: #1F2C34; border-radius: 8px 8px 8px 2px; padding: 4px 9px; display: flex; align-items: flex-end; gap: 6px">
+                  <span style="color: #E9EDEF; font-size: 17px; line-height: 1.34">I GOT INTO UPENN</span>
+                  <span style="color: #8696A0; font-size: 10.5px; flex-shrink: 0">19:12</span>
+                </div>
+                <div style="align-self: flex-end; max-width: 50%; background: #005C4B; border-radius: 8px 8px 2px 8px; padding: 4px 9px; display: flex; align-items: flex-end; gap: 6px">
+                  <span style="color: #E9EDEF; font-size: 17px; line-height: 1.34">Yooo!!!!!!</span>
+                  <span style="color: #8696A0; font-size: 10.5px; flex-shrink: 0">19:13</span><span style="color: #53BDEB; font-size: 10.5px; flex-shrink: 0">✓✓</span>
+                </div>
+                <div style="align-self: flex-end; max-width: 88%; background: #005C4B; border-radius: 8px 8px 2px 8px; padding: 4px 9px; display: flex; align-items: flex-end; gap: 6px">
+                  <span style="color: #E9EDEF; font-size: 17px; line-height: 1.34">Let's freaking Goooooo!!!!</span>
+                  <span style="color: #8696A0; font-size: 10.5px; flex-shrink: 0">19:13</span><span style="color: #53BDEB; font-size: 10.5px; flex-shrink: 0">✓✓</span>
+                </div>
+            </div>
+          </div>
+        </div>
+    
+        <div style="position: absolute; left: clamp(8px, calc(50% - 492px), 52px); top: 36px; z-index: 1; width: 444px; height: 232px; perspective: 1500px; perspective-origin: 50% 50%; transform-style: preserve-3d">
+          <div style="animation: lbcPop 62.5s linear infinite backwards; animation-delay: -18.229s; width: 444px; max-height: 232px; box-sizing: border-box; will-change: transform; background: #FFFFFF; border-radius: 12px; overflow: hidden; font-family: 'Helvetica Neue', Arial, sans-serif; border: 1px solid rgba(255,255,255,.14); box-shadow: 0 24px 60px rgba(6,12,22,.6)">
+            <div style="display: flex; align-items: center; gap: 12px; padding: 4px 12px; background: #F1F3F4">
+              <span style="color: #202124; font-size: 13px">‹</span>
+              <div style="margin-left: auto; display: flex; align-items: center; gap: 11px">
+                <div style="width: 10px; height: 12px; border: 1.5px solid #5F6368; border-radius: 2px"></div>
+                <div style="width: 13px; height: 10px; border: 1.5px solid #5F6368; border-radius: 2px"></div>
+                <div style="display: flex; gap: 2.5px"><div style="width: 3px; height: 3px; border-radius: 50%; background: #5F6368"></div><div style="width: 3px; height: 3px; border-radius: 50%; background: #5F6368"></div><div style="width: 3px; height: 3px; border-radius: 50%; background: #5F6368"></div></div>
+              </div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 9px; padding: 6px 12px 4px">
+              <div style="width: 28px; height: 28px; border-radius: 50%; background: #1A73E8"></div>
+              <div style="display: flex; flex-direction: column">
+                <span style="font-size: 13.5px; font-weight: 600; color: transparent; text-shadow: 0 0 var(--bx, 6px) rgba(32,33,36,.92)">Caleb Bynum</span>
+                <span style="color: #5F6368; font-size: 11.5px">Mar 7, 2021 · to me</span>
+              </div>
+            </div>
+            <div style="padding: 0 12px 7px">
+              <span style="color: #202124; font-size: 16.5px; line-height: 1.4">I was accepted into all three of the colleges I applied to, UNC Charlotte, NC State, and Georgia Tech, receiving scholarships from all three.</span>
+            </div>
+            <div style="border-top: 1px solid #E8EAED; padding: 7px 12px 8px; display: flex; gap: 8px; align-items: flex-start">
+              <div style="width: 20px; height: 20px; border-radius: 50%; background: #5F6368; flex-shrink: 0"></div>
+              <span style="color: #3C4043; font-size: 15px; line-height: 1.38">Wow <span style="color: transparent; text-shadow: 0 0 var(--bx, 6px) rgba(32,33,36,.92)">Caleb</span> that’s amazing!!! So proud, and best of luck with your college decision :)</span>
+            </div>
+          </div>
+        </div>
+    
+        <div style="position: absolute; right: clamp(8px, calc(50% - 486px), 50px); top: 36px; z-index: 1; width: 426px; height: 232px; perspective: 1500px; perspective-origin: 50% 50%; transform-style: preserve-3d">
+          <div style="animation: lbcPop 62.5s linear infinite backwards; animation-delay: -20.834s; width: 426px; max-height: 232px; box-sizing: border-box; will-change: transform; background: #0B141A; border-radius: 12px; overflow: hidden; font-family: 'Helvetica Neue', Arial, sans-serif; border: 1px solid rgba(255,255,255,.08); box-shadow: 0 24px 60px rgba(6,12,22,.6)">
+            <div style="display: flex; align-items: center; gap: 8px; padding: 5px 11px; background: #1F2C34">
+              <span style="color: #E9EDEF; font-size: 12px">‹</span>
+              <div style="width: 30px; height: 30px; border-radius: 50%; background: #3B4A54"></div>
+              <div style="display: flex; flex-direction: column">
+                <span style="font-size: 13.5px; font-weight: 600; color: transparent; text-shadow: 0 0 var(--bx, 6px) rgba(228,236,241,.92)">Oma</span>
+                <span style="color: #8696A0; font-size: 11px">online</span>
+              </div>
+              <div style="margin-left: auto; display: flex; align-items: center; gap: 12px">
+                <div style="width: 16px; height: 9px; border: 1.5px solid #8696A0; border-radius: 3px; position: relative"><div style="position: absolute; right: -4px; top: 50%; transform: translateY(-50%); width: 0; height: 0; border-top: 4px solid transparent; border-bottom: 4px solid transparent; border-left: 4px solid #8696A0"></div></div>
+                <div style="width: 12px; height: 12px; border: 1.5px solid #8696A0; border-radius: 4px 11px 4px 4px; transform: rotate(8deg)"></div>
+              </div>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 4px; padding: 7px 8px">
+                <div style="align-self: flex-start; max-width: 78%; background: #1F2C34; border-radius: 8px 8px 8px 2px; padding: 4px 9px; display: flex; align-items: flex-end; gap: 6px">
+                  <span style="color: #E9EDEF; font-size: 17px; line-height: 1.34">I GOT INTO CALTECH</span>
+                  <span style="color: #8696A0; font-size: 10.5px; flex-shrink: 0">19:35</span>
+                </div>
+                <div style="align-self: flex-end; max-width: 52%; background: #005C4B; border-radius: 8px 8px 2px 8px; padding: 4px 9px; display: flex; align-items: flex-end; gap: 6px">
+                  <span style="color: #E9EDEF; font-size: 17px; line-height: 1.34"><span style="color: transparent; text-shadow: 0 0 var(--bx, 6px) rgba(228,236,241,.92)">OMA</span>!!!!</span>
+                  <span style="color: #8696A0; font-size: 10.5px; flex-shrink: 0">19:35</span><span style="color: #53BDEB; font-size: 10.5px; flex-shrink: 0">✓✓</span>
+                </div>
+                <div style="align-self: flex-end; max-width: 64%; background: #005C4B; border-radius: 8px 8px 2px 8px; padding: 4px 9px; display: flex; align-items: flex-end; gap: 6px">
+                  <span style="color: #E9EDEF; font-size: 17px; line-height: 1.34">Let's GOOO!!!!!</span>
+                  <span style="color: #8696A0; font-size: 10.5px; flex-shrink: 0">19:35</span><span style="color: #53BDEB; font-size: 10.5px; flex-shrink: 0">✓✓</span>
+                </div>
+                <div style="align-self: flex-start; max-width: 52%; background: #1F2C34; border-radius: 8px 8px 8px 2px; padding: 4px 9px; display: flex; align-items: flex-end; gap: 6px">
+                  <span style="color: #E9EDEF; font-size: 17px; line-height: 1.34">in disbelief</span>
+                  <span style="color: #8696A0; font-size: 10.5px; flex-shrink: 0">19:36</span>
+                </div>
+            </div>
+          </div>
+        </div>
+    
+        <div style="position: absolute; left: clamp(8px, calc(50% - 492px), 52px); top: 36px; z-index: 1; width: 444px; height: 232px; perspective: 1500px; perspective-origin: 50% 50%; transform-style: preserve-3d">
+          <div style="animation: lbcPop 62.5s linear infinite backwards; animation-delay: -23.438s; width: 444px; max-height: 232px; box-sizing: border-box; will-change: transform; background: #FFFFFF; border-radius: 12px; overflow: hidden; font-family: 'Helvetica Neue', Arial, sans-serif; border: 1px solid rgba(255,255,255,.14); box-shadow: 0 24px 60px rgba(6,12,22,.6)">
+            <div style="display: flex; align-items: center; gap: 12px; padding: 4px 12px; background: #F1F3F4">
+              <span style="color: #202124; font-size: 13px">‹</span>
+              <div style="margin-left: auto; display: flex; align-items: center; gap: 11px">
+                <div style="width: 10px; height: 12px; border: 1.5px solid #5F6368; border-radius: 2px"></div>
+                <div style="width: 13px; height: 10px; border: 1.5px solid #5F6368; border-radius: 2px"></div>
+                <div style="display: flex; gap: 2.5px"><div style="width: 3px; height: 3px; border-radius: 50%; background: #5F6368"></div><div style="width: 3px; height: 3px; border-radius: 50%; background: #5F6368"></div><div style="width: 3px; height: 3px; border-radius: 50%; background: #5F6368"></div></div>
+              </div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 9px; padding: 6px 12px 4px">
+              <div style="width: 28px; height: 28px; border-radius: 50%; background: #1A73E8"></div>
+              <div style="display: flex; flex-direction: column">
+                <span style="font-size: 13.5px; font-weight: 600; color: transparent; text-shadow: 0 0 var(--bx, 6px) rgba(32,33,36,.92)">Amaan Ali</span>
+                <span style="color: #5F6368; font-size: 11.5px">Apr 19, 2024 · to me</span>
+              </div>
+            </div>
+            <div style="padding: 0 12px 7px">
+              <span style="color: #202124; font-size: 16.5px; line-height: 1.4">I applied to UCI, UCB, and UCLA. I got UCI Regents and just got into UCB today! UCB has been my dream school since high school so I will commit.</span>
+            </div>
+    
+          </div>
+        </div>
+    
+        <div style="position: absolute; right: clamp(8px, calc(50% - 486px), 50px); top: 36px; z-index: 1; width: 426px; height: 232px; perspective: 1500px; perspective-origin: 50% 50%; transform-style: preserve-3d">
+          <div style="animation: lbcPop 62.5s linear infinite backwards; animation-delay: -26.042s; width: 426px; max-height: 232px; box-sizing: border-box; will-change: transform; background: #0B141A; border-radius: 12px; overflow: hidden; font-family: 'Helvetica Neue', Arial, sans-serif; border: 1px solid rgba(255,255,255,.08); box-shadow: 0 24px 60px rgba(6,12,22,.6)">
+            <div style="display: flex; align-items: center; gap: 8px; padding: 5px 11px; background: #1F2C34">
+              <span style="color: #E9EDEF; font-size: 12px">‹</span>
+              <div style="width: 30px; height: 30px; border-radius: 50%; background: #3B4A54"></div>
+              <div style="display: flex; flex-direction: column">
+                <span style="font-size: 13.5px; font-weight: 600; color: transparent; text-shadow: 0 0 var(--bx, 6px) rgba(228,236,241,.92)">Shivank Wyzant</span>
+              </div>
+              <div style="margin-left: auto; display: flex; align-items: center; gap: 12px">
+                <div style="width: 16px; height: 9px; border: 1.5px solid #8696A0; border-radius: 3px; position: relative"><div style="position: absolute; right: -4px; top: 50%; transform: translateY(-50%); width: 0; height: 0; border-top: 4px solid transparent; border-bottom: 4px solid transparent; border-left: 4px solid #8696A0"></div></div>
+                <div style="width: 12px; height: 12px; border: 1.5px solid #8696A0; border-radius: 4px 11px 4px 4px; transform: rotate(8deg)"></div>
+              </div>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 4px; padding: 7px 8px">
+                <div style="align-self: flex-start; max-width: 72%; background: #1F2C34; border-radius: 8px 8px 8px 2px; padding: 4px 9px; display: flex; align-items: flex-end; gap: 6px">
+                  <span style="color: #E9EDEF; font-size: 17px; line-height: 1.34">Hi! Got into Cornell!</span>
+                  <span style="color: #8696A0; font-size: 10.5px; flex-shrink: 0">19:16</span>
+                </div>
+                <div style="align-self: flex-start; max-width: 92%; background: #1F2C34; border-radius: 8px 8px 8px 2px; padding: 4px 9px; display: flex; align-items: flex-end; gap: 6px">
+                  <span style="color: #E9EDEF; font-size: 17px; line-height: 1.34">Thank you so much for all the help!</span>
+                  <span style="color: #8696A0; font-size: 10.5px; flex-shrink: 0">19:16</span>
+                </div>
+                <div style="align-self: flex-end; max-width: 82%; background: #005C4B; border-radius: 8px 8px 2px 8px; padding: 4px 9px; display: flex; align-items: flex-end; gap: 6px">
+                  <span style="color: #E9EDEF; font-size: 17px; line-height: 1.34">You made my freaking day</span>
+                  <span style="color: #8696A0; font-size: 10.5px; flex-shrink: 0">19:17</span><span style="color: #53BDEB; font-size: 10.5px; flex-shrink: 0">✓✓</span>
+                </div>
+                <div style="align-self: flex-start; max-width: 94%; background: #1F2C34; border-radius: 8px 8px 8px 2px; padding: 4px 9px; display: flex; align-items: flex-end; gap: 6px">
+                  <span style="color: #E9EDEF; font-size: 17px; line-height: 1.34">Really happy I wasn't expecting it</span>
+                  <span style="color: #8696A0; font-size: 10.5px; flex-shrink: 0">19:23</span>
+                </div>
+            </div>
+          </div>
+        </div>
+    
+        <div style="position: absolute; left: clamp(8px, calc(50% - 492px), 52px); top: 36px; z-index: 1; width: 426px; height: 232px; perspective: 1500px; perspective-origin: 50% 50%; transform-style: preserve-3d">
+          <div style="animation: lbcPop 62.5s linear infinite backwards; animation-delay: -28.646s; width: 426px; max-height: 232px; box-sizing: border-box; will-change: transform; background: #0B141A; border-radius: 12px; overflow: hidden; font-family: 'Helvetica Neue', Arial, sans-serif; border: 1px solid rgba(255,255,255,.08); box-shadow: 0 24px 60px rgba(6,12,22,.6)">
+            <div style="display: flex; align-items: center; gap: 8px; padding: 5px 11px; background: #1F2C34">
+              <span style="color: #E9EDEF; font-size: 12px">‹</span>
+              <div style="width: 30px; height: 30px; border-radius: 50%; background: #3B4A54"></div>
+              <div style="display: flex; flex-direction: column">
+                <span style="font-size: 13.5px; font-weight: 600; color: transparent; text-shadow: 0 0 var(--bx, 6px) rgba(228,236,241,.92)">Joy Wyzant</span>
+                <span style="color: #8696A0; font-size: 11px">last seen Thu at 00:46</span>
+              </div>
+              <div style="margin-left: auto; display: flex; align-items: center; gap: 12px">
+                <div style="width: 16px; height: 9px; border: 1.5px solid #8696A0; border-radius: 3px; position: relative"><div style="position: absolute; right: -4px; top: 50%; transform: translateY(-50%); width: 0; height: 0; border-top: 4px solid transparent; border-bottom: 4px solid transparent; border-left: 4px solid #8696A0"></div></div>
+                <div style="width: 12px; height: 12px; border: 1.5px solid #8696A0; border-radius: 4px 11px 4px 4px; transform: rotate(8deg)"></div>
+              </div>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 4px; padding: 7px 8px">
+                <div style="align-self: flex-start; max-width: 98%; background: #1F2C34; border-radius: 8px 8px 8px 2px; padding: 4px 9px; display: flex; align-items: flex-end; gap: 6px">
+                  <span style="color: #E9EDEF; font-size: 17px; line-height: 1.34">A week later she got into Duke! Then another 2 weeks later she received a letter from Cornell and she was selected to be a Meinig Scholar which is a less than 2% acceptance rate among the entire freshman population.</span>
+                  <span style="color: #8696A0; font-size: 10.5px; flex-shrink: 0">00:46</span>
+                </div>
+            </div>
+          </div>
+        </div>
+    
+        <div style="position: absolute; right: clamp(8px, calc(50% - 486px), 50px); top: 36px; z-index: 1; width: 426px; height: 232px; perspective: 1500px; perspective-origin: 50% 50%; transform-style: preserve-3d">
+          <div style="animation: lbcPop 62.5s linear infinite backwards; animation-delay: -31.250s; width: 426px; max-height: 232px; box-sizing: border-box; will-change: transform; background: #0B141A; border-radius: 12px; overflow: hidden; font-family: 'Helvetica Neue', Arial, sans-serif; border: 1px solid rgba(255,255,255,.08); box-shadow: 0 24px 60px rgba(6,12,22,.6)">
+            <div style="display: flex; align-items: center; gap: 8px; padding: 5px 11px; background: #1F2C34">
+              <span style="color: #E9EDEF; font-size: 12px">‹</span>
+              <div style="width: 30px; height: 30px; border-radius: 50%; background: #3B4A54"></div>
+              <div style="display: flex; flex-direction: column">
+                <span style="font-size: 13.5px; font-weight: 600; color: transparent; text-shadow: 0 0 var(--bx, 6px) rgba(228,236,241,.92)">Sam</span>
+                <span style="color: #8696A0; font-size: 11px">seen yesterday at 20:32</span>
+              </div>
+              <div style="margin-left: auto; display: flex; align-items: center; gap: 12px">
+                <div style="width: 16px; height: 9px; border: 1.5px solid #8696A0; border-radius: 3px; position: relative"><div style="position: absolute; right: -4px; top: 50%; transform: translateY(-50%); width: 0; height: 0; border-top: 4px solid transparent; border-bottom: 4px solid transparent; border-left: 4px solid #8696A0"></div></div>
+                <div style="width: 12px; height: 12px; border: 1.5px solid #8696A0; border-radius: 4px 11px 4px 4px; transform: rotate(8deg)"></div>
+              </div>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 4px; padding: 7px 8px">
+                <div style="align-self: flex-start; max-width: 96%; background: #1F2C34; border-radius: 8px 8px 8px 2px; padding: 4px 9px; display: flex; align-items: flex-end; gap: 6px">
+                  <span style="color: #E9EDEF; font-size: 17px; line-height: 1.34">I got into Duke and also their China campus</span>
+                  <span style="color: #8696A0; font-size: 10.5px; flex-shrink: 0">20:33</span>
+                </div>
+                <div style="align-self: flex-end; max-width: 48%; background: #005C4B; border-radius: 8px 8px 2px 8px; padding: 4px 9px; display: flex; align-items: flex-end; gap: 6px">
+                  <span style="color: #E9EDEF; font-size: 17px; line-height: 1.34"><span style="color: transparent; text-shadow: 0 0 var(--bx, 6px) rgba(228,236,241,.92)">Lfgggg</span></span>
+                  <span style="color: #8696A0; font-size: 10.5px; flex-shrink: 0">21:07</span><span style="color: #53BDEB; font-size: 10.5px; flex-shrink: 0">✓✓</span>
+                </div>
+                <div style="align-self: flex-start; max-width: 94%; background: #1F2C34; border-radius: 8px 8px 8px 2px; padding: 4px 9px; display: flex; align-items: flex-end; gap: 6px">
+                  <span style="color: #E9EDEF; font-size: 17px; line-height: 1.34">Yeah and it's just such a nice ending</span>
+                  <span style="color: #8696A0; font-size: 10.5px; flex-shrink: 0">21:07</span>
+                </div>
+                <div style="align-self: flex-start; max-width: 98%; background: #1F2C34; border-radius: 8px 8px 8px 2px; padding: 4px 9px; display: flex; align-items: flex-end; gap: 6px">
+                  <span style="color: #E9EDEF; font-size: 17px; line-height: 1.34">Ended off so grateful for everything. This experience was great</span>
+                  <span style="color: #8696A0; font-size: 10.5px; flex-shrink: 0">21:08</span>
+                </div>
+            </div>
+          </div>
+        </div>
+    
+        <div style="position: absolute; left: clamp(8px, calc(50% - 492px), 52px); top: 36px; z-index: 1; width: 444px; height: 232px; perspective: 1500px; perspective-origin: 50% 50%; transform-style: preserve-3d">
+          <div style="animation: lbcPop 62.5s linear infinite backwards; animation-delay: -33.855s; width: 444px; max-height: 232px; box-sizing: border-box; will-change: transform; background: #FFFFFF; border-radius: 12px; overflow: hidden; font-family: 'Helvetica Neue', Arial, sans-serif; border: 1px solid rgba(255,255,255,.14); box-shadow: 0 24px 60px rgba(6,12,22,.6)">
+            <div style="display: flex; align-items: center; gap: 12px; padding: 4px 12px; background: #F1F3F4">
+              <span style="color: #202124; font-size: 13px">‹</span>
+              <div style="margin-left: auto; display: flex; align-items: center; gap: 11px">
+                <div style="width: 10px; height: 12px; border: 1.5px solid #5F6368; border-radius: 2px"></div>
+                <div style="width: 13px; height: 10px; border: 1.5px solid #5F6368; border-radius: 2px"></div>
+                <div style="display: flex; gap: 2.5px"><div style="width: 3px; height: 3px; border-radius: 50%; background: #5F6368"></div><div style="width: 3px; height: 3px; border-radius: 50%; background: #5F6368"></div><div style="width: 3px; height: 3px; border-radius: 50%; background: #5F6368"></div></div>
+              </div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 9px; padding: 6px 12px 4px">
+              <div style="width: 28px; height: 28px; border-radius: 50%; background: #1A73E8"></div>
+              <div style="display: flex; flex-direction: column">
+                <span style="font-size: 13.5px; font-weight: 600; color: transparent; text-shadow: 0 0 var(--bx, 6px) rgba(32,33,36,.92)">Nicola Kupczyk</span>
+                <span style="color: #5F6368; font-size: 11.5px">May 9 · to me</span>
+              </div>
+            </div>
+            <div style="padding: 0 12px 7px">
+              <span style="color: #202124; font-size: 16.5px; line-height: 1.4">I got off the BC waitlist and I’m going there!! Thank you so much again for all your help.</span>
+            </div>
+    
+          </div>
+        </div>
+    
+        <div style="position: absolute; right: clamp(8px, calc(50% - 486px), 50px); top: 36px; z-index: 1; width: 426px; height: 232px; perspective: 1500px; perspective-origin: 50% 50%; transform-style: preserve-3d">
+          <div style="animation: lbcPop 62.5s linear infinite backwards; animation-delay: -36.459s; width: 426px; max-height: 232px; box-sizing: border-box; will-change: transform; background: #0B141A; border-radius: 12px; overflow: hidden; font-family: 'Helvetica Neue', Arial, sans-serif; border: 1px solid rgba(255,255,255,.08); box-shadow: 0 24px 60px rgba(6,12,22,.6)">
+            <div style="display: flex; align-items: center; gap: 8px; padding: 5px 11px; background: #1F2C34">
+              <span style="color: #E9EDEF; font-size: 12px">‹</span>
+              <div style="width: 30px; height: 30px; border-radius: 50%; background: #3B4A54"></div>
+              <div style="display: flex; flex-direction: column">
+                <span style="font-size: 13.5px; font-weight: 600; color: transparent; text-shadow: 0 0 var(--bx, 6px) rgba(228,236,241,.92)">Abhinav Wyzant</span>
+              </div>
+              <div style="margin-left: auto; display: flex; align-items: center; gap: 12px">
+                <div style="width: 16px; height: 9px; border: 1.5px solid #8696A0; border-radius: 3px; position: relative"><div style="position: absolute; right: -4px; top: 50%; transform: translateY(-50%); width: 0; height: 0; border-top: 4px solid transparent; border-bottom: 4px solid transparent; border-left: 4px solid #8696A0"></div></div>
+                <div style="width: 12px; height: 12px; border: 1.5px solid #8696A0; border-radius: 4px 11px 4px 4px; transform: rotate(8deg)"></div>
+              </div>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 4px; padding: 7px 8px">
+                <div style="align-self: flex-start; max-width: 86%; background: #1F2C34; border-radius: 8px 8px 8px 2px; padding: 4px 9px; display: flex; align-items: flex-end; gap: 6px">
+                  <span style="color: #E9EDEF; font-size: 17px; line-height: 1.34">Hi Razi, I got into Berkeley!</span>
+                  <span style="color: #8696A0; font-size: 10.5px; flex-shrink: 0">19:35</span>
+                </div>
+                <div style="align-self: flex-end; max-width: 82%; background: #005C4B; border-radius: 8px 8px 2px 8px; padding: 4px 9px; display: flex; align-items: flex-end; gap: 6px">
+                  <span style="color: #E9EDEF; font-size: 17px; line-height: 1.34">Wowww amazing to hear!!</span>
+                  <span style="color: #8696A0; font-size: 10.5px; flex-shrink: 0">20:47</span><span style="color: #53BDEB; font-size: 10.5px; flex-shrink: 0">✓✓</span>
+                </div>
+                <div style="align-self: flex-start; max-width: 98%; background: #1F2C34; border-radius: 8px 8px 8px 2px; padding: 4px 9px; display: flex; align-items: flex-end; gap: 6px">
+                  <span style="color: #E9EDEF; font-size: 17px; line-height: 1.34">Thank you! I really appreciate all your help with my applications, it defenitely helped me a lot.</span>
+                  <span style="color: #8696A0; font-size: 10.5px; flex-shrink: 0">20:53</span>
+                </div>
+            </div>
+          </div>
+        </div>
+    
+        <div style="position: absolute; left: clamp(8px, calc(50% - 492px), 52px); top: 36px; z-index: 1; width: 444px; height: 232px; perspective: 1500px; perspective-origin: 50% 50%; transform-style: preserve-3d">
+          <div style="animation: lbcPop 62.5s linear infinite backwards; animation-delay: -39.063s; width: 444px; max-height: 232px; box-sizing: border-box; will-change: transform; background: #FFFFFF; border-radius: 12px; overflow: hidden; font-family: 'Helvetica Neue', Arial, sans-serif; border: 1px solid rgba(255,255,255,.14); box-shadow: 0 24px 60px rgba(6,12,22,.6)">
+            <div style="display: flex; align-items: center; gap: 12px; padding: 4px 12px; background: #F1F3F4">
+              <span style="color: #202124; font-size: 13px">‹</span>
+              <div style="margin-left: auto; display: flex; align-items: center; gap: 11px">
+                <div style="width: 10px; height: 12px; border: 1.5px solid #5F6368; border-radius: 2px"></div>
+                <div style="width: 13px; height: 10px; border: 1.5px solid #5F6368; border-radius: 2px"></div>
+                <div style="display: flex; gap: 2.5px"><div style="width: 3px; height: 3px; border-radius: 50%; background: #5F6368"></div><div style="width: 3px; height: 3px; border-radius: 50%; background: #5F6368"></div><div style="width: 3px; height: 3px; border-radius: 50%; background: #5F6368"></div></div>
+              </div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 9px; padding: 6px 12px 4px">
+              <div style="width: 28px; height: 28px; border-radius: 50%; background: #1A73E8"></div>
+              <div style="display: flex; flex-direction: column">
+                <span style="font-size: 13.5px; font-weight: 600; color: transparent; text-shadow: 0 0 var(--bx, 6px) rgba(32,33,36,.92)">Charles Oberlander</span>
+                <span style="color: #5F6368; font-size: 11.5px">Mar 27, 2025 · to me</span>
+              </div>
+            </div>
+            <div style="padding: 0 12px 7px">
+              <span style="color: #202124; font-size: 16.5px; line-height: 1.4">Hey! Ivy’s just came back today. Here are my results:<br><br>University of Pennsylvania — Accepted!<br>Cornell — Accepted!</span>
+            </div>
+          </div>
+        </div>
+    
+        <div style="position: absolute; right: clamp(8px, calc(50% - 486px), 50px); top: 36px; z-index: 1; width: 426px; height: 232px; perspective: 1500px; perspective-origin: 50% 50%; transform-style: preserve-3d">
+          <div style="animation: lbcPop 62.5s linear infinite backwards; animation-delay: -41.667s; width: 426px; max-height: 232px; box-sizing: border-box; will-change: transform; background: #0B141A; border-radius: 12px; overflow: hidden; font-family: 'Helvetica Neue', Arial, sans-serif; border: 1px solid rgba(255,255,255,.08); box-shadow: 0 24px 60px rgba(6,12,22,.6)">
+            <div style="display: flex; align-items: center; gap: 8px; padding: 5px 11px; background: #1F2C34">
+              <span style="color: #E9EDEF; font-size: 12px">‹</span>
+              <div style="width: 30px; height: 30px; border-radius: 50%; background: #3B4A54"></div>
+              <div style="display: flex; flex-direction: column">
+                <span style="font-size: 13.5px; font-weight: 600; color: transparent; text-shadow: 0 0 var(--bx, 6px) rgba(228,236,241,.92)">Eric Wyzant</span>
+                <span style="color: #8696A0; font-size: 11px">seen yesterday at 16:12</span>
+              </div>
+              <div style="margin-left: auto; display: flex; align-items: center; gap: 12px">
+                <div style="width: 16px; height: 9px; border: 1.5px solid #8696A0; border-radius: 3px; position: relative"><div style="position: absolute; right: -4px; top: 50%; transform: translateY(-50%); width: 0; height: 0; border-top: 4px solid transparent; border-bottom: 4px solid transparent; border-left: 4px solid #8696A0"></div></div>
+                <div style="width: 12px; height: 12px; border: 1.5px solid #8696A0; border-radius: 4px 11px 4px 4px; transform: rotate(8deg)"></div>
+              </div>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 4px; padding: 7px 8px">
+                <div style="align-self: flex-start; max-width: 68%; background: #1F2C34; border-radius: 8px 8px 8px 2px; padding: 4px 9px; display: flex; align-items: flex-end; gap: 6px">
+                  <span style="color: #E9EDEF; font-size: 17px; line-height: 1.34">I got in UT Austin!</span>
+                  <span style="color: #8696A0; font-size: 10.5px; flex-shrink: 0">19:19</span>
+                </div>
+                <div style="align-self: flex-start; max-width: 68%; background: #1F2C34; border-radius: 8px 8px 8px 2px; padding: 4px 9px; display: flex; align-items: flex-end; gap: 6px">
+                  <span style="color: #E9EDEF; font-size: 17px; line-height: 1.34">First choice X+CS</span>
+                  <span style="color: #8696A0; font-size: 10.5px; flex-shrink: 0">19:19</span>
+                </div>
+                <div style="align-self: flex-end; max-width: 48%; background: #005C4B; border-radius: 8px 8px 2px 8px; padding: 4px 9px; display: flex; align-items: flex-end; gap: 6px">
+                  <span style="color: #E9EDEF; font-size: 17px; line-height: 1.34"><span style="color: transparent; text-shadow: 0 0 var(--bx, 6px) rgba(228,236,241,.92)">Eric</span>!!!</span>
+                  <span style="color: #8696A0; font-size: 10.5px; flex-shrink: 0">18:27</span><span style="color: #53BDEB; font-size: 10.5px; flex-shrink: 0">✓✓</span>
+                </div>
+                <div style="align-self: flex-start; max-width: 88%; background: #1F2C34; border-radius: 8px 8px 8px 2px; padding: 4px 9px; display: flex; align-items: flex-end; gap: 6px">
+                  <span style="color: #E9EDEF; font-size: 17px; line-height: 1.34">I still can't believe I got in</span>
+                  <span style="color: #8696A0; font-size: 10.5px; flex-shrink: 0">12:46</span>
+                </div>
+            </div>
+          </div>
+        </div>
+    
+        <div style="position: absolute; left: clamp(8px, calc(50% - 492px), 52px); top: 36px; z-index: 1; width: 426px; height: 232px; perspective: 1500px; perspective-origin: 50% 50%; transform-style: preserve-3d">
+          <div style="animation: lbcPop 62.5s linear infinite backwards; animation-delay: -44.271s; width: 426px; max-height: 232px; box-sizing: border-box; will-change: transform; background: #0B141A; border-radius: 12px; overflow: hidden; font-family: 'Helvetica Neue', Arial, sans-serif; border: 1px solid rgba(255,255,255,.08); box-shadow: 0 24px 60px rgba(6,12,22,.6)">
+            <div style="display: flex; align-items: center; gap: 8px; padding: 5px 11px; background: #1F2C34">
+              <span style="color: #E9EDEF; font-size: 12px">‹</span>
+              <div style="width: 30px; height: 30px; border-radius: 50%; background: #3B4A54"></div>
+              <div style="display: flex; flex-direction: column">
+                <span style="font-size: 13.5px; font-weight: 600; color: transparent; text-shadow: 0 0 var(--bx, 6px) rgba(228,236,241,.92)">Joanne Young Col...</span>
+              </div>
+              <div style="margin-left: auto; display: flex; align-items: center; gap: 12px">
+                <div style="width: 16px; height: 9px; border: 1.5px solid #8696A0; border-radius: 3px; position: relative"><div style="position: absolute; right: -4px; top: 50%; transform: translateY(-50%); width: 0; height: 0; border-top: 4px solid transparent; border-bottom: 4px solid transparent; border-left: 4px solid #8696A0"></div></div>
+                <div style="width: 12px; height: 12px; border: 1.5px solid #8696A0; border-radius: 4px 11px 4px 4px; transform: rotate(8deg)"></div>
+              </div>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 4px; padding: 7px 8px">
+                <div style="align-self: flex-start; max-width: 82%; background: #1F2C34; border-radius: 8px 8px 8px 2px; padding: 4px 9px; display: flex; align-items: flex-end; gap: 6px">
+                  <span style="color: #E9EDEF; font-size: 17px; line-height: 1.34"><span style="color: transparent; text-shadow: 0 0 var(--bx, 6px) rgba(228,236,241,.92)">Kian</span> is in !!!! Woohoo!!!</span>
+                  <span style="color: #8696A0; font-size: 10.5px; flex-shrink: 0">18:13</span>
+                </div>
+                <div style="align-self: flex-end; max-width: 78%; background: #005C4B; border-radius: 8px 8px 2px 8px; padding: 4px 9px; display: flex; align-items: flex-end; gap: 6px">
+                  <span style="color: #E9EDEF; font-size: 17px; line-height: 1.34">Wowwww!!! Let's go!!!!</span>
+                  <span style="color: #8696A0; font-size: 10.5px; flex-shrink: 0">22:30</span><span style="color: #53BDEB; font-size: 10.5px; flex-shrink: 0">✓✓</span>
+                </div>
+                <div style="align-self: flex-end; max-width: 54%; background: #005C4B; border-radius: 8px 8px 2px 8px; padding: 4px 9px; display: flex; align-items: flex-end; gap: 6px">
+                  <span style="color: #E9EDEF; font-size: 17px; line-height: 1.34">We did it!!!!</span>
+                  <span style="color: #8696A0; font-size: 10.5px; flex-shrink: 0">22:30</span><span style="color: #53BDEB; font-size: 10.5px; flex-shrink: 0">✓✓</span>
+                </div>
+                <div style="align-self: flex-start; max-width: 90%; background: #1F2C34; border-radius: 8px 8px 8px 2px; padding: 4px 9px; display: flex; align-items: flex-end; gap: 6px">
+                  <span style="color: #E9EDEF; font-size: 17px; line-height: 1.34">Yesssssss!!! Great of course !!!</span>
+                  <span style="color: #8696A0; font-size: 10.5px; flex-shrink: 0">22:30</span>
+                </div>
+            </div>
+          </div>
+        </div>
+    
+        <div style="position: absolute; right: clamp(8px, calc(50% - 486px), 50px); top: 36px; z-index: 1; width: 426px; height: 232px; perspective: 1500px; perspective-origin: 50% 50%; transform-style: preserve-3d">
+          <div style="animation: lbcPop 62.5s linear infinite backwards; animation-delay: -46.876s; width: 426px; max-height: 232px; box-sizing: border-box; will-change: transform; background: #0B141A; border-radius: 12px; overflow: hidden; font-family: 'Helvetica Neue', Arial, sans-serif; border: 1px solid rgba(255,255,255,.08); box-shadow: 0 24px 60px rgba(6,12,22,.6)">
+            <div style="display: flex; align-items: center; gap: 8px; padding: 5px 11px; background: #1F2C34">
+              <span style="color: #E9EDEF; font-size: 12px">‹</span>
+              <div style="width: 30px; height: 30px; border-radius: 50%; background: #3B4A54"></div>
+              <div style="display: flex; flex-direction: column">
+                <span style="font-size: 13.5px; font-weight: 600; color: transparent; text-shadow: 0 0 var(--bx, 6px) rgba(228,236,241,.92)">Julia Wyzant (All-...</span>
+                <span style="color: #8696A0; font-size: 11px">last seen today at 23:10</span>
+              </div>
+              <div style="margin-left: auto; display: flex; align-items: center; gap: 12px">
+                <div style="width: 16px; height: 9px; border: 1.5px solid #8696A0; border-radius: 3px; position: relative"><div style="position: absolute; right: -4px; top: 50%; transform: translateY(-50%); width: 0; height: 0; border-top: 4px solid transparent; border-bottom: 4px solid transparent; border-left: 4px solid #8696A0"></div></div>
+                <div style="width: 12px; height: 12px; border: 1.5px solid #8696A0; border-radius: 4px 11px 4px 4px; transform: rotate(8deg)"></div>
+              </div>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 4px; padding: 7px 8px">
+                <div style="align-self: flex-start; max-width: 74%; background: #1F2C34; border-radius: 8px 8px 8px 2px; padding: 4px 9px; display: flex; align-items: flex-end; gap: 6px">
+                  <span style="color: #E9EDEF; font-size: 17px; line-height: 1.34">I’m going to Berkeley!</span>
+                  <span style="color: #8696A0; font-size: 10.5px; flex-shrink: 0">15:07</span>
+                </div>
+                <div style="align-self: flex-start; max-width: 88%; background: #1F2C34; border-radius: 8px 8px 8px 2px; padding: 4px 9px; display: flex; align-items: flex-end; gap: 6px">
+                  <span style="color: #E9EDEF; font-size: 17px; line-height: 1.34">Also got accepted to Colombia</span>
+                  <span style="color: #8696A0; font-size: 10.5px; flex-shrink: 0">15:07</span>
+                </div>
+                <div style="align-self: flex-end; max-width: 96%; background: #005C4B; border-radius: 8px 8px 2px 8px; padding: 4px 9px; display: flex; align-items: flex-end; gap: 6px">
+                  <span style="color: #E9EDEF; font-size: 17px; line-height: 1.34">Wowww letsgoo!!! <span style="color: transparent; text-shadow: 0 0 var(--bx, 6px) rgba(228,236,241,.92)">Julia</span> that's amazing!</span>
+                  <span style="color: #8696A0; font-size: 10.5px; flex-shrink: 0">16:33</span><span style="color: #53BDEB; font-size: 10.5px; flex-shrink: 0">✓✓</span>
+                </div>
+            </div>
+          </div>
+        </div>
+    
+        <div style="position: absolute; left: clamp(8px, calc(50% - 492px), 52px); top: 36px; z-index: 1; width: 426px; height: 232px; perspective: 1500px; perspective-origin: 50% 50%; transform-style: preserve-3d">
+          <div style="animation: lbcPop 62.5s linear infinite backwards; animation-delay: -49.480s; width: 426px; max-height: 232px; box-sizing: border-box; will-change: transform; background: #0B141A; border-radius: 12px; overflow: hidden; font-family: 'Helvetica Neue', Arial, sans-serif; border: 1px solid rgba(255,255,255,.08); box-shadow: 0 24px 60px rgba(6,12,22,.6)">
+            <div style="display: flex; align-items: center; gap: 8px; padding: 5px 11px; background: #1F2C34">
+              <span style="color: #E9EDEF; font-size: 12px">‹</span>
+              <div style="width: 30px; height: 30px; border-radius: 50%; background: #3B4A54"></div>
+              <div style="display: flex; flex-direction: column">
+                <span style="font-size: 13.5px; font-weight: 600; color: transparent; text-shadow: 0 0 var(--bx, 6px) rgba(228,236,241,.92)">Gabriel W Wyzant</span>
+              </div>
+              <div style="margin-left: auto; display: flex; align-items: center; gap: 12px">
+                <div style="width: 16px; height: 9px; border: 1.5px solid #8696A0; border-radius: 3px; position: relative"><div style="position: absolute; right: -4px; top: 50%; transform: translateY(-50%); width: 0; height: 0; border-top: 4px solid transparent; border-bottom: 4px solid transparent; border-left: 4px solid #8696A0"></div></div>
+                <div style="width: 12px; height: 12px; border: 1.5px solid #8696A0; border-radius: 4px 11px 4px 4px; transform: rotate(8deg)"></div>
+              </div>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 4px; padding: 7px 8px">
+                <div style="align-self: flex-start; max-width: 88%; background: #1F2C34; border-radius: 8px 8px 8px 2px; padding: 4px 9px; display: flex; align-items: flex-end; gap: 6px">
+                  <span style="color: #E9EDEF; font-size: 17px; line-height: 1.34">I just got into Johns Hopkins</span>
+                  <span style="color: #8696A0; font-size: 10.5px; flex-shrink: 0">20:42</span>
+                </div>
+                <div style="align-self: flex-start; max-width: 98%; background: #1F2C34; border-radius: 8px 8px 8px 2px; padding: 4px 9px; display: flex; align-items: flex-end; gap: 6px">
+                  <span style="color: #E9EDEF; font-size: 17px; line-height: 1.34">Thank you so much for your help and guidance on my essays! They are truly helpful!</span>
+                  <span style="color: #8696A0; font-size: 10.5px; flex-shrink: 0">20:43</span>
+                </div>
+                <div style="align-self: flex-end; max-width: 98%; background: #005C4B; border-radius: 8px 8px 2px 8px; padding: 4px 9px; display: flex; align-items: flex-end; gap: 6px">
+                  <span style="color: #E9EDEF; font-size: 17px; line-height: 1.34"><span style="color: transparent; text-shadow: 0 0 var(--bx, 6px) rgba(228,236,241,.92)">gabriel</span>!! I'm so happy to hear that's unreal</span>
+                  <span style="color: #8696A0; font-size: 10.5px; flex-shrink: 0">10:25</span><span style="color: #53BDEB; font-size: 10.5px; flex-shrink: 0">✓✓</span>
+                </div>
+            </div>
+          </div>
+        </div>
+    
+        <div style="position: absolute; right: clamp(8px, calc(50% - 486px), 50px); top: 36px; z-index: 1; width: 426px; height: 232px; perspective: 1500px; perspective-origin: 50% 50%; transform-style: preserve-3d">
+          <div style="animation: lbcPop 62.5s linear infinite backwards; animation-delay: -52.084s; width: 426px; max-height: 232px; box-sizing: border-box; will-change: transform; background: #0B141A; border-radius: 12px; overflow: hidden; font-family: 'Helvetica Neue', Arial, sans-serif; border: 1px solid rgba(255,255,255,.08); box-shadow: 0 24px 60px rgba(6,12,22,.6)">
+            <div style="display: flex; align-items: center; gap: 8px; padding: 5px 11px; background: #1F2C34">
+              <span style="color: #E9EDEF; font-size: 12px">‹</span>
+              <div style="width: 30px; height: 30px; border-radius: 50%; background: #3B4A54"></div>
+              <div style="display: flex; flex-direction: column">
+                <span style="font-size: 13.5px; font-weight: 600; color: transparent; text-shadow: 0 0 var(--bx, 6px) rgba(228,236,241,.92)">Ansh Wyzant</span>
+              </div>
+              <div style="margin-left: auto; display: flex; align-items: center; gap: 12px">
+                <div style="width: 16px; height: 9px; border: 1.5px solid #8696A0; border-radius: 3px; position: relative"><div style="position: absolute; right: -4px; top: 50%; transform: translateY(-50%); width: 0; height: 0; border-top: 4px solid transparent; border-bottom: 4px solid transparent; border-left: 4px solid #8696A0"></div></div>
+                <div style="width: 12px; height: 12px; border: 1.5px solid #8696A0; border-radius: 4px 11px 4px 4px; transform: rotate(8deg)"></div>
+              </div>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 4px; padding: 7px 8px">
+                <div style="align-self: flex-start; max-width: 58%; background: #1F2C34; border-radius: 8px 8px 8px 2px; padding: 4px 9px; display: flex; align-items: flex-end; gap: 6px">
+                  <span style="color: #E9EDEF; font-size: 17px; line-height: 1.34">I got Berkeley</span>
+                  <span style="color: #8696A0; font-size: 10.5px; flex-shrink: 0">00:06</span>
+                </div>
+                <div style="align-self: flex-end; max-width: 54%; background: #005C4B; border-radius: 8px 8px 2px 8px; padding: 4px 9px; display: flex; align-items: flex-end; gap: 6px">
+                  <span style="color: #E9EDEF; font-size: 17px; line-height: 1.34">Sick dude!!!</span>
+                  <span style="color: #8696A0; font-size: 10.5px; flex-shrink: 0">00:06</span><span style="color: #53BDEB; font-size: 10.5px; flex-shrink: 0">✓✓</span>
+                </div>
+                <div style="align-self: flex-end; max-width: 96%; background: #005C4B; border-radius: 8px 8px 2px 8px; padding: 4px 9px; display: flex; align-items: flex-end; gap: 6px">
+                  <span style="color: #E9EDEF; font-size: 17px; line-height: 1.34">That’s amazing - where are you leaning?</span>
+                  <span style="color: #8696A0; font-size: 10.5px; flex-shrink: 0">00:07</span><span style="color: #53BDEB; font-size: 10.5px; flex-shrink: 0">✓✓</span>
+                </div>
+           </div>
+          </div>
+        </div>
+    
+        <div style="position: absolute; left: clamp(8px, calc(50% - 492px), 52px); top: 36px; z-index: 1; width: 426px; height: 232px; perspective: 1500px; perspective-origin: 50% 50%; transform-style: preserve-3d">
+          <div style="animation: lbcPop 62.5s linear infinite backwards; animation-delay: -54.688s; width: 426px; max-height: 232px; box-sizing: border-box; will-change: transform; background: #0B141A; border-radius: 12px; overflow: hidden; font-family: 'Helvetica Neue', Arial, sans-serif; border: 1px solid rgba(255,255,255,.08); box-shadow: 0 24px 60px rgba(6,12,22,.6)">
+            <div style="display: flex; align-items: center; gap: 8px; padding: 5px 11px; background: #1F2C34">
+              <span style="color: #E9EDEF; font-size: 12px">‹</span>
+              <div style="width: 30px; height: 30px; border-radius: 50%; background: #3B4A54"></div>
+              <div style="display: flex; flex-direction: column">
+                <span style="font-size: 13.5px; font-weight: 600; color: transparent; text-shadow: 0 0 var(--bx, 6px) rgba(228,236,241,.92)">Olivia Wood</span>
+                <span style="color: #8696A0; font-size: 11px">st seen 8/14/26 at 09:03</span>
+              </div>
+              <div style="margin-left: auto; display: flex; align-items: center; gap: 12px">
+                <div style="width: 16px; height: 9px; border: 1.5px solid #8696A0; border-radius: 3px; position: relative"><div style="position: absolute; right: -4px; top: 50%; transform: translateY(-50%); width: 0; height: 0; border-top: 4px solid transparent; border-bottom: 4px solid transparent; border-left: 4px solid #8696A0"></div></div>
+                <div style="width: 12px; height: 12px; border: 1.5px solid #8696A0; border-radius: 4px 11px 4px 4px; transform: rotate(8deg)"></div>
+              </div>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 4px; padding: 7px 8px">
+                <div style="align-self: flex-start; max-width: 56%; background: #1F2C34; border-radius: 8px 8px 8px 2px; padding: 4px 9px; display: flex; align-items: flex-end; gap: 6px">
+                  <span style="color: #E9EDEF; font-size: 17px; line-height: 1.34">accepted USC</span>
+                  <span style="color: #8696A0; font-size: 10.5px; flex-shrink: 0">19:19</span>
+                </div>
+            </div>
+          </div>
+        </div>
+    
+        <div style="position: absolute; right: clamp(8px, calc(50% - 486px), 50px); top: 36px; z-index: 1; width: 426px; height: 232px; perspective: 1500px; perspective-origin: 50% 50%; transform-style: preserve-3d">
+          <div style="animation: lbcPop 62.5s linear infinite backwards; animation-delay: -57.292s; width: 426px; max-height: 232px; box-sizing: border-box; will-change: transform; background: #0B141A; border-radius: 12px; overflow: hidden; font-family: 'Helvetica Neue', Arial, sans-serif; border: 1px solid rgba(255,255,255,.08); box-shadow: 0 24px 60px rgba(6,12,22,.6)">
+            <div style="display: flex; align-items: center; gap: 8px; padding: 5px 11px; background: #1F2C34">
+              <span style="color: #E9EDEF; font-size: 12px">‹</span>
+              <div style="width: 30px; height: 30px; border-radius: 50%; background: #3B4A54"></div>
+              <div style="display: flex; flex-direction: column">
+                <span style="font-size: 13.5px; font-weight: 600; color: transparent; text-shadow: 0 0 var(--bx, 6px) rgba(228,236,241,.92)">Yuvia/Quinley Wy...</span>
+                <span style="color: #8696A0; font-size: 11px">last seen today at 10:33</span>
+              </div>
+              <div style="margin-left: auto; display: flex; align-items: center; gap: 12px">
+                <div style="width: 16px; height: 9px; border: 1.5px solid #8696A0; border-radius: 3px; position: relative"><div style="position: absolute; right: -4px; top: 50%; transform: translateY(-50%); width: 0; height: 0; border-top: 4px solid transparent; border-bottom: 4px solid transparent; border-left: 4px solid #8696A0"></div></div>
+                <div style="width: 12px; height: 12px; border: 1.5px solid #8696A0; border-radius: 4px 11px 4px 4px; transform: rotate(8deg)"></div>
+              </div>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 4px; padding: 7px 8px">
+                <div style="align-self: flex-start; max-width: 98%; background: #1F2C34; border-radius: 8px 8px 8px 2px; padding: 4px 9px; display: flex; align-items: flex-end; gap: 6px">
+                  <span style="color: #E9EDEF; font-size: 17px; line-height: 1.34">Yes, she got in UCLA. Thanks for your support and helping her get through this difficult period.</span>
+                  <span style="color: #8696A0; font-size: 10.5px; flex-shrink: 0">07:45</span>
+                </div>
+                <div style="align-self: flex-end; max-width: 96%; background: #005C4B; border-radius: 8px 8px 2px 8px; padding: 4px 9px; display: flex; align-items: flex-end; gap: 6px">
+                  <span style="color: #E9EDEF; font-size: 17px; line-height: 1.34">First, super happy to hear about UCLA :)</span>
+                  <span style="color: #8696A0; font-size: 10.5px; flex-shrink: 0">08:31</span><span style="color: #53BDEB; font-size: 10.5px; flex-shrink: 0">✓✓</span>
+                </div>
+            </div>
+          </div>
+        </div>
+    
+        <div style="position: absolute; left: clamp(8px, calc(50% - 492px), 52px); top: 36px; z-index: 1; width: 426px; height: 232px; perspective: 1500px; perspective-origin: 50% 50%; transform-style: preserve-3d">
+          <div style="animation: lbcPop 62.5s linear infinite backwards; animation-delay: -59.897s; width: 426px; max-height: 232px; box-sizing: border-box; will-change: transform; background: #0B141A; border-radius: 12px; overflow: hidden; font-family: 'Helvetica Neue', Arial, sans-serif; border: 1px solid rgba(255,255,255,.08); box-shadow: 0 24px 60px rgba(6,12,22,.6)">
+            <div style="display: flex; align-items: center; gap: 8px; padding: 5px 11px; background: #1F2C34">
+              <span style="color: #E9EDEF; font-size: 12px">‹</span>
+              <div style="width: 30px; height: 30px; border-radius: 50%; background: #3B4A54"></div>
+              <div style="display: flex; flex-direction: column">
+                <span style="font-size: 13.5px; font-weight: 600; color: transparent; text-shadow: 0 0 var(--bx, 6px) rgba(228,236,241,.92)">Olivia Wood</span>
+                <span style="color: #8696A0; font-size: 11px">st seen 8/14/26 at 09:03</span>
+              </div>
+              <div style="margin-left: auto; display: flex; align-items: center; gap: 12px">
+                <div style="width: 16px; height: 9px; border: 1.5px solid #8696A0; border-radius: 3px; position: relative"><div style="position: absolute; right: -4px; top: 50%; transform: translateY(-50%); width: 0; height: 0; border-top: 4px solid transparent; border-bottom: 4px solid transparent; border-left: 4px solid #8696A0"></div></div>
+                <div style="width: 12px; height: 12px; border: 1.5px solid #8696A0; border-radius: 4px 11px 4px 4px; transform: rotate(8deg)"></div>
+              </div>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 4px; padding: 7px 8px">
+                <div style="align-self: flex-start; max-width: 76%; background: #1F2C34; border-radius: 8px 8px 8px 2px; padding: 4px 9px; display: flex; align-items: flex-end; gap: 6px">
+                  <span style="color: #E9EDEF; font-size: 17px; line-height: 1.34">I got into Cal Berkeley!</span>
+                  <span style="color: #8696A0; font-size: 10.5px; flex-shrink: 0">18:55</span>
+                </div>
+                <div style="align-self: flex-end; max-width: 52%; background: #005C4B; border-radius: 8px 8px 2px 8px; padding: 4px 9px; display: flex; align-items: flex-end; gap: 6px">
+                  <span style="color: #E9EDEF; font-size: 17px; line-height: 1.34">Letsgoo!!!!</span>
+                  <span style="color: #8696A0; font-size: 10.5px; flex-shrink: 0">19:01</span><span style="color: #53BDEB; font-size: 10.5px; flex-shrink: 0">✓✓</span>
+                </div>
+           </div>
+          </div>
+        </div>
+    
+        <div style="position: absolute; inset: 0; background: radial-gradient(ellipse 30% 60% at 50% 50%, rgba(15,26,46,.9) 46%, rgba(15,26,46,.5) 72%, rgba(15,26,46,0)); pointer-events: none"></div>
+    
+        <div data-fx-block="true" style="position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; align-items: center; gap: 17px; text-align: center; z-index: 2">
+          <span data-fx-headline="true" style="font-family: 'Playfair Display', Georgia, serif; font-size: 40px; font-weight: 600; line-height: 1.12; color: #FFFFFF; text-shadow: 0 2px 24px rgba(15,26,46,.9)">These Are Our Wins<br><span style="font-style: italic; color: var(--accent, #CAAA5F)">Yours is Next</span></span>
+          <a href="https://calendly.com/leaguebound/guidance-call" target="_top" data-fx-cta="true" style="background: var(--accent, #CAAA5F); color: #FFFFFF; font-size: 12px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; padding: 13px 24px; border-radius: 4px">Schedule a Free Consultation</a>
+        </div>
+        </div>
+    
+        <div data-fx-bar="true" style="position: relative; padding: 0 80px 26px">
+          <div style="height: 1px; background: rgba(254,250,247,.22)"></div>
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 32px; padding-top: 30px">
+            <div style="display: flex; align-items: center; gap: 18px; font-family: 'Montserrat', sans-serif; font-size: 15px; font-weight: 700; color: #FEFAF7">
+              <span>Ivy+ Team</span>
+              <span style="color: rgba(254,250,247,.4)">|</span>
+              <span>5-Star Rated</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 12px">
+            <a href="https://www.linkedin.com/company/league-bound-consulting/" target="_blank" rel="noopener" aria-label="LinkedIn" style="width: 30px; height: 30px; border-radius: 7px; background: rgba(254,250,247,.16); display: flex; align-items: center; justify-content: center; color: #FFFFFF"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.42v1.56h.05a3.75 3.75 0 0 1 3.37-1.85c3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"></path></svg></a>
+            <a href="https://www.facebook.com/profile.php?id=61577881956675" target="_blank" rel="noopener" aria-label="Facebook" style="width: 30px; height: 30px; border-radius: 7px; background: rgba(254,250,247,.16); display: flex; align-items: center; justify-content: center; color: #FFFFFF"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.68.24 2.68.24v2.96h-1.51c-1.49 0-1.96.93-1.96 1.89v2.26h3.33l-.53 3.49h-2.8V24C19.61 23.1 24 18.1 24 12.07z"></path></svg></a>
+            <a href="https://www.instagram.com/leagueboundconsulting/" target="_blank" rel="noopener" aria-label="Instagram" style="width: 30px; height: 30px; border-radius: 7px; background: rgba(254,250,247,.16); display: flex; align-items: center; justify-content: center; color: #FFFFFF"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41-.56-.22-.96-.48-1.38-.9-.42-.42-.68-.82-.9-1.38-.16-.42-.36-1.06-.41-2.23C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16zM12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63c-.79.3-1.46.71-2.13 1.38C1.34 2.68.93 3.35.63 4.14.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.3.79.71 1.46 1.38 2.13.67.67 1.34 1.08 2.13 1.38.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56.79-.3 1.46-.71 2.13-1.38.67-.67 1.08-1.34 1.38-2.13.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91-.3-.79-.71-1.46-1.38-2.13C21.32 1.34 20.65.93 19.86.63 19.1.33 18.22.13 16.95.07 15.67.01 15.26 0 12 0zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm7.85-10.4a1.44 1.44 0 1 1-2.88 0 1.44 1.44 0 0 1 2.88 0z"></path></svg></a>
+            <a href="https://www.youtube.com/@LeagueBoundConsulting" target="_blank" rel="noopener" aria-label="YouTube" style="width: 30px; height: 30px; border-radius: 7px; background: rgba(254,250,247,.16); display: flex; align-items: center; justify-content: center; color: #FFFFFF"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.5A3.02 3.02 0 0 0 .5 6.19C0 8.08 0 12 0 12s0 3.92.5 5.81a3.02 3.02 0 0 0 2.12 2.14c1.88.5 9.38.5 9.38.5s7.5 0 9.38-.5a3.02 3.02 0 0 0 2.12-2.14C24 15.92 24 12 24 12s0-3.92-.5-5.81zM9.55 15.57V8.43L15.82 12l-6.27 3.57z"></path></svg></a>
+            <a href="https://substack.com/@theadmissionsedge" target="_blank" rel="noopener" aria-label="Substack" style="width: 30px; height: 30px; border-radius: 7px; background: rgba(254,250,247,.16); display: flex; align-items: center; justify-content: center; color: #FFFFFF"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"></path></svg></a>
+            </div>
+            <div style="display: flex; align-items: center; gap: 14px; font-family: 'Montserrat', sans-serif; font-size: 12px; color: rgba(254,250,247,.6)">
+              <span>© 2026 League Bound Consulting</span>
+              <span style="color: rgba(254,250,247,.3)">|</span>
+              <a href="/privacy-policy" style="color: rgba(254,250,247,.6); text-decoration: none" style-hover="color: #FEFAF7; text-decoration: underline">Privacy Policy</a>
+              <span style="color: rgba(254,250,247,.3)">|</span>
+              <a href="/terms" style="color: rgba(254,250,247,.6); text-decoration: none" style-hover="color: #FEFAF7; text-decoration: underline">Terms</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
 </footer>
 
 
@@ -446,16 +1314,16 @@ class Component extends DCLogic {
     const covers = ['4bcdf10a0732981fe6f941a1612b596b', '40a8be71aa2e9d86f21ff4c2dab1afe5', '9c5cb09af00a66e8210de9b23f8fbd2c', '4bcdf10a0732981fe6f941a1612b596b', '40a8be71aa2e9d86f21ff4c2dab1afe5', '9c5cb09af00a66e8210de9b23f8fbd2c'].map((id) => ({ src: B(id) }));
     const H = [
       ['founder', 'FOUNDER', 'Razi Hecker', 'Harvard \u201920 · 1,000+ students placed', 13, 50, ['Harvard \u201920 and a Harvard alumni interviewer', '1,000+ students placed at top schools', 'Builds the strategy with every family'], '', ''],
-      ['team', 'THE IVY+ TEAM', 'Our advisors', 'Harvard, Yale, Brown, Stanford, Penn', 87, 50, ['Advisors from Harvard, Yale, Brown, Stanford and Penn', 'One advisor who knows your student, start to finish', 'Every session one-on-one'], '/new/about', 'MEET THE TEAM'],
-      ['cg', '9TH\u201311TH GRADE', 'College Guidance', 'A real plan from 9th grade on', 22, 11, ['A niche built around what your student already loves', 'Activities, summers, research and awards that come naturally', 'Course and testing plans, year by year'], '/new/college-guidance', 'SEE COLLEGE GUIDANCE'],
+      ['team', 'THE IVY+ TEAM', 'Our advisors', 'Harvard, Yale, Brown, Stanford, Penn', 87, 50, ['Advisors from Harvard, Yale, Brown, Stanford and Penn', 'One advisor who knows your student, start to finish', 'Every session one-on-one'], '/team', 'MEET THE TEAM'],
+      ['cg', '9TH\u201311TH GRADE', 'College Guidance', 'A real plan from 9th grade on', 22, 11, ['A niche built around what your student already loves', 'Activities, summers, research and awards that come naturally', 'Course and testing plans, year by year'], '/college-guidance', 'SEE COLLEGE GUIDANCE'],
       ['essays', 'COLLEGE ESSAYS', 'Personal statements and supplements', 'Coached line by line', 50, 7, ['Your personal statement, from first idea to final draft', 'Every supplement and Why Us, researched school by school', 'Show first, then earn the telling'], '/new/college-applications', 'SEE HOW WE COACH ESSAYS'],
       ['ca', '12TH GRADE', 'College Applications', 'Every school, start to finish', 78, 11, ['School list and Early Decision strategy', 'Activities, honors and recommendation letters', 'Interview prep with former alumni interviewers'], '/new/college-applications', 'SEE COLLEGE APPLICATIONS'],
       ['phil', 'OUR PHILOSOPHY', 'All one-on-one. All the highest level.', 'No group classes, no hand-offs', 22, 84, ['One dedicated advisor who actually knows your student', 'A great teacher, a great listener and a great writer', 'Razi on strategy, every essay reviewed'], '', ''],
       ['course', 'OUR COURSE', 'From Applicant to Accepted', 'Razi\u2019s essay course', 78, 84, ['The personal statement, start to finish', 'Supplements, activities and interviews'], 'https://course.leagueboundconsulting.com/', 'SEE THE COURSE'],
-      ['pub', 'PUBLICATIONS', 'Published in 50 Successful Harvard Application Essays', 'And author of More Than a Personal Statement', 50, 92, ['Razi\u2019s own Harvard essay is published in 50 Successful Harvard Application Essays, with analysis by The Harvard Crimson', 'He wrote More Than a Personal Statement, the essays that got our students into every elite college'], 'https://flipbook.so/flip/0dkeD7lLeLEBJEbmFibN', 'READ RAZI\u2019S HARVARD ESSAYS']
+      ['pub', 'PUBLICATIONS', 'Our publications', '50 Successful Harvard Application Essays · More Than a Personal Statement', 50, 92, ['Razi\u2019s own Harvard essay is published in 50 Successful Harvard Application Essays, with analysis by The Harvard Crimson', 'He wrote More Than a Personal Statement, the essays that got our students into every elite college'], 'https://flipbook.so/flip/0dkeD7lLeLEBJEbmFibN', 'READ RAZI\u2019S HARVARD ESSAYS']
     ];
     const rates = [['Harvard', '3.7%', '29%'], ['Stanford', '3.6%', '23%'], ['UPenn', '5.4%', '27%'], ['Northwestern', '6.8%', '35%'], ['Cornell', '8.4%', '33%'], ['WashU', '12%', '63%'], ['UCLA', '8.5%', '61%'], ['UC Berkeley', '11%', '56%']].map((r) => ({ s: r[0], n: r[1], lb: r[2], nw: parseFloat(r[1]), lw: parseFloat(r[2]) }));
-    const progs = [{ tag: 'GRADES 7 TO 11', t: 'College Guidance', link: '/new/college-guidance', lt: 'SEE COLLEGE GUIDANCE', items: [['Application Strategy', 'Long-term planning for courses, testing, teacher choices, and activities to build toward senior fall.'], ['Activity Planning', 'Building a mix of spikes and well-roundedness around what\'s genuinely meaningful to the student.'], ['Standardized Test Prep', 'Diagnostics first, then targeted work on exactly where the SAT or ACT needs it most.'], ['Passion Project Building', 'We look for intersections of interests to build something unique for students and powerful for admissions offices.']] }, { tag: 'GRADES 11 TO 12', t: 'College Applications', link: '/new/college-applications', lt: 'SEE COLLEGE APPLICATIONS', items: [['College Essays', 'Full help with personal statement and supplemental essays tailored to each school.'], ['Activities and Honors', 'Written so they stand out and show who you really are.'], ['Recommendation Letters', 'Choosing the right recommender and writing brag sheets to ensure that your application tells a holistic story.'], ['Interview Prep', 'Mock interviews and coaching from former alumni interviewers to prepare you for your interviews.']] }].map((g) => Object.assign({}, g, { items: g.items.map((it, k) => ({ n: k + 1, h: it[0], b: it[1] })) }));
+    const progs = [{ tag: 'GRADES 7 TO 11', t: 'College Guidance', link: '/college-guidance', lt: 'SEE COLLEGE GUIDANCE', items: [['Application Strategy', 'Long-term planning for courses, testing, teacher choices, and activities to build toward senior fall.'], ['Activity Planning', 'Building a mix of spikes and well-roundedness around what\'s genuinely meaningful to the student.'], ['Standardized Test Prep', 'Diagnostics first, then targeted work on exactly where the SAT or ACT needs it most.'], ['Passion Project Building', 'We look for intersections of interests to build something unique for students and powerful for admissions offices.']] }, { tag: 'GRADES 11 TO 12', t: 'College Applications', link: '/new/college-applications', lt: 'SEE COLLEGE APPLICATIONS', items: [['College Essays', 'Full help with personal statement and supplemental essays tailored to each school.'], ['Activities and Honors', 'Written so they stand out and show who you really are.'], ['Recommendation Letters', 'Choosing the right recommender and writing brag sheets to ensure that your application tells a holistic story.'], ['Interview Prep', 'Mock interviews and coaching from former alumni interviewers to prepare you for your interviews.']] }].map((g) => Object.assign({}, g, { items: g.items.map((it, k) => ({ n: k + 1, h: it[0], b: it[1] })) }));
     const HS = [['Harvard','/new/media/94824a4cb69da7ba93ea43b6e7b42232.png','3.7%','29%'],['Stanford','/new/media/5f9702ba9d2639e840c01b370a1676f6.png','3.6%','23%'],['UPenn','/new/media/d2dfbe10a12bafd4e5529d75065bf0ca.png','5.4%','27%'],['Northwestern','/new/media/2185f380ba0717ffe49fca6b7b4ddf52.png','6.8%','35%'],['Cornell','/new/media/537decc169fcff52d74c4e3ff281dd7f.png','8.4%','33%'],['WashU','/new/media/4cc092322a5733c71b1d3d0635063e6b.png','12%','63%'],['UCLA','/mlp/schools/ucla.png','8.5%','61%'],['UC Berkeley','/new/media/8cba5d2a5e7b2de58667d25e3d7f402b.png','11%','56%'],['UMich','/new/media/7f6d18a1cc1ae8e81560f1967e2e2ff7.png','15%','40%'],['Georgia Tech','/new/media/cc69315d4745cab973e60896a4ce7227.png','16%','56%']].map((x) => ({ name: x[0], logo: x[1], national: x[2], lb: x[3] }));
     const schoolTicker = HS.concat(HS);
     const videoCards = [['Mia J.', 'Duke University', '/new/media/88c8f59be4e7880902797d70c31da31f.svg', '/new/media/47d26c41d54f8ce4bce0beb4d34ddc7c.mp4#t=0.5'], ['Shivank G.', 'Cornell Engineering', '/new/media/537decc169fcff52d74c4e3ff281dd7f.png', '/new/media/8a9b8218c734d161bc6ca9b30eb1e159.mp4#t=0.5'], ['Johnny K.', 'Columbia', '/new/media/2dadb51471becfec4255cb7e278e6024.svg', '/new/media/2866818179875d896ce8ac4a36c9ef0f.mp4#t=0.5']].map((v, k) => ({ name: v[0], school: v[1], schoolLogo: v[2], vsrc: v[3], poster: window.__lbm(['3247b607d36e797714640f6c86fc3ac2', '35623927a75bf5610a95f592a838a362', '405a20778f60f8c6edc8838cb1858ef2'][k]) }));
@@ -465,7 +1333,7 @@ class Component extends DCLogic {
     const applicationsPath = [['1', 'College Essays', 'Full help with personal statement and supplemental essays tailored to each school.'], ['2', 'Activities and Honors', 'Written so they stand out and show who you really are.'], ['3', 'Recommendation Letters', 'Choosing the right recommender and writing brag sheets to ensure that your application tells a holistic story.'], ['4', 'Interview Prep', 'Mock interviews and coaching from former alumni interviewers to prepare you for your interviews.']].map((p) => ({ n: p[0], title: p[1], body: p[2] }));
 const LBX = {
       harvard: { tag: 'PUBLISHED', t: '50 Successful Harvard Application Essays', sub: 'Razi\u2019s own Harvard essays are published in the 5th edition, with analysis by The Harvard Crimson. Here are his personal statement and his supplement.', imgs: [['a6f50b544a29142bdaa054e05a685666', 'THE BOOK'], ['af0055e9b501b5cf90629b91e9e7e457', 'HIS PERSONAL STATEMENT'], ['72354b7b66b24cf91cdfbbe9fd9653d7', 'CONTINUED']], link: 'https://flipbook.so/flip/0dkeD7lLeLEBJEbmFibN', lt: 'READ RAZI\u2019S HARVARD ESSAYS' },
-      mtaps: { tag: 'BY RAZI HECKER', t: 'More Than a Personal Statement', sub: 'The essays that got our students into every elite college, collected in full, with a breakdown of why each one worked. Here are the first pages.', imgs: [['7bbc64ac44a09a28058fb9a8d553a499', 'THE BOOK'], ['5a259a21539dd8fc56cbf2278ee9bfe4', 'CONTENTS'], ['4976e076f0b868c0e7892366e19b2190', 'INTRODUCTION']], link: 'https://leagueboundconsulting.com/resources', lt: 'GET THE BOOK' },
+      mtaps: { tag: 'BY RAZI HECKER', t: 'More Than a Personal Statement', sub: 'The essays that got our students into every elite college, collected in full, with a breakdown of why each one worked. Here are the first pages.', imgs: [['7bbc64ac44a09a28058fb9a8d553a499', 'THE BOOK'], ['5a259a21539dd8fc56cbf2278ee9bfe4', 'CONTENTS'], ['4976e076f0b868c0e7892366e19b2190', 'INTRODUCTION']], link: '/resources', lt: 'GET THE BOOK' },
       course: { tag: 'OUR COURSE', t: 'From Applicant to Accepted', sub: 'Razi\u2019s self-paced essay course: the personal statement first, then supplements, activities and interviews, taught the way he teaches his own students.', imgs: [['40a8be71aa2e9d86f21ff4c2dab1afe5', ''], ['4bcdf10a0732981fe6f941a1612b596b', ''], ['9c5cb09af00a66e8210de9b23f8fbd2c', '']], link: 'https://course.leagueboundconsulting.com/', lt: 'SEE THE COURSE' }
     };
     const lbk = this.state.lb, L0 = LBX[lbk];
