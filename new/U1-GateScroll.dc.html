@@ -200,8 +200,30 @@ a{color:#CAAA5F}a:hover{color:#DFC88A}
   }
 
 
-.nl a:hover{color:#DFC88A !important}
-@media (max-width:1180px){.nl{display:none !important}}
+
+.lbh{position:fixed;top:0;left:0;right:0;z-index:60;background:rgba(15,26,46,0.62);backdrop-filter:blur(9px) saturate(1.06);-webkit-backdrop-filter:blur(9px);border-bottom:1px solid rgba(255,255,255,0.14);font-family:Montserrat,sans-serif}
+.lbh-in{max-width:1400px;margin:0 auto;padding:0 40px 0 14px;height:92px;display:flex;align-items:center;justify-content:space-between;gap:32px}
+.lbh-logo{display:flex;align-items:center;gap:12px;flex-shrink:0;text-decoration:none}
+.lbh-logo img{height:44px;width:auto;display:block}
+.lbh-logo>span{display:flex;flex-direction:column;gap:4px}
+.lbh-n{font-weight:800;font-size:16px;letter-spacing:.14em;color:#CAAA5F}
+.lbh-t{font-weight:600;font-size:7.5px;letter-spacing:.24em;color:#CAAA5F}
+.lbh-links{display:flex;align-items:center;gap:30px;margin:0 auto;flex-shrink:0}
+.lbh-a{display:flex;align-items:center;gap:8px;font-family:'Playfair Display',Georgia,serif;font-size:18px;font-weight:600;color:#fff !important;text-decoration:none}
+.lbh-a:hover{color:#CAAA5F !important}
+.lbh-dd{position:relative;display:flex;align-items:center}
+.lbh-menu{position:absolute;top:100%;left:-18px;padding-top:16px;display:none;min-width:310px}
+.lbh-dd:hover .lbh-menu{display:block}
+.lbh-box{display:block;background:#fff;border:1px solid #F0E8DE;border-radius:6px;box-shadow:0 14px 34px rgba(27,42,74,.15);overflow:hidden}
+.lbh-box a{display:block;padding:14px 18px;border-bottom:1px solid #F0E8DE;text-decoration:none}
+.lbh-box a:last-child{border-bottom:0}
+.lbh-box a:hover{background:rgba(27,42,74,.05)}
+.lbh-box b{display:block;font-size:14.5px;font-weight:700;color:#1B2A4A;margin-bottom:3px}
+.lbh-box i{display:block;font-style:normal;font-size:11.5px;line-height:1.45;color:#6B7280}
+.lbh-cta{background:#CAAA5F;color:#fff !important;font-weight:700;font-size:13px;padding:15px 24px;border-radius:6px;white-space:nowrap;text-decoration:none;flex-shrink:0}
+.lbh-cta:hover{background:#A68840}
+@media (max-width:1180px){.lbh-links{display:none}}
+@media (max-width:720px){.lbh-cta{padding:11px 14px;font-size:11.5px}.lbh-in{padding:0 14px;height:72px}.lbh-n{font-size:13px}}
 </style>
 </helmet>
 <div onScroll="{{onScroll}}" style="container-type:inline-size;height:100vh;overflow-y:auto;background:#0F1A2E;font-family:Montserrat,Calibri,sans-serif;color:#fff">
@@ -210,11 +232,29 @@ a{color:#CAAA5F}a:hover{color:#DFC88A}
 <div style="position:sticky;top:0;height:100vh;overflow:hidden">
 <div class="bg" style="transform:scale({{scale}})"></div>
 <div style="position:absolute;inset:0;background:#0F1A2E;opacity:{{shade}}"></div>
-<nav style="position:absolute;left:0;right:0;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;padding:18px 40px;background:rgba(15,26,46,0.35);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)">
-<div style="display:flex;align-items:center;gap:12px"><img src="/new/media/30f377e07bf66957a67b76e4d18ef33f.png" alt="League Bound lion" style="width:34px;height:auto"><div><div style="font-weight:700;letter-spacing:.2em;color:#CAAA5F;font-size:14px">LEAGUE BOUND</div><div style="font-size:9px;letter-spacing:.26em;color:#DFC88A;margin-top:2px">ELITE BOUTIQUE COLLEGE CONSULTING</div></div></div>
-<div class="nl" style="display:flex;align-items:center;gap:20px;font-size:11px;font-weight:600;letter-spacing:.08em;margin-left:auto;margin-right:20px;text-transform:uppercase"><a href="/college-guidance" target="_top" style="color:#fff;text-decoration:none">College Guidance</a><a href="/college-applications" target="_top" style="color:#fff;text-decoration:none">College Applications</a><a href="/results" target="_top" style="color:#fff;text-decoration:none">Results</a><a href="/resources" target="_top" style="color:#fff;text-decoration:none">Resources</a><a href="/team" target="_top" style="color:#fff;text-decoration:none">Team</a></div>
-<a href="https://calendly.com/leaguebound/guidance-call" target="_top" style="display:inline-block;background:#CAAA5F;color:#1B2A4A;border-radius:6px;padding:10px 16px;font-size:11px;font-family:Montserrat,sans-serif;font-weight:700;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;white-space:nowrap">Schedule a Free Consultation</a>
+<header class="lbh">
+<div class="lbh-in">
+<a class="lbh-logo" href="https://leagueboundconsulting.com/" target="_top"><img src="/new/media/30f377e07bf66957a67b76e4d18ef33f.png" alt="League Bound"><span><span class="lbh-n">LEAGUE BOUND</span><span class="lbh-t">ELITE COLLEGE CONSULTING</span></span></a>
+<nav class="lbh-links">
+<a class="lbh-a" href="/team" target="_top">About</a>
+<span class="lbh-dd"><a class="lbh-a" href="/college-applications" target="_top">Services <svg width="10" height="7" viewBox="0 0 10 7" fill="none"><path d="M1 1.5L5 5.5L9 1.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a>
+<span class="lbh-menu"><span class="lbh-box">
+<a href="/college-applications" target="_top"><b>College Applications</b><i>Grades 11 to 12. College essays, activities, rec letters, and strategy.</i></a>
+<a href="/college-guidance" target="_top"><b>College Guidance</b><i>Grades 7 to 11. Profile building, essays, and the full application.</i></a>
+<a href="https://leagueboundconsulting.com/graduate-admissions" target="_top"><b>Graduate School Applications</b><i>Law, medicine, and business programs.</i></a>
+</span></span></span>
+<a class="lbh-a" href="/results" target="_top">Results</a>
+<span class="lbh-dd"><a class="lbh-a" href="/resources" target="_top">Resources <svg width="10" height="7" viewBox="0 0 10 7" fill="none"><path d="M1 1.5L5 5.5L9 1.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a>
+<span class="lbh-menu"><span class="lbh-box">
+<a href="https://leagueboundconsulting.com/blog" target="_top"><b>Blog</b><i>Essay breakdowns and admissions strategy, written by the consultants.</i></a>
+<a href="/resources" target="_top"><b>Resources</b><i>Guides, workbooks, timelines, and recorded teardowns you can use today.</i></a>
+<a href="https://leagueboundconsulting.com/the-course" target="_top"><b>The Course</b><i>From Applicant to Accepted: every lesson, the admissions officer's guide and the essay library, all in one place.</i></a>
+</span></span></span>
 </nav>
+<a class="lbh-cta" href="https://calendly.com/leaguebound/guidance-call" target="_top">Schedule a Free Consultation</a>
+</div>
+</header>
+
 <div style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:32px;text-align:center;opacity:{{o1}};transform:translateY({{y1}}px)">
 <div style="font-size:13px;font-weight:700;letter-spacing:.28em;color:#DFC88A;transform:translateY(-38px)">ELITE BOUTIQUE COLLEGE CONSULTING</div>
 <h1 style="margin:0;font-family:'Playfair Display',Georgia,serif;font-size:clamp(24px,3.1cqi,44px);line-height:1.12;font-weight:600;max-width:none;text-shadow:0 4px 30px rgba(0,0,0,.5)">You're starting outside the gate. <em style="font-style:italic;font-weight:500;color:#DFC88A">We'll walk you in.</em></h1>

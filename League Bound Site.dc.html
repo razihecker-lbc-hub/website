@@ -22,6 +22,8 @@
 <meta name="twitter:image" content="https://leagueboundconsulting.com/assets/og-card-white.jpg">
 <script>(function(){var p=location.pathname;if(location.protocol.indexOf('http')===0&&p.length>1&&p.charAt(p.length-1)==='/'){history.replaceState(null,'',p.replace(/\/+$/,'')+location.search+location.hash);}})();</script>
 <script src="./support.js"></script>
+<script>/* Dec 2026: size the /new section iframes to their content. */
+setInterval(function(){document.querySelectorAll('iframe[data-autoh]').forEach(function(f){try{var d=f.contentDocument;if(!d||!d.body)return;var h=Math.max(d.body.scrollHeight,d.documentElement.scrollHeight);if(h>200&&Math.abs(h-f.offsetHeight)>4)f.style.height=h+'px';}catch(e){}});},700);</script>
 <!-- Meta Pixel Code -->
 <script>
 !function(f,b,e,v,n,t,s)
@@ -1096,6 +1098,7 @@ p  { font-family: var(--font-sans); font-size: var(--type-body-size); line-heigh
   <sc-if value="{{ isServicePage }}" hint-placeholder-val="{{ false }}">
     <div data-screen-label="Service">
 
+      <sc-if value="{{ showOldSvcHero }}" hint-placeholder-val="{{ true }}">
       <section style="position: relative; overflow: hidden; min-height: 100vh; min-height: 100svh; display: flex; align-items: center;">
         <span style="position: absolute; inset: 0; background-color: var(--lbc-navy); background-image: url('{{ svcPageImage }}'); background-size: cover; background-position: center 8%;"></span>
         <span style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(15,26,46,0.28) 0%, rgba(15,26,46,0.12) 55%, rgba(15,26,46,0.34) 100%);"></span>
@@ -1106,8 +1109,10 @@ p  { font-family: var(--font-sans); font-size: var(--type-body-size); line-heigh
           <a href="#" onClick="{{ openCalendly }}" style="display: inline-block; background: var(--lbc-gold); color: #FFFFFF; font-weight: 700; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; padding: 17px 30px; border-radius: 4px;" style-hover="background: var(--lbc-gold-dark); color: #FFFFFF;">{{ ctaText }}</a>
         </div>
       </section>
-      <!-- Redesign Dec 2026: "Pick a niche" section from the Claude Design mockup, built in /new. -->
-      <sc-if value="{{ showStarter }}" hint-placeholder-val="{{ false }}"><iframe src="/new/F1-CGNiche.dc.html" title="Pick a niche instead" loading="lazy" style="display:block;width:100%;height:880px;border:0;background:#0F1A2E"></iframe></sc-if>
+      </sc-if>
+      <!-- Redesign Dec 2026: College Guidance and College Applications open on the new sections built in /new from the Claude Design mockups. -->
+      <sc-if value="{{ showStarter }}" hint-placeholder-val="{{ false }}"><div style="background:#0F1A2E;padding-top:92px"><iframe data-autoh="1" src="/new/F1-CGNiche.dc.html" title="Pick a niche instead" style="display:block;width:100%;height:860px;border:0;background:#0F1A2E"></iframe></div></sc-if>
+      <sc-if value="{{ showEssays }}" hint-placeholder-val="{{ false }}"><div style="background:#0F1A2E;padding-top:92px"><iframe data-autoh="1" src="/new/U5-Anatomy.dc.html" title="To an admissions officer, you're just pages" style="display:block;width:100%;height:860px;border:0;background:#0F1A2E"></iframe></div></sc-if>
 
       <sc-if value="{{ showGradNote }}" hint-placeholder-val="{{ false }}">
         <section style="background: #FFFFFF; border-top: 1px solid rgba(27,42,74,0.07);">
@@ -1620,6 +1625,7 @@ p  { font-family: var(--font-sans); font-size: var(--type-body-size); line-heigh
           </div>
         </section>
       </sc-if>
+      <sc-if value="{{ showEssays }}" hint-placeholder-val="{{ false }}"><iframe data-autoh="1" src="/new/U4-ChrisEssay.dc.html" title="Watch how our students got in" style="display:block;width:100%;height:980px;border:0;background:#0F1A2E"></iframe><iframe data-autoh="1" src="/new/W2-ShowTell.dc.html" title="Show first, then earn the telling" style="display:block;width:100%;height:920px;border:0;background:#F6F1EA"></iframe></sc-if>
 
       <section style="padding: 88px 32px 96px; background: #FFFFFF; border-top: 1px solid rgba(27,42,74,0.07);">
         <div style="max-width: 1200px; margin: 0 auto;">
@@ -2054,17 +2060,8 @@ p  { font-family: var(--font-sans); font-size: var(--type-body-size); line-heigh
 
   <sc-if value="{{ isTestimonials }}" hint-placeholder-val="{{ false }}">
     <div>
-      <section style="position: relative; overflow: hidden; background: var(--lbc-navy);">
-        <span style="position: absolute; inset: 0; display: block; background-image: url('assets/hero-results-graduation.jpg'); background-size: cover; background-position: center 38%;"></span>
-        <span style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(15,26,46,0.62) 0%, rgba(15,26,46,0.38) 52%, rgba(15,26,46,0.72) 100%);"></span>
-        <div style="position: relative; z-index: 2; max-width: 1200px; margin: 0 auto; padding: 190px 32px 96px;">
-          <span style="display: block; font-weight: 700; font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--lbc-gold); margin-bottom: 22px;">Where our students ended up</span>
-          <h1 data-hero-title="true" style="font-family: var(--font-serif); font-weight: 800; font-size: 76px; line-height: 1.04; letter-spacing: -0.025em; color: #FFFFFF; margin: 0 0 24px; max-width: 900px; text-wrap: pretty;">Results</h1>
-          <p style="font-size: 18px; line-height: 1.65; color: rgba(255,255,255,0.82); margin: 0; max-width: 620px; text-wrap: pretty;">Students and parents on what the work actually felt like, and where they ended up.</p>
-        </div>
-      </section>
-      <!-- Redesign Dec 2026: the results orbit, built in /new from the Claude Design mockup. -->
-      <iframe src="/new/U2-Orbit.dc.html" title="Our students, in orbit" loading="lazy" style="display:block;width:100%;height:900px;border:0;background:#0B1328"></iframe>
+      <!-- Redesign Dec 2026: Results opens on the orbit (built in /new from the Claude Design mockup). -->
+      <div style="background:#05080F;padding-top:92px"><iframe data-autoh="1" src="/new/U2-Orbit.dc.html" title="1,000+ students, in orbit" style="display:block;width:100%;height:900px;border:0;background:#05080F"></iframe></div>
 
       <section style="background: #FFFFFF;">
         <div style="max-width: 1200px; margin: 0 auto; padding: 78px 32px 20px;">
@@ -6125,7 +6122,7 @@ class Component extends DCLogic {
         if (hit && hit !== 'home') this.setState({ view: hit });
         this._onPop = () => {
           const k = Object.keys(PATHS).find(x => PATHS[x] === window.location.pathname) || 'home';
-          if (k === 'home' || k === 'applications') { window.location.reload(); return; }
+          if (k === 'home') { window.location.reload(); return; }
           this._skipPush = true;
           this.setState({ view: k }, () => { this._skipPush = false; window.scrollTo(0, 0); });
         };
@@ -6368,7 +6365,7 @@ class Component extends DCLogic {
       setTimeout(() => this.wireReveal(), 400);
     }
     // Redesign Dec 2026: Home and College Applications are standalone pages now (see _redirects), so load them fresh instead of showing the old screens.
-    const NEWP = { home: '/', applications: '/college-applications' };
+    const NEWP = { home: '/' };
     if (this._routing && !this._skipPush && NEWP[this.state.view] && window.location.pathname !== NEWP[this.state.view]) { window.location.href = NEWP[this.state.view] + window.location.search; return; }
     if (this._routing && !this._skipPush && this._paths) {
       const target = this._paths[this.state.view];
@@ -6805,7 +6802,7 @@ class Component extends DCLogic {
       goCourseTour: (e) => { if (e) e.preventDefault(); this.setState({ view: 'coursetour', menuOpen: false, mobileOpen: false }); window.scrollTo(0, 0); },
       ctPlayOverview: (e) => { if (e) e.preventDefault(); this.setState({ videoOpen: true, videoSrc: 'course/video/course-overview.mp4', videoTitle: 'From Applicant to Accepted: course overview' }); },
       ...(() => {
-        const A = isApplications ? ANATOMY.applications : null;
+        const A = null; // Dec 2026: the new admissions file (/new/U5-Anatomy) replaces this section
         this._anCfg = A;
         if (!A) return { hasAnatomy: false, mentorBeforeAnatomy: !isGuidance, mentorAfterAnatomy: false, anPhases: [], anSteps: [], anTrackH: '0px' };
         const n = A.phases.length;
@@ -7198,6 +7195,7 @@ class Component extends DCLogic {
       svcActive: STEPS[svcIdx],
       isServicePage,
       showEssays: isApplications,
+      showOldSvcHero: isGrad,
       svcPageOverline: isApplications ? 'Grades 11 to 12' : isGrad ? 'After the undergraduate degree' : 'Grades 7 to 11',
       svcHeroVariant: isGuidance ? 'guidance' : 'default',
       mentorPhoto: isGrad ? 'assets/grad-consult-columbia.jpg' : 'assets/reserve-princeton-campus.jpg',
