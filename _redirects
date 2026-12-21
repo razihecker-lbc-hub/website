@@ -21,6 +21,15 @@ https://course.leagueboundconsulting.com/book/       https://learn.leagueboundco
 /course              /course/index.html       200
 /course/             /course/index.html       200
 
+# Redesign preview (Dec 2026): new pages built from the Claude Design mockups. Not linked from the live site, noindex.
+/new                     /new/U1-GateScroll.dc.html   200
+/new/                    /new/U1-GateScroll.dc.html   200
+/new/about               /new/U3-About.dc.html        200
+/new/results             /new/U2-Orbit.dc.html        200
+/new/college-applications  /new/U6-CAPage.dc.html     200
+/new/college-guidance    /new/W1-CGNiche.dc.html      200
+/new/shivank-essay       /new/U4-ChrisEssay.dc.html   200
+
 # Root serves the main site page without exposing the filename.
 /                /League%20Bound%20Site.dc.html   200
 

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>About | League Bound Consulting (preview)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<script src="/new/media-map.js"></script>
+<script src="/support.js"></script>
+<link rel="stylesheet" href="/_ds/league-bound-consulting-design-system-a808bf68-f79a-40a9-9089-9560e6434599/preview/_base.css">
+<link rel="stylesheet" href="/_ds/league-bound-consulting-design-system-a808bf68-f79a-40a9-9089-9560e6434599/colors_and_type.css">
+<script src="/_ds/league-bound-consulting-design-system-a808bf68-f79a-40a9-9089-9560e6434599/_ds_bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Montserrat:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+a{color:#CAAA5F}a:hover{color:#DFC88A}
+.bg{position:absolute;inset:0;background:url(/new/media/8d7e4272de830ef83a5d0c484aab841d.jpg) center/cover no-repeat}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:34px}
+@container (max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container (max-width:560px){.grid{grid-template-columns:1fr}}
+.card{position:relative;height:490px;perspective:1400px;cursor:pointer;border:0;padding:0;background:transparent;text-align:left;font-family:Montserrat,sans-serif;color:#fff}
+.inner{position:absolute;inset:0;transition:transform 650ms cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d}
+.face{position:absolute;inset:0;border-radius:18px;padding:24px 22px;box-sizing:border-box;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;border:1px solid rgba(255,255,255,0.28);backdrop-filter:blur(20px) saturate(140%);-webkit-backdrop-filter:blur(20px) saturate(140%);box-shadow:0 24px 60px rgba(5,10,25,.45),inset 0 1px 0 rgba(255,255,255,.18)}
+.front{background:rgba(15,26,46,0.55)}
+.back{background:linear-gradient(160deg,rgba(255,255,255,0.22),rgba(255,255,255,0.08));transform:rotateY(180deg);border-color:rgba(242,220,160,0.75)}
+.tag{font-size:10px;font-weight:700;letter-spacing:.22em}
+.lab{font-family:'Playfair Display',serif;font-size:26px;font-weight:600;line-height:1.15;margin-top:10px}
+.txt{font-size:14px;line-height:1.6;margin-top:14px}
+.hint{margin-top:auto;display:flex;align-items:center;justify-content:space-between;font-size:10px;font-weight:700;letter-spacing:.18em;padding-top:12px;border-top:1px solid rgba(255,255,255,0.18)}
+@media (prefers-reduced-motion: reduce){.inner{transition:none}}
+</style>
+</helmet>
+<div style="container-type:inline-size;position:relative;min-height:1000px;overflow:hidden;background:#0F1A2E;font-family:Montserrat,Calibri,sans-serif;color:#fff">
+<div class="bg"></div><div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,26,46,0.72) 0%,rgba(15,26,46,0.5) 50%,rgba(15,26,46,0.78) 100%)"></div>
+<div style="position:relative;max-width:1200px;margin:0 auto;padding:64px 24px 56px">
+<div style="text-align:center">
+<div style="font-size:12px;font-weight:700;letter-spacing:.24em;color:#DFC88A">ABOUT LEAGUE BOUND</div>
+<h1 style="margin:12px auto 0;max-width:820px;font-family:'Playfair Display',Georgia,serif;font-size:clamp(30px,5.4cqi,48px);line-height:1.1;font-weight:600">Most companies promise the same thing.</h1>
+<div style="margin-top:8px;font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(22px,3.6cqi,32px);color:#DFC88A">Flip a card to see how all of ours are different.</div>
+<button onClick="{{all}}" style="margin-top:22px;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid rgba(255,255,255,0.4);background:rgba(255,255,255,0.1);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;font-family:Montserrat,sans-serif;font-size:11px;font-weight:700;letter-spacing:.16em;cursor:pointer">{{allLabel}}</button>
+</div>
+<div class="grid"><sc-for list="{{cards}}" as="c" hint-placeholder-count="4">
+<button class="card" onClick="{{c.flip}}" aria-label="{{c.l}}: flip the card"><div class="inner" style="transform:rotateY({{c.rot}}deg)">
+<div class="face front"><div class="tag" style="color:#9AA6BF">MOST CONSULTING COMPANIES</div><div class="lab">{{c.l}}</div><div class="txt" style="color:#C9D1E0">{{c.o}}</div><div class="hint" style="color:#DFC88A"><span>SEE HOW WE DO IT</span><span style="font-size:16px">↻</span></div></div>
+<div class="face back"><div class="tag" style="color:#F2DCA0">LEAGUE BOUND</div><div class="lab" style="font-size:24px">{{c.ours}}</div><div style="display:flex;flex-direction:column;gap:8px;margin-top:12px"><sc-for list="{{c.pts}}" as="p" hint-placeholder-count="3"><div style="display:flex;gap:9px;align-items:flex-start;font-size:13.5px;line-height:1.45;color:#FFFFFF"><span style="flex:none;width:16px;height:16px;border-radius:50%;background:rgba(223,200,138,0.25);border:1px solid #DFC88A;color:#F2DCA0;font-size:9px;display:flex;align-items:center;justify-content:center;margin-top:2px">✓</span><span>{{p.t}}</span></div></sc-for></div>
+<div style="margin-top:auto;border-radius:14px;background:rgba(15,26,46,0.35);border:1px solid rgba(255,255,255,0.18);padding:12px 12px 12px;display:flex;gap:10px;align-items:flex-start"><img src="{{c.pic}}" alt="" style="width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid #CAAA5F;flex:none"><div><div style="color:#CAAA5F;font-size:11px;letter-spacing:2px">★★★★★</div><div style="font-family:'Playfair Display',serif;font-size:14.5px;line-height:1.42;color:#FEFAF7;margin-top:3px">“{{c.q}}”</div><div style="font-size:9.5px;font-weight:700;letter-spacing:.12em;color:#F2DCA0;margin-top:6px">{{c.who}}</div></div></div></div>
+</div></button>
+</sc-for></div>
+<div style="margin-top:40px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:16px;text-align:center"><div style="display:flex;align-items:center;gap:12px"><img src="/new/media/6cdc2587c97391b435887ae2dcff69e7.jpg" alt="Razi" style="width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:center 20%;border:2px solid #CAAA5F"><div style="font-size:14px;color:#E3E8F1;text-align:left"><b>Razi Hecker</b> · Founder · Harvard '20<br><span style="color:#C9D1E0;font-size:13px">Harvard alumni interviewer</span></div></div>
+<a href="/#book-consultation" target="_top" style="display:inline-block;background:#CAAA5F;color:#1B2A4A;border-radius:6px;padding:14px 22px;font-size:12px;font-family:Montserrat,sans-serif;font-weight:700;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;white-space:nowrap">Meet Razi on a free call</a></div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1000}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { f: [false, false, false, false] }; }
+  renderVals(){
+    const R = [
+      ['Getting bounced around', 'A different counselor every few months, group workshops, and whoever happens to be free that week.', 'One dedicated advisor', ['Matched to your student, and with them all year', 'One-on-one, twice a week, every week', 'A great teacher, a great listener and a great writer'], 'With every session, the advice built on itself. It didn\u2019t just feel like new pieces of advice I forgot the next week.', 'CHARVI K. · PENN', '1f1f8bd18369673ba9f001bd47811be3'],
+      ['Restricted hours', 'A 10 or 20-hour package, where every extra read of an essay turns into a conversation about money.', 'Unlimited hours', ['No bank of hours to watch run down', 'A fifth draft or a full rewrite is never extra', 'The night-before supplement, covered too'], 'Working with Razi completely transformed my application.', 'SHIVANK G. · CORNELL ENGINEERING', '825c4423197804d81f1bde59f337ec51'],
+      ['A faceless founder', 'The founder sells you on the first call, then hands you off and disappears.', 'Founder-led', ['Razi builds every family\u2019s strategy', 'Razi reviews every essay', 'Razi meets every advisor, every week'], 'Razi knew exactly what to do with his story and how to shape it into something truthful and impactful.', 'JI L., CHRIS\u2019S MOM · HARVARD, YALE', '8f7a717ebee426ff8c629ae688dbfea9'],
+      ['No support senior year', 'A scramble in November, with essays started the week they are due and nobody to call.', 'A calm senior year', ['A plan from June, every deadline mapped', 'The hardest essays drafted before school starts', 'Someone to text when a deadline sneaks up'], 'It was pretty stress free this year and I did not expect that.', 'TANYA, SAM\u2019S MOM · PRINCETON', '1dac6f10d4f89b95052ff6fd1808de40']
+    ];
+    const f = this.state.f, allOn = f.every(Boolean);
+    return {
+      cards: R.map((r, k) => ({ l: r[0], o: r[1], ours: r[2], pts: r[3].map((t) => ({ t })), q: r[4], who: r[5], pic: window.__lbm(r[6]), rot: f[k] ? 180 : 0, flip: () => { const n = f.slice(); n[k] = !n[k]; this.setState({ f: n }); } })),
+      all: () => this.setState({ f: R.map(() => !allOn) }), allLabel: allOn ? 'FLIP THEM BACK' : 'FLIP ALL FOUR'
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -81,3 +81,9 @@
   for = "/booklet-thank-you"
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
+
+# Redesign preview pages: keep out of search engines.
+[[headers]]
+  for = "/new/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
