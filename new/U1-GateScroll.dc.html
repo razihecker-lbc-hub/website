@@ -28,6 +28,12 @@ fbq('track', 'PageView');
 src="https://www.facebook.com/tr?id=1616404346062246&ev=PageView&noscript=1"
 /></noscript>
 <!-- End Meta Pixel Code -->
+<script>
+/* Testimonial videos: the gold button plays the video, one at a time, and comes back when it ends. */
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.lb-play');if(!b)return;var v=b.parentElement.querySelector('video');if(v)v.play();});
+document.addEventListener('play',function(e){document.querySelectorAll('video').forEach(function(v){if(v!==e.target)v.pause();});if(e.target.parentElement)e.target.parentElement.classList.add('lb-on');},true);
+document.addEventListener('ended',function(e){if(e.target.parentElement)e.target.parentElement.classList.remove('lb-on');},true);
+</script>
 </head>
 <body>
 <x-dc>
@@ -43,7 +49,12 @@ a{color:#CAAA5F}a:hover{color:#DFC88A}
 .qc .who{font-size:10px;font-weight:700;letter-spacing:.14em;color:#DFC88A;margin-top:10px}
 .pc{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:4/5;background:#1B2A4A}
 .pc img{width:100%;height:100%;object-fit:cover;object-position:center 30%;display:block}
-.pc .cap{position:absolute;left:0;right:0;bottom:0;padding:12px 14px;background:linear-gradient(transparent,rgba(15,26,46,0.92))}
+.pc .cap{position:absolute;left:0;right:0;bottom:0;padding:34px 14px 12px;background:linear-gradient(transparent,rgba(15,26,46,0.88))}
+.lb-play{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;background:rgba(15,26,46,.12);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.lb-play span{width:74px;height:74px;border-radius:50%;background:#CAAA5F;box-shadow:0 10px 30px rgba(0,0,0,.4);position:relative;transition:transform .15s}
+.lb-play:hover span{transform:scale(1.07)}
+.lb-play span::after{content:"";position:absolute;left:29px;top:22px;border-style:solid;border-width:15px 0 15px 24px;border-color:transparent transparent transparent #fff}
+.lb-on .lb-play{display:none}
 .pc .n{font-weight:700;font-size:14px}.pc .r{font-size:12px;color:#DFC88A;margin-top:3px}
 .row{display:flex;gap:12px;width:max-content;animation:mq 70s linear infinite}
 .row.rev{animation-direction:reverse;animation-duration:80s}
@@ -224,14 +235,10 @@ a{color:#CAAA5F}a:hover{color:#DFC88A}
 .lbh-cta:hover{background:#A68840}
 @media (max-width:1180px){.lbh-links{display:none}}
 @media (max-width:720px){.lbh-cta{padding:11px 14px;font-size:11.5px}.lbh-in{padding:0 14px;height:72px}.lbh-n{font-size:13px}}
+@media (max-width:480px){.lbh-logo>span{display:none}}
+@media (max-width:820px){[data-home-vids]{grid-template-columns:1fr !important;max-width:340px;margin:0 auto}}
 </style>
 </helmet>
-<div onScroll="{{onScroll}}" style="container-type:inline-size;height:100vh;overflow-y:auto;background:#0F1A2E;font-family:Montserrat,Calibri,sans-serif;color:#fff">
-
-<div style="height:3600px;position:relative">
-<div style="position:sticky;top:0;height:100vh;overflow:hidden">
-<div class="bg" style="transform:scale({{scale}})"></div>
-<div style="position:absolute;inset:0;background:#0F1A2E;opacity:{{shade}}"></div>
 <header class="lbh">
 <div class="lbh-in">
 <a class="lbh-logo" href="https://leagueboundconsulting.com/" target="_top"><img src="/new/media/30f377e07bf66957a67b76e4d18ef33f.png" alt="League Bound"><span><span class="lbh-n">LEAGUE BOUND</span><span class="lbh-t">ELITE COLLEGE CONSULTING</span></span></a>
@@ -254,7 +261,12 @@ a{color:#CAAA5F}a:hover{color:#DFC88A}
 <a class="lbh-cta" href="https://calendly.com/leaguebound/guidance-call" target="_top">Schedule a Free Consultation</a>
 </div>
 </header>
+<div onScroll="{{onScroll}}" style="container-type:inline-size;height:100vh;overflow-y:auto;background:#0F1A2E;font-family:Montserrat,Calibri,sans-serif;color:#fff">
 
+<div style="height:3600px;position:relative">
+<div style="position:sticky;top:0;height:100vh;overflow:hidden">
+<div class="bg" style="transform:scale({{scale}})"></div>
+<div style="position:absolute;inset:0;background:#0F1A2E;opacity:{{shade}}"></div>
 <div style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:32px;text-align:center;opacity:{{o1}};transform:translateY({{y1}}px)">
 <div style="font-size:13px;font-weight:700;letter-spacing:.28em;color:#DFC88A;transform:translateY(-38px)">ELITE BOUTIQUE COLLEGE CONSULTING</div>
 <h1 style="margin:0;font-family:'Playfair Display',Georgia,serif;font-size:clamp(24px,3.1cqi,44px);line-height:1.12;font-weight:600;max-width:none;text-shadow:0 4px 30px rgba(0,0,0,.5)">You're starting outside the gate. <em style="font-style:italic;font-weight:500;color:#DFC88A">We'll walk you in.</em></h1>
@@ -264,32 +276,32 @@ a{color:#CAAA5F}a:hover{color:#DFC88A}
 <div style="position:relative;height:100%">
 
 <div class="col" style="left:0;transform:translateY({{c1}}px)">
-<div class="pc"><img src="/new/media/01d4f4197b957f6f2c9a033a7c36c7aa.jpg" alt="Ji, Chris's mom"><div class="cap"><div class="n">Chris L. · told by his mom, Ji</div><div class="r">Harvard · Yale · Dartmouth · Cornell</div></div></div>
+<div class="pc"><img src="/new/media/wall-ji.jpg" alt="Ji, Chris's mom"><div class="cap"><div class="n">Chris L. · told by his mom, Ji</div><div class="r">Harvard · Yale · Dartmouth · Cornell</div></div></div>
 <div class="qc"><p>“It was pretty stress free this year and I did not expect that.”</p><div class="who">TANYA, SAM'S MOM · PRINCETON</div></div>
-<div class="pc"><img src="/new/media/35623927a75bf5610a95f592a838a362.jpg" alt="Shivank" style="object-position:center 72%"><div class="cap"><div class="n">Shivank G.</div><div class="r">Cornell Engineering · ED</div></div></div>
+<div class="pc"><img src="/new/media/wall-shivank.jpg" alt="Shivank"><div class="cap"><div class="n">Shivank G.</div><div class="r">Cornell Engineering · ED</div></div></div>
 <div class="qc"><p>“We didn't even start at zero. We started at a negative scale.”</p><div class="who">ATUL, SHIVANK'S DAD</div></div>
 <div class="qc"><p>“Somehow it morphed into an essay idea.”</p><div class="who">LEAGUE BOUND STUDENT</div></div>
 </div>
 
 <div class="col c2" style="left:calc(25% + 4px);transform:translateY({{c2}}px)">
 <div class="qc"><p>“Before I started working with you, it was not a story at all.”</p><div class="who">SHIVANK · CORNELL</div></div>
-<div class="pc"><img src="/new/media/3247b607d36e797714640f6c86fc3ac2.jpg" alt="Mia"><div class="cap"><div class="n">Mia J.</div><div class="r">Duke · Cornell</div></div></div>
+<div class="pc"><img src="/new/media/wall-mia.jpg" alt="Mia"><div class="cap"><div class="n">Mia J.</div><div class="r">Duke · Cornell</div></div></div>
 <div class="qc"><p>“Blunt in a good way. No sugarcoating.”</p><div class="who">CHARVI · PENN</div></div>
-<div class="pc"><img src="/new/media/5e66cf64e6b6ac7795be655b6905f808.jpg" alt="Sam"><div class="cap"><div class="n">Sam G.</div><div class="r">Princeton · Yale · Duke · Vanderbilt</div></div></div>
+<div class="pc"><img src="/new/media/wall-sam.jpg" alt="Sam"><div class="cap"><div class="n">Sam G.</div><div class="r">Princeton · Yale · Duke · Vanderbilt</div></div></div>
 <div class="qc"><p>“The day I saw that essay, I was like, this is all worth it.”</p><div class="who">ATUL, SHIVANK'S DAD</div></div>
 </div>
 
 <div class="col c3" style="left:calc(50% + 8px);transform:translateY({{c3}}px)">
-<div class="pc"><img src="/new/media/405a20778f60f8c6edc8838cb1858ef2.jpg" alt="Johnny"><div class="cap"><div class="n">Johnny K.</div><div class="r">Columbia</div></div></div>
+<div class="pc"><img src="/new/media/wall-johnny.jpg" alt="Johnny"><div class="cap"><div class="n">Johnny K.</div><div class="r">Columbia</div></div></div>
 <div class="qc"><p>“Until he met you, he had a lot of frustration.”</p><div class="who">JI, CHRIS'S MOM · HARVARD</div></div>
-<div class="pc"><img src="/new/media/0d8b0034b2fc5243b9fb118c0ed98e07.jpg" alt="Tanya"><div class="cap"><div class="n">Tanya, Sam's mom</div><div class="r">Princeton · Yale · Duke</div></div></div>
+<div class="pc"><img src="/new/media/wall-tanya.jpg" alt="Tanya"><div class="cap"><div class="n">Tanya, Sam's mom</div><div class="r">Princeton · Yale · Duke</div></div></div>
 <div class="qc"><p>“I still watch the reaction video time to time.”</p><div class="who">JI, CHRIS'S MOM</div></div>
 <div class="qc"><p>“I wish all kids should get this opportunity.”</p><div class="who">ATUL, SHIVANK'S DAD</div></div>
 </div>
 
 <div class="col c4" style="left:calc(75% + 12px);transform:translateY({{c4}}px)">
 <div class="qc"><p>“I got a lot more out of it than just getting into UPenn.”</p><div class="who">CHARVI · PENN</div></div>
-<div class="pc"><img src="/new/media/f105f23eafd8d71b44585b542cd4f83d.jpg" alt="Charvi"><div class="cap"><div class="n">Charvi K.</div><div class="r">University of Pennsylvania</div></div></div>
+<div class="pc"><img src="/new/media/wall-charvi.jpg" alt="Charvi"><div class="cap"><div class="n">Charvi K.</div><div class="r">University of Pennsylvania</div></div></div>
 <div class="qc"><p>“Getting off the waitlist made me feel like I had a lot more options.”</p><div class="who">NICOLA · WAKE FOREST</div></div>
 <div class="qc"><p>“It was almost an immersive experience.”</p><div class="who">TANYA · ON SAM'S ESSAY</div></div>
 <div class="qc"><p>“It changed how I write as a whole.”</p><div class="who">CHARVI · PENN</div></div>
@@ -401,8 +413,9 @@ a{color:#CAAA5F}a:hover{color:#DFC88A}
                     <span style="display: block; font-family: var(--font-serif); font-size: 20px; font-weight: 700; color: var(--lbc-gold); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{ v.school }}</span>
                   </span>
                 </div>
-                <div style="position: relative; background: #171717; aspect-ratio: 9 / 13;">
-                  <video src="{{ v.vsrc }}" poster="{{ v.poster }}" controls playsinline preload="metadata" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#171717;display:block"></video>
+                <div style="position: relative; background: #171717; aspect-ratio: 9 / 16;">
+                  <video src="{{ v.vsrc }}" poster="{{ v.poster }}" controls="true" playsinline="true" preload="metadata" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#171717;display:block"></video>
+                  <button type="button" class="lb-play" aria-label="Play {{ v.name }}'s video"><span></span></button>
                 </div>
               </div>
             </sc-for>
@@ -1364,7 +1377,7 @@ class Component extends DCLogic {
     const progs = [{ tag: 'GRADES 7 TO 11', t: 'College Guidance', link: '/college-guidance', lt: 'SEE COLLEGE GUIDANCE', items: [['Application Strategy', 'Long-term planning for courses, testing, teacher choices, and activities to build toward senior fall.'], ['Activity Planning', 'Building a mix of spikes and well-roundedness around what\'s genuinely meaningful to the student.'], ['Standardized Test Prep', 'Diagnostics first, then targeted work on exactly where the SAT or ACT needs it most.'], ['Passion Project Building', 'We look for intersections of interests to build something unique for students and powerful for admissions offices.']] }, { tag: 'GRADES 11 TO 12', t: 'College Applications', link: '/new/college-applications', lt: 'SEE COLLEGE APPLICATIONS', items: [['College Essays', 'Full help with personal statement and supplemental essays tailored to each school.'], ['Activities and Honors', 'Written so they stand out and show who you really are.'], ['Recommendation Letters', 'Choosing the right recommender and writing brag sheets to ensure that your application tells a holistic story.'], ['Interview Prep', 'Mock interviews and coaching from former alumni interviewers to prepare you for your interviews.']] }].map((g) => Object.assign({}, g, { items: g.items.map((it, k) => ({ n: k + 1, h: it[0], b: it[1] })) }));
     const HS = [['Harvard','/new/media/94824a4cb69da7ba93ea43b6e7b42232.png','3.7%','29%'],['Stanford','/new/media/5f9702ba9d2639e840c01b370a1676f6.png','3.6%','23%'],['UPenn','/new/media/d2dfbe10a12bafd4e5529d75065bf0ca.png','5.4%','27%'],['Northwestern','/new/media/2185f380ba0717ffe49fca6b7b4ddf52.png','6.8%','35%'],['Cornell','/new/media/537decc169fcff52d74c4e3ff281dd7f.png','8.4%','33%'],['WashU','/new/media/4cc092322a5733c71b1d3d0635063e6b.png','12%','63%'],['UCLA','/mlp/schools/ucla.png','8.5%','61%'],['UC Berkeley','/new/media/8cba5d2a5e7b2de58667d25e3d7f402b.png','11%','56%'],['UMich','/new/media/7f6d18a1cc1ae8e81560f1967e2e2ff7.png','15%','40%'],['Georgia Tech','/new/media/cc69315d4745cab973e60896a4ce7227.png','16%','56%']].map((x) => ({ name: x[0], logo: x[1], national: x[2], lb: x[3] }));
     const schoolTicker = HS.concat(HS);
-    const videoCards = [['Mia J.', 'Duke University', '/new/media/88c8f59be4e7880902797d70c31da31f.svg', '/new/media/47d26c41d54f8ce4bce0beb4d34ddc7c.mp4#t=0.5'], ['Shivank G.', 'Cornell Engineering', '/new/media/537decc169fcff52d74c4e3ff281dd7f.png', '/new/media/8a9b8218c734d161bc6ca9b30eb1e159.mp4#t=0.5'], ['Johnny K.', 'Columbia', '/new/media/2dadb51471becfec4255cb7e278e6024.svg', '/new/media/2866818179875d896ce8ac4a36c9ef0f.mp4#t=0.5']].map((v, k) => ({ name: v[0], school: v[1], schoolLogo: v[2], vsrc: v[3], poster: window.__lbm(['3247b607d36e797714640f6c86fc3ac2', '35623927a75bf5610a95f592a838a362', '405a20778f60f8c6edc8838cb1858ef2'][k]) }));
+    const videoCards = [['Mia J.', 'Duke University', '/new/media/88c8f59be4e7880902797d70c31da31f.svg', '/new/media/47d26c41d54f8ce4bce0beb4d34ddc7c.mp4'], ['Shivank G.', 'Cornell Engineering', '/new/media/537decc169fcff52d74c4e3ff281dd7f.png', '/new/media/8a9b8218c734d161bc6ca9b30eb1e159.mp4'], ['Johnny K.', 'Columbia', '/new/media/2dadb51471becfec4255cb7e278e6024.svg', '/new/media/2866818179875d896ce8ac4a36c9ef0f.mp4']].map((v, k) => ({ name: v[0], school: v[1], schoolLogo: v[2], vsrc: v[3], poster: '/new/media/poster-' + ['mia', 'shivank', 'johnny'][k] + '.jpg' }));
     const HR = [['Ji L.', "Harvard \u201929", '', '/new/media/94824a4cb69da7ba93ea43b6e7b42232.png', '\u201cMy Son Got Into Four Ivies \u2014 Harvard, Yale, Dartmouth, and Cornell. Razi knew exactly what to do with his story and how to shape it into something truthful and impactful.\u201d'], ['Gabriel N.', "Stanford \u201927", '/new/media/94404e167eded3dc371b02b66af398c3.jpg', '/new/media/5f9702ba9d2639e840c01b370a1676f6.png', '\u201cRazi was an absolutely incredible college essay expert. I significantly struggled finding my \u2018voice\u2019 in these essays. I believe these essays were a significant part that led to my acceptance at Stanford.\u201d'], ['Zach K.', "Columbia \u201930", '/new/media/bbe78d32f8ab1131666196a22da7985b.jpg', '/new/media/2dadb51471becfec4255cb7e278e6024.svg', '\u201cRazi is truly exceptional. He showed me how to convey my life through powerful anecdotes. Even when I thought my essays were good, they were nowhere near the level they reached after working with him.\u201d'], ['Kate Y.', "UPenn \u201929", '', '/new/media/d2dfbe10a12bafd4e5529d75065bf0ca.png', '\u201cRazi is truly a lifesaver for college essays. He is dedicated and HONEST \u2014 he is not afraid to give genuine feedback. With Razi\u2019s help, I was accepted into Penn.\u201d'], ['Shivank G.', "Cornell \u201930", '/new/media/28811ca4f64c7f29d41671b0976680bd.jpg', '/new/media/537decc169fcff52d74c4e3ff281dd7f.png', '\u201cWorking with Razi completely transformed my application. What surprised me most was learning essays should be stories, not formal statements. His feedback was honest and critical.\u201d']];
     const reviewTicker = HR.concat(HR).map((r) => ({ name: r[0], school: r[1], avatar: r[2], schoolLogo: r[3], quote: r[4], hasAvatar: !!r[2], noAvatar: !r[2], initial: r[0].charAt(0) }));
     const guidancePath = [['1', 'Application Strategy', 'Long-term planning for courses, testing, teacher choices, and activities to build toward senior fall.'], ['2', 'Activity Planning', "Building a mix of spikes and well-roundedness around what's genuinely meaningful to the student."], ['3', 'Standardized Test Prep', 'Diagnostics first, then targeted work on exactly where the SAT or ACT needs it most.'], ['4', 'Passion Project Building', 'We look for intersections of interests to build something unique for students and powerful for admissions offices.']].map((p) => ({ n: p[0], title: p[1], body: p[2] }));
