@@ -23,7 +23,13 @@
 <script>(function(){var p=location.pathname;if(location.protocol.indexOf('http')===0&&p.length>1&&p.charAt(p.length-1)==='/'){history.replaceState(null,'',p.replace(/\/+$/,'')+location.search+location.hash);}})();</script>
 <script src="./support.js"></script>
 <script>/* Dec 2026: size the /new section iframes to their content. */
-setInterval(function(){document.querySelectorAll('iframe[data-autoh]').forEach(function(f){try{var d=f.contentDocument;if(!d||!d.body)return;var h=Math.max(d.body.scrollHeight,d.documentElement.scrollHeight);if(h>200&&Math.abs(h-f.offsetHeight)>4)f.style.height=h+'px';}catch(e){}});},700);</script>
+setInterval(function(){document.querySelectorAll('iframe[data-autoh]').forEach(function(f){try{var d=f.contentDocument;if(!d||!d.body)return;var h=Math.max(d.body.scrollHeight,d.documentElement.scrollHeight);if(h>200&&Math.abs(h-f.offsetHeight)>4)f.style.height=h+'px';}catch(e){}});},700);
+/* Pages that open on a full photo: the menu sits clear on the photo, then turns navy glass once you scroll. */
+(function(){function f(){document.documentElement.toggleAttribute('data-scrolled',(window.scrollY||0)>24);}window.addEventListener('scroll',f,{passive:true});f();})();</script>
+<style>
+header[data-hdr="blend"]{background:linear-gradient(180deg,rgba(5,8,15,.55),rgba(5,8,15,0)) !important;background-clip:padding-box !important;border-bottom-color:transparent !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;transition:background-color .25s}
+html[data-scrolled] header[data-hdr="blend"]{background:rgba(15,26,46,.86) !important;border-bottom-color:rgba(255,255,255,.14) !important;backdrop-filter:blur(12px) !important;-webkit-backdrop-filter:blur(12px) !important}
+</style>
 <!-- Meta Pixel Code -->
 <script>
 !function(f,b,e,v,n,t,s)
@@ -671,7 +677,7 @@ p  { font-family: var(--font-sans); font-size: var(--type-body-size); line-heigh
 
 <div style="font-family: var(--font-sans); color: var(--fg-1); background: #FFFFFF; min-height: 100vh;">
 
-  <header style="position: sticky; top: 0; z-index: 60; margin-bottom: -92px; background: {{ hdrBg }}; backdrop-filter: blur(9px) saturate(1.06); -webkit-backdrop-filter: blur(9px); border-bottom: 1px solid {{ hdrBorder }};">
+  <header data-hdr="{{ hdrMode }}" style="position: sticky; top: 0; z-index: 60; margin-bottom: -92px; background: {{ hdrBg }}; backdrop-filter: blur(9px) saturate(1.06); -webkit-backdrop-filter: blur(9px); border-bottom: 1px solid {{ hdrBorder }};">
     <div data-hdr-inner data-flow="{{ ldFlow }}" style="max-width: 1400px; margin: 0 auto; padding: 0 40px 0 14px; height: 92px; display: flex; align-items: center; justify-content: space-between; gap: 32px;">
       <sc-if value="{{ showNav }}" hint-placeholder-val="{{ true }}">
       <a href="#" onClick="{{ goHome }}" style="display: flex; align-items: center; gap: 12px; flex-shrink: 0;">
@@ -1111,8 +1117,8 @@ p  { font-family: var(--font-sans); font-size: var(--type-body-size); line-heigh
       </section>
       </sc-if>
       <!-- Redesign Dec 2026: College Guidance and College Applications open on the new sections built in /new from the Claude Design mockups. -->
-      <sc-if value="{{ showStarter }}" hint-placeholder-val="{{ false }}"><div style="background:#0F1A2E;padding-top:92px"><iframe data-autoh="1" src="/new/F1-CGNiche.dc.html" title="Pick a niche instead" style="display:block;width:100%;height:860px;border:0;background:#0F1A2E"></iframe></div></sc-if>
-      <sc-if value="{{ showEssays }}" hint-placeholder-val="{{ false }}"><div style="background:#0F1A2E;padding-top:92px"><iframe data-autoh="1" src="/new/U5-Anatomy.dc.html" title="To an admissions officer, you're just pages" style="display:block;width:100%;height:860px;border:0;background:#0F1A2E"></iframe></div></sc-if>
+      <sc-if value="{{ showStarter }}" hint-placeholder-val="{{ false }}"><div style="background:#0F1A2E"><iframe data-autoh="1" src="/new/F1-CGNiche.dc.html" title="Pick a niche instead" style="display:block;width:100%;height:860px;border:0;background:#0F1A2E"></iframe></div></sc-if>
+      <sc-if value="{{ showEssays }}" hint-placeholder-val="{{ false }}"><div style="background:#0F1A2E"><iframe data-autoh="1" src="/new/U5-Anatomy.dc.html" title="To an admissions officer, you're just pages" style="display:block;width:100%;height:860px;border:0;background:#0F1A2E"></iframe></div></sc-if>
 
       <sc-if value="{{ showGradNote }}" hint-placeholder-val="{{ false }}">
         <section style="background: #FFFFFF; border-top: 1px solid rgba(27,42,74,0.07);">
@@ -2061,7 +2067,7 @@ p  { font-family: var(--font-sans); font-size: var(--type-body-size); line-heigh
   <sc-if value="{{ isTestimonials }}" hint-placeholder-val="{{ false }}">
     <div>
       <!-- Redesign Dec 2026: Results opens on the orbit (built in /new from the Claude Design mockup). -->
-      <div style="background:#05080F;padding-top:92px"><iframe data-autoh="1" src="/new/U2-Orbit.dc.html" title="1,000+ students, in orbit" style="display:block;width:100%;height:900px;border:0;background:#05080F"></iframe></div>
+      <div style="background:#05080F"><iframe data-autoh="1" src="/new/U2-Orbit.dc.html" title="1,000+ students, in orbit" style="display:block;width:100%;height:900px;border:0;background:#05080F"></iframe></div>
 
       <section style="background: #FFFFFF;">
         <div style="max-width: 1200px; margin: 0 auto; padding: 78px 32px 20px;">
@@ -2166,7 +2172,7 @@ p  { font-family: var(--font-sans); font-size: var(--type-body-size); line-heigh
   <sc-if value="{{ isTeam }}" hint-placeholder-val="{{ false }}">
     <div data-screen-label="Our Team" style="background: #FFFFFF;">
       <!-- Redesign Dec 2026: About opens on the flip cards (built in /new from the Claude Design mockup). -->
-      <div style="background:#FEFAF7;padding-top:92px"><iframe data-autoh="1" src="/new/U3-About.dc.html" title="Most companies promise the same thing" style="display:block;width:100%;height:760px;border:0;background:#0F1A2E"></iframe></div>
+      <div style="background:#0F1A2E"><iframe data-autoh="1" src="/new/U3-About.dc.html" title="Most companies promise the same thing" style="display:block;width:100%;height:760px;border:0;background:#0F1A2E"></iframe></div>
       <section style="padding: 40px 32px 96px;">
         <div style="max-width: 1160px; margin: 0 auto; display: flex; flex-direction: column; gap: 56px;">
           <sc-for list="{{ teamGroups }}" as="g" hint-placeholder-count="3">
@@ -6558,7 +6564,7 @@ class Component extends DCLogic {
     const isHome = s.view === 'home';
     const isTeam = s.view === 'team';
     const isCourseTour = s.view === 'coursetour';
-    const onLight = isPost || isTestimonials || isTeam;
+    const onLight = isPost;
 
     const heroCardRaw = HOME_HERO_CARDS[s.heroIdx] || HOME_HERO_CARDS[0];
     const heroCard = {
@@ -6777,6 +6783,7 @@ class Component extends DCLogic {
     const F = (k) => (e) => { const v = e.target.value; this.setState(st => ({ draft: { ...st.draft, [k]: v } })); };
 
     return {
+      hdrMode: (isTestimonials || isTeam || isApplications || isGuidance) ? 'blend' : 'bar',
       hdrBg: onLight ? 'rgba(254,250,247,0.94)' : 'rgba(27,42,74,0.15)',
       hdrBorder: onLight ? 'rgba(27,42,74,0.14)' : 'rgba(255,255,255,0.14)',
       hdrText: onLight ? 'var(--lbc-navy)' : '#FFFFFF',
