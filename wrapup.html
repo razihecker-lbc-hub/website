@@ -95,6 +95,7 @@
   <p class="eyebrow">League Bound &middot; Class of 2027</p>
   <h1>Congrats!! This (crazy) process of college applications is over :)</h1>
   <p>This form takes about 5 minutes to complete and really matters to us. It&rsquo;s how I can grow this business and keep helping students tell their stories and get into top schools.</p>
+  <span class="gift">As a thank you, we&rsquo;ll send you some swag from your new school</span>
   </div>
 </header>
 
@@ -188,6 +189,15 @@
       <div><label class="field" for="sigdate">Date</label><input type="text" id="sigdate" readonly tabindex="-1"></div>
     </div>
     <p class="err">Please type your full name to sign.</p>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">09</span>Last thing: your school swag 🎁</h2>
+    <p class="help">As a thank you for filling this out, we&rsquo;ll send you some swag from the school you&rsquo;re going to. Tell us where to send it and what you&rsquo;d want.</p>
+    <label class="field" for="swag_address">Mailing address</label>
+    <textarea id="swag_address" name="swag_address" autocomplete="street-address" placeholder="Street, apt, city, state, zip" style="min-height:72px"></textarea>
+    <label class="field" for="swag_ideas">List some ideal swag</label>
+    <textarea id="swag_ideas" name="swag_ideas" placeholder="Hoodie, T-shirt, water bottle, etc. (add your size for clothes)" style="min-height:72px"></textarea>
   </section>
 
   <button class="submit" type="submit">Submit</button>
@@ -303,7 +313,8 @@ f.addEventListener('submit', async e => {
     materials_excluded: p === 'Yes, with exceptions' ? val('materials_excluded') : '',
     testimonial_video_consent: radio('testimonial_video_consent'),
     student_written_testimonial: radio('testimonial_video_consent') === 'No' ? val('student_written_testimonial') : '',
-    wrapup_anything_else: val('wrapup_anything_else'),
+    // Swag answers ride along in "Anything else": HubSpot can reject fields that aren't on the form.
+    wrapup_anything_else: [val('wrapup_anything_else'), val('swag_address') && 'SWAG ADDRESS: ' + val('swag_address'), val('swag_ideas') && 'IDEAL SWAG: ' + val('swag_ideas')].filter(Boolean).join('\n\n'),
     wrapup_signature: val('wrapup_signature'),
     wrapup_signed_date: Date.UTC(today.getFullYear(), today.getMonth(), today.getDate())
   };
