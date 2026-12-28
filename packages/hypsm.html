@@ -51,8 +51,8 @@ if(!window.FAMILY)location.replace('https://leagueboundconsulting.com/');
 .intro h1{font-size:clamp(38px,5.2vw,60px)}.intro h1 em{display:block}
 .intro .lead{margin-top:20px;font-size:18px;color:var(--soft);max-width:500px}
 .price{background:#fff;border:1px solid var(--line);border-radius:18px;padding:34px 36px;box-shadow:0 24px 60px rgba(27,42,74,.14)}
-.price h2{font-size:23px;text-align:center}
-.sw{position:relative;display:grid;grid-template-columns:1fr 1fr;margin-top:18px;padding:5px;background:#E9EDF4;border-radius:999px}
+.price h2{font-size:clamp(28px,2.9vw,35px);text-align:center;line-height:1.18}
+.sw[hidden]{display:none}.sw{position:relative;display:grid;grid-template-columns:1fr 1fr;margin-top:22px;padding:5px;background:#E9EDF4;border-radius:999px}
 .sw::before{content:"";position:absolute;top:5px;bottom:5px;left:5px;width:calc(50% - 5px);border-radius:999px;background:var(--navy);box-shadow:0 6px 16px rgba(27,42,74,.3);transition:transform .34s cubic-bezier(.3,.9,.3,1)}
 .sw:has(#o2:checked)::before{transform:translateX(100%)}
 .sw input{position:absolute;opacity:0;width:1px;height:1px}
@@ -78,13 +78,13 @@ if(!window.FAMILY)location.replace('https://leagueboundconsulting.com/');
     <p class="lead">Everything that goes into applying to Harvard, Yale, Princeton, Stanford and MIT, from the first strategy session to the last submission.</p>
   </div>
   <div class="price">
-    <h2>Sign up before February 1 and pick one</h2>
-    <div class="sw" role="radiogroup" aria-label="Early sign-up choice">
-      <input type="radio" name="o" id="o1" checked><label for="o1">20% off</label>
-      <input type="radio" name="o" id="o2"><label for="o2">Monthly strategy</label>
+    <h2 id="offer">Sign up before February 1 and pick one</h2>
+    <div class="sw" id="sw" role="radiogroup" aria-label="Early sign-up choice">
+      <input type="radio" name="o" id="o1" checked><label for="o1" id="l1">20% off</label>
+      <input type="radio" name="o" id="o2"><label for="o2" id="l2">Monthly strategy</label>
     </div>
     <div class="out" id="out" aria-live="polite"></div>
-    <p class="fee">Regular price is $16,500.</p>
+    <p class="fee" id="fee">Regular price is $16,500.</p>
   </div>
 </div>
 
@@ -99,6 +99,7 @@ if(!window.FAMILY)location.replace('https://leagueboundconsulting.com/');
 .face img{width:146px;height:146px;border-radius:50%;object-fit:cover;border:3px solid var(--gold)}
 .face.many{height:auto;flex-wrap:wrap;width:310px;max-width:100%;margin-inline:auto}
 .face.many img{width:100px;height:100px;margin:-4px -2px}
+.anon{width:146px;height:146px;border-radius:50%;border:3px solid var(--gold);background:linear-gradient(#2C3F6B,#1B2A4A);overflow:hidden}.anon svg{display:block;width:100%;height:100%;fill:var(--pale)}
 .p .role{margin-top:6px;color:var(--pale);font-weight:600;font-size:15px}
 .p p{margin-top:14px;color:#DCE2EE;font-size:15.5px}
 .ses{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);position:relative}
@@ -118,9 +119,9 @@ if(!window.FAMILY)location.replace('https://leagueboundconsulting.com/');
     <article class="p mid"><div class="face many"><img src="/packages/hypsm/advisor-1.jpg" alt=""><img src="/packages/hypsm/advisor-2.jpg" alt=""><img src="/packages/hypsm/advisor-3.jpg" alt=""><img src="/packages/hypsm/advisor-4.jpg" alt=""><img src="/packages/hypsm/advisor-5.jpg" alt=""></div>
       <h3>Your advisor</h3><p class="role">One-on-one until the essays are perfect</p>
       <p>We pair you with the expert advisor who's the best fit for you. If it's not the right match, we'll switch you at no extra cost.</p></article>
-    <article class="p"><div class="face"><img src="/packages/hypsm/emma.jpg" alt="Emma P."></div>
-      <h3>Emma</h3><p class="role">Former Princeton admissions officer, former Stanford reader</p>
-      <p>Emma gives a full, comprehensive review of the application before we get started, so you know what's strong and what to work on.</p></article>
+    <article class="p" id="ao"><div class="face"><span class="anon"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="39" r="17"/><path d="M15 100c0-23 15-36 35-36s35 13 35 36z"/></svg></span></div>
+      <h3>Admissions officer</h3><p class="role">Formerly at an Ivy+ school</p>
+      <p>A former admissions officer gives a full, comprehensive review of the application before we get started, so you know what's strong and what to work on.</p></article>
   </div>
 </div></section>
 
@@ -141,7 +142,7 @@ if(!window.FAMILY)location.replace('https://leagueboundconsulting.com/');
     <li><b>One-on-one with your advisor</b>, until the essays are perfect</li>
     <li><b>4 strategy sessions with Razi</b>, at the beginning, middle and end</li>
     <li><b>Razi reviews every essay</b> before it's submitted</li>
-    <li><b>Initial review with Emma</b>, a former Princeton admissions officer</li>
+    <li><b>Initial review by a former admissions officer</b>, before we get started</li>
     <li><b>Activities list</b>, every line of it</li>
     <li><b>Rec letters and brag sheets</b>, for teachers and an outside recommender</li>
     <li><b>Early application strategy</b>, meaning which of the five gets your early shot</li>
@@ -162,7 +163,7 @@ if(!window.FAMILY)location.replace('https://leagueboundconsulting.com/');
 <section class="sec year"><div class="w">
   <h2>How the year goes</h2>
   <div class="plan">
-    <div><b>Before June</b><h3>Initial review</h3><p>Emma's full review of the application, then two strategy sessions with Razi to pick topics and build the plan.</p></div>
+    <div><b>Before June</b><h3>Initial review</h3><p>A former admissions officer's full review of the application, then two strategy sessions with Razi to pick topics and build the plan.</p></div>
     <div><b>June to October</b><h3>Writing</h3><p>Personal statement, supplements and activities list with your advisor, plus a midway check-in with Razi. Early applications are usually due November 1.</p></div>
     <div><b>November to January</b><h3>Any last things</h3><p>Remaining supplements, final edits, and a last session with Razi to review everything before it's submitted.</p></div>
   </div>
@@ -206,10 +207,20 @@ footer a{color:#CBD3E3;text-decoration:none}footer a:hover{color:var(--pale)}a:f
 <script>
 {
 if(window.FAMILY){document.getElementById('family').textContent='for '+FAMILY;document.title='HYPSM Package | '+FAMILY}
-const out=document.getElementById('out'),two=document.getElementById('o2');
-const show=()=>{out.innerHTML=two.checked
- ?'<span class="num">$16,500</span><p class="pay">6 payments of $2,750</p><p>Plus a strategy session with Razi every month until June, on top of everything in the package.</p>'
- :'<span class="num">$13,200</span><s>$16,500</s><p class="pay">6 payments of $2,200</p><p>You save $3,300 on the full package.</p>'};
+/* The offer changes by itself, at midnight New York time. Edit prices, dates and offers here only. */
+const FULL=16500;
+const OFFERS=[
+ {end:'2027-02-01T00:00:00-05:00',by:'February 1',off:.2,label:'Monthly strategy',extra:'Plus a strategy session with Razi every month until June, on top of everything in the package.'},
+ {end:'2027-05-01T00:00:00-04:00',by:'May 1',off:.1,label:'2 extra sessions',extra:'Plus 2 extra strategy sessions with Razi, on top of everything in the package.'}
+];
+const $=i=>document.getElementById(i),usd=n=>'$'+Math.round(n).toLocaleString('en-US');
+const now=Date.now(),o=OFFERS.find(x=>now<Date.parse(x.end));
+const price=(p,was,line)=>`<span class="num">${usd(p)}</span>${was?`<s>${usd(was)}</s>`:''}<p class="pay">6 payments of ${usd(p/6)}</p><p>${line}</p>`;
+const show=()=>{$('out').innerHTML=!o?price(FULL,0,'Everything in the package, for all five schools.')
+ :$('o2').checked?price(FULL,0,o.extra)
+ :price(FULL*(1-o.off),FULL,`You save ${usd(FULL*o.off)} on the full package.`)};
+if(o){$('offer').textContent=`Sign up before ${o.by} and pick one`;$('l1').textContent=o.off*100+'% off';$('l2').textContent=o.label}
+else{$('offer').textContent='The full package';$('sw').hidden=true;$('fee').hidden=true}
 document.querySelectorAll('.sw input').forEach(e=>e.addEventListener('change',show));show();
 }
 </script>
