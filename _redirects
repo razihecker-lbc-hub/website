@@ -1,11 +1,13 @@
-# Private package pages at packages.leagueboundconsulting.com (not linked anywhere, noindex).
-# Files live in /packages; these host rules must stay above the "/" rule below.
-https://packages.leagueboundconsulting.com/               /packages/applications.html   200
-https://packages.leagueboundconsulting.com/applications   /packages/applications.html   200
-https://packages.leagueboundconsulting.com/applications/  /packages/applications.html   200
-https://packages.leagueboundconsulting.com/guidance       /packages/guidance.html       200
-https://packages.leagueboundconsulting.com/guidance/      /packages/guidance.html       200
-https://packages.leagueboundconsulting.com/*              /packages/applications.html   200
+# Private family package pages at packages.leagueboundconsulting.com (not linked anywhere, noindex).
+# Each family gets /hypsm/<code>; trimming the link lands on the homepage, never on a price list.
+# The 3 / 10 / Unlimited page (packages/applications.html) was retired Dec 28 2026; the file is kept so it can come back.
+https://packages.leagueboundconsulting.com/hypsm/:code      /packages/hypsm.html                  200
+https://packages.leagueboundconsulting.com/guidance         /packages/guidance.html               200
+https://packages.leagueboundconsulting.com/guidance/        /packages/guidance.html               200
+https://packages.leagueboundconsulting.com/                 https://leagueboundconsulting.com/     302!
+https://packages.leagueboundconsulting.com/*                https://leagueboundconsulting.com/     302
+/packages/applications       /  302!
+/packages/applications.html  /  302!
 
 # /book sends students to the in-course "Before you open the full book" check (Course Creator records who agreed).
 # Course sales page at course.leagueboundconsulting.com (files live in /course).

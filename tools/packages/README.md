@@ -1,3 +1,9 @@
+# Family package pages (current, Dec 28 2026)
+
+`packages/hypsm.html` is one page used for every HYPSM family. The student's name comes from the end of the link, so no
+family is ever named in this public repo. Make a link with `python3 family_link.py "First Last"`. A trimmed link goes to the homepage.
+The 3 / 10 / Unlimited page is retired: to bring it back, restore its host rules in `_redirects`.
+
 # Rebuilding the package pages
 
 The pages in `/packages` are exported from the Claude Design canvas

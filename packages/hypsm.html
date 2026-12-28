@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>HYPSM Package | League Bound</title>
+<meta property="og:title" content="HYPSM Package | League Bound">
+<meta property="og:description" content="Harvard, Yale, Princeton, Stanford and MIT, from the first strategy session to the last submission.">
+<meta property="og:image" content="https://leagueboundconsulting.com/assets/og-card.jpg">
+<link rel="icon" href="/assets/logo-lion-gold.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Montserrat:wght@500;600;700&display=swap">
+<style>
+:root{color-scheme:light;--navy:#1B2A4A;--deep:#101B33;--soft:#4F5B73;--gold:#CAAA5F;--pale:#DFC88A;--ink:#8A6A22;--line:#E3E7EF;--mist:#F4F6FA}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--navy);font:500 16.5px/1.65 Montserrat,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-variant-numeric:lining-nums;font-family:'Playfair Display',Georgia,serif;font-weight:700;margin:0;line-height:1.14;text-wrap:balance}
+h2{font-size:clamp(32px,4.4vw,46px)}h3{font-size:25px}
+p{margin:0}em{color:var(--ink);font-weight:600}
+.w{max-width:1160px;margin:0 auto;padding:0 28px}.sec{padding:92px 0}
+.dark{position:relative;color:#fff;background:var(--deep);isolation:isolate;overflow:hidden}
+.dark::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgba(16,27,51,.93),rgba(16,27,51,.8) 50%,rgba(16,27,51,.95)),var(--pic) center/cover}
+.dark em{color:var(--pale)}
+@media (max-width:640px){.w{padding:0 20px}.sec{padding:64px 0}body{font-size:16px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script>
+/* Family pages: /hypsm/<code>. The code is the student's name in base64url, so no family's name is stored in this public repo.
+   No valid code (someone trims the link) = go to the homepage. Make links with tools/packages/family_link.py */
+window.FAMILY=(()=>{try{
+ const c=location.pathname.replace(/\/+$/,'').split('/').pop().replace(/-/g,'+').replace(/_/g,'/');
+ const n=new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(atob(c),x=>x.charCodeAt(0)));
+ return /^[\p{L}][\p{L}\p{M} .'\u2019-]{1,40}$/u.test(n)?n:null}catch(e){return null}})();
+if(!window.FAMILY)location.replace('https://leagueboundconsulting.com/');
+</script>
+</head>
+<body>
+
+<style>
+.five{position:relative;display:grid;grid-template-columns:repeat(5,1fr);height:clamp(300px,50vw,620px);background:var(--deep)}
+.five>div{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding-bottom:clamp(20px,3.6vw,48px);color:#fff}
+.five>div+div{border-left:1px solid rgba(223,200,138,.45)}
+.five .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
+.five>div:hover .ph{transform:scale(1.05)}
+.five>div::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(16,27,51,.96),rgba(16,27,51,.5) 45%,rgba(16,27,51,.22) 75%,rgba(16,27,51,.5))}
+.five b,.five span{position:relative;z-index:1}
+.five b{font:700 clamp(58px,14vw,186px)/.9 'Playfair Display',Georgia,serif;text-shadow:0 6px 30px rgba(8,14,28,.45)}
+.five span{margin-top:clamp(8px,1.4vw,18px);font-size:clamp(11.5px,1.3vw,17px);font-weight:600;color:var(--pale)}
+.five .lion{position:absolute;z-index:2;top:clamp(10px,2vw,26px);left:50%;width:clamp(46px,8vw,104px);transform:translateX(-50%);filter:drop-shadow(0 3px 10px rgba(8,14,28,.6))}
+.intro{display:grid;grid-template-columns:1.05fr 1fr;gap:64px;align-items:center;padding-block:84px}
+.intro h1{font-size:clamp(38px,5.2vw,60px)}.intro h1 em{display:block}
+.intro .lead{margin-top:20px;font-size:18px;color:var(--soft);max-width:500px}
+.price{background:#fff;border:1px solid var(--line);border-radius:18px;padding:34px 36px;box-shadow:0 24px 60px rgba(27,42,74,.14)}
+.price h2{font-size:23px;text-align:center}
+.sw{position:relative;display:grid;grid-template-columns:1fr 1fr;margin-top:18px;padding:5px;background:#E9EDF4;border-radius:999px}
+.sw::before{content:"";position:absolute;top:5px;bottom:5px;left:5px;width:calc(50% - 5px);border-radius:999px;background:var(--navy);box-shadow:0 6px 16px rgba(27,42,74,.3);transition:transform .34s cubic-bezier(.3,.9,.3,1)}
+.sw:has(#o2:checked)::before{transform:translateX(100%)}
+.sw input{position:absolute;opacity:0;width:1px;height:1px}
+.sw label{position:relative;min-height:50px;display:grid;place-items:center;text-align:center;padding:6px 8px;font-weight:700;font-size:15.5px;line-height:1.2;cursor:pointer;transition:color .25s}
+.sw input:checked+label{color:#fff}.sw:has(input:focus-visible){outline:3px solid var(--gold);outline-offset:3px}
+.out{margin-top:28px;min-height:166px;text-align:center}
+.out .num{font-size:60px;line-height:1;font-variant-numeric:lining-nums}.out s{color:#6B7890;font-size:19px;margin-left:12px}
+.out .pay{margin-top:12px;font-size:18px;font-weight:700}.out p{margin-top:8px;color:var(--soft);font-size:15.5px}.out .pay{color:var(--navy)}
+.fee{padding-top:16px;border-top:1px solid var(--line);font-size:13.5px;color:var(--soft);text-align:center}
+@media (max-width:900px){.intro{grid-template-columns:1fr;gap:38px;padding-block:54px 64px}.intro>div:first-child{text-align:center}.intro .lead{margin-inline:auto}}
+@media (max-width:520px){.price{padding:26px 18px}.out .num{font-size:50px}.sw label{font-size:14.5px}}
+</style>
+<header class="five">
+  <div><img class="ph" src="/packages/hypsm/harvard.jpg" alt="" style="object-position:47% 50%"><img class="lion" src="/packages/hypsm/lion.png" alt="League Bound"><b>H</b><span>Harvard</span></div>
+  <div><img class="ph" src="/packages/hypsm/yale.jpg" alt="" style="object-position:33% 50%"><b>Y</b><span>Yale</span></div>
+  <div><img class="ph" src="/packages/hypsm/princeton.jpg" alt="" style="object-position:50% 50%"><b>P</b><span>Princeton</span></div>
+  <div><img class="ph" src="/packages/hypsm/stanford.jpg" alt="" style="object-position:29% 50%"><b>S</b><span>Stanford</span></div>
+  <div><img class="ph" src="/packages/hypsm/mit.jpg" alt=""><b>M</b><span>MIT</span></div>
+</header>
+<div class="w intro">
+  <div>
+    <h1>The HYPSM package <em id="family"></em></h1>
+    <p class="lead">Everything that goes into applying to Harvard, Yale, Princeton, Stanford and MIT, from the first strategy session to the last submission.</p>
+  </div>
+  <div class="price">
+    <h2>Sign up before February 1 and pick one</h2>
+    <div class="sw" role="radiogroup" aria-label="Early sign-up choice">
+      <input type="radio" name="o" id="o1" checked><label for="o1">20% off</label>
+      <input type="radio" name="o" id="o2"><label for="o2">Monthly strategy</label>
+    </div>
+    <div class="out" id="out" aria-live="polite"></div>
+    <p class="fee">Regular price is $16,500.</p>
+  </div>
+</div>
+
+<style>
+.team{text-align:center}
+.team .lead{margin:16px auto 0;max-width:600px;color:#CBD3E3}
+.trio{display:grid;grid-template-columns:1fr 1.12fr 1fr;gap:24px;margin-top:74px}
+.p{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.17);border-radius:18px;padding:36px 28px 34px;backdrop-filter:blur(8px)}
+.p{display:flex;flex-direction:column;justify-content:center}.trio .mid{margin-block:-18px}
+.p.mid{background:rgba(255,255,255,.12);border-color:var(--gold);padding-block:46px 42px;box-shadow:0 30px 70px rgba(6,11,24,.45)}
+.face{height:150px;display:flex;justify-content:center;align-items:center;margin-bottom:22px}
+.face img{width:146px;height:146px;border-radius:50%;object-fit:cover;border:3px solid var(--gold)}
+.face.many{height:auto;flex-wrap:wrap;width:310px;max-width:100%;margin-inline:auto}
+.face.many img{width:100px;height:100px;margin:-4px -2px}
+.p .role{margin-top:6px;color:var(--pale);font-weight:600;font-size:15px}
+.p p{margin-top:14px;color:#DCE2EE;font-size:15.5px}
+.ses{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);position:relative}
+.ses::before{content:"";position:absolute;left:17%;right:17%;top:21px;border-top:1px solid var(--gold)}
+.ses li{position:relative;font-size:14px;font-weight:600;line-height:1.35}
+.ses b{display:grid;place-items:center;width:43px;height:43px;margin:0 auto 10px;border-radius:50%;background:var(--gold);color:var(--deep);font-size:18px;font-weight:700}
+@media (max-width:940px){.trio{grid-template-columns:1fr;max-width:460px;margin-inline:auto}.trio .mid{order:-1;margin-block:0}}
+</style>
+<section class="dark sec team" style="--pic:url(/packages/hypsm/princeton.jpg)"><div class="w">
+  <h2>Your team</h2>
+  <p class="lead">An advisor who's there every week, a founder who reads everything, and a former admissions officer who tells you where you stand.</p>
+  <div class="trio">
+    <article class="p"><div class="face"><img src="/packages/hypsm/razi.jpg" alt="Razi Hecker"></div>
+      <h3>Razi</h3><p class="role">Founder, strategy and essay review</p>
+      <p>You get Razi for 4 sessions, and he reads every single essay before it goes in.</p>
+      <ul class="ses"><li><b>2</b>at the beginning</li><li><b>1</b>midway check-in</li><li><b>1</b>final review</li></ul></article>
+    <article class="p mid"><div class="face many"><img src="/packages/hypsm/advisor-1.jpg" alt=""><img src="/packages/hypsm/advisor-2.jpg" alt=""><img src="/packages/hypsm/advisor-3.jpg" alt=""><img src="/packages/hypsm/advisor-4.jpg" alt=""><img src="/packages/hypsm/advisor-5.jpg" alt=""></div>
+      <h3>Your advisor</h3><p class="role">One-on-one until the essays are perfect</p>
+      <p>We pair you with the expert advisor who's the best fit for you. If it's not the right match, we'll switch you at no extra cost.</p></article>
+    <article class="p"><div class="face"><img src="/packages/hypsm/emma.jpg" alt="Emma P."></div>
+      <h3>Emma</h3><p class="role">Former Princeton admissions officer, former Stanford reader</p>
+      <p>Emma gives a full, comprehensive review of the application before we get started, so you know what's strong and what to work on.</p></article>
+  </div>
+</div></section>
+
+<style>
+.inc h2,.year h2{text-align:center}.inc .lead{text-align:center;margin:14px auto 0;color:var(--soft);max-width:600px}
+.inc ul{list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 56px}
+.inc li{padding:17px 0 17px 44px;border-bottom:1px solid #DCE1EA;position:relative}.inc li b{font-weight:700}
+.inc li::before{content:"";position:absolute;left:0;top:18px;width:25px;height:25px;border-radius:50%;background:var(--navy)}
+.inc li::after{content:"";position:absolute;left:9px;top:23px;width:7px;height:12px;border:solid var(--pale);border-width:0 2.5px 2.5px 0;transform:rotate(42deg)}
+@media (max-width:760px){.inc ul{grid-template-columns:1fr}}
+</style>
+<section class="sec inc" style="background:var(--mist)"><div class="w">
+  <h2>What's included</h2>
+  <p class="lead">It's a package and not a bank of hours, so nobody is watching the clock. We work on each essay until it's perfect.</p>
+  <ul>
+    <li><b>Personal statement</b>, with unlimited reviews</li>
+    <li><b>Every supplement</b> for all five schools</li>
+    <li><b>One-on-one with your advisor</b>, until the essays are perfect</li>
+    <li><b>4 strategy sessions with Razi</b>, at the beginning, middle and end</li>
+    <li><b>Razi reviews every essay</b> before it's submitted</li>
+    <li><b>Initial review with Emma</b>, a former Princeton admissions officer</li>
+    <li><b>Activities list</b>, every line of it</li>
+    <li><b>Rec letters and brag sheets</b>, for teachers and an outside recommender</li>
+    <li><b>Early application strategy</b>, meaning which of the five gets your early shot</li>
+    <li><b>Interview prep</b> with Razi, a Harvard alumni interviewer</li>
+    <li><b>Our college essays course</b>, built by League Bound</li>
+    <li><b>The right match.</b> If your advisor isn't the right fit, we'll switch you at no extra cost</li>
+  </ul>
+</div></section>
+
+<style>
+.plan{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin-top:54px;position:relative;text-align:center}
+.plan::before{content:"";position:absolute;top:10px;left:16.6%;right:16.6%;border-top:2px solid var(--gold)}
+.plan>div{position:relative;padding-top:44px}
+.plan>div::before{content:"";position:absolute;top:0;left:50%;width:22px;height:22px;margin-left:-11px;border-radius:50%;background:var(--navy);border:4px solid #fff;outline:2px solid var(--gold)}
+.plan b{color:var(--ink);font-size:15px}.plan h3{margin-top:6px}.plan p{margin:10px auto 0;font-size:15.5px;color:var(--soft);max-width:320px}
+@media (max-width:760px){.plan{grid-template-columns:1fr;gap:30px;text-align:left}.plan::before{left:11px;right:auto;top:8px;bottom:60px;border-top:0;border-left:2px solid var(--gold)}.plan>div{padding:0 0 0 44px}.plan>div::before{left:11px;top:3px}.plan p{margin-inline:0;max-width:none}}
+</style>
+<section class="sec year"><div class="w">
+  <h2>How the year goes</h2>
+  <div class="plan">
+    <div><b>Before June</b><h3>Initial review</h3><p>Emma's full review of the application, then two strategy sessions with Razi to pick topics and build the plan.</p></div>
+    <div><b>June to October</b><h3>Writing</h3><p>Personal statement, supplements and activities list with your advisor, plus a midway check-in with Razi. Early applications are usually due November 1.</p></div>
+    <div><b>November to January</b><h3>Any last things</h3><p>Remaining supplements, final edits, and a last session with Razi to review everything before it's submitted.</p></div>
+  </div>
+</div></section>
+
+<style>
+.fam h2{text-align:center}
+.q{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:48px}
+.q figure{margin:0;background:#fff;color:var(--navy);border-radius:18px;padding:36px;display:flex;flex-direction:column;gap:26px;box-shadow:0 24px 60px rgba(6,11,24,.35)}
+.q blockquote{margin:0;flex:1;font:600 20px/1.5 'Playfair Display',Georgia,serif}
+.q figcaption{display:flex;align-items:center;gap:14px;font-size:15px;line-height:1.45;padding-top:20px;border-top:1px solid var(--line)}
+.q span{flex:1}.q img:first-child{width:58px;height:58px;border-radius:50%;object-fit:cover}.q img:last-child{width:50px;height:50px;object-fit:contain}
+@media (max-width:760px){.q{grid-template-columns:1fr}.q figure{padding:26px}.q blockquote{font-size:18px}}
+</style>
+<section class="dark sec fam" style="--pic:url(/packages/hypsm/stanford.jpg)"><div class="w">
+  <h2>From a Harvard parent and a Stanford student</h2>
+  <div class="q">
+    <figure><blockquote>My son got into four Ivies: Harvard, Yale, Dartmouth and Cornell. Razi knew exactly what to do with his story and how to shape it into something truthful and impactful.</blockquote><figcaption><img src="/packages/hypsm/ji.jpg" alt=""><span><b>Ji L.</b><br>Harvard '29 parent</span><img src="/packages/hypsm/shield-harvard.png" alt="Harvard"></figcaption></figure>
+    <figure><blockquote>Razi was an absolutely incredible college essay expert. I significantly struggled finding my 'voice' in these essays. I believe these essays were a significant part that led to my acceptance at Stanford.</blockquote><figcaption><img src="/packages/hypsm/gabriel.jpg" alt=""><span><b>Gabriel N.</b><br>Stanford '27</span><img src="/packages/hypsm/shield-stanford.png" alt="Stanford"></figcaption></figure>
+  </div>
+</div></section>
+
+<style>
+footer{background:#0B1326;color:#CBD3E3;font-size:15px;border-top:1px solid var(--gold)}
+footer a{color:#CBD3E3;text-decoration:none}footer a:hover{color:var(--pale)}a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.ft{display:grid;grid-template-columns:1.4fr 1.25fr .6fr;gap:36px;padding-block:52px 40px}
+.brand{display:flex;gap:18px;align-items:center}.brand img{width:92px;height:auto}.brand p{max-width:270px}
+.ft h2{font:700 15px Montserrat,Arial,sans-serif;color:var(--pale);margin-bottom:8px}.ft nav a{display:block;padding:6px 0;overflow-wrap:anywhere}
+.legal{border-top:1px solid #22304F}.legal .w{display:flex;flex-wrap:wrap;gap:6px 24px;padding-block:18px;font-size:13.5px}.legal span{margin-right:auto}
+@media (max-width:760px){.ft{grid-template-columns:1fr;gap:26px;padding-block:40px 28px}}
+</style>
+<footer>
+  <div class="w ft">
+    <div class="brand"><img src="/packages/hypsm/lion.png" alt="League Bound"><p>One-on-one college admissions consulting, from strategy to the final essay.</p></div>
+    <nav aria-label="Contact"><h2>Contact</h2><a href="mailto:razihecker@leagueboundconsulting.com">razihecker@leagueboundconsulting.com</a><a href="https://leagueboundconsulting.com" target="_blank" rel="noopener">leagueboundconsulting.com</a></nav>
+    <nav aria-label="Follow"><h2>Follow</h2><a href="https://www.instagram.com/leagueboundconsulting/" target="_blank" rel="noopener">Instagram</a><a href="https://www.linkedin.com/company/league-bound-consulting/" target="_blank" rel="noopener">LinkedIn</a></nav>
+  </div>
+  <div class="legal"><div class="w"><span>© 2026 League Bound Consulting</span><a href="https://leagueboundconsulting.com/privacy-policy" target="_blank" rel="noopener">Privacy policy</a><a href="https://leagueboundconsulting.com/terms" target="_blank" rel="noopener">Terms</a></div></div>
+</footer>
+
+<script>
+{
+if(window.FAMILY){document.getElementById('family').textContent='for '+FAMILY;document.title='HYPSM Package | '+FAMILY}
+const out=document.getElementById('out'),two=document.getElementById('o2');
+const show=()=>{out.innerHTML=two.checked
+ ?'<span class="num">$16,500</span><p class="pay">6 payments of $2,750</p><p>Plus a strategy session with Razi every month until June, on top of everything in the package.</p>'
+ :'<span class="num">$13,200</span><s>$16,500</s><p class="pay">6 payments of $2,200</p><p>You save $3,300 on the full package.</p>'};
+document.querySelectorAll('.sw input').forEach(e=>e.addEventListener('change',show));show();
+}
+</script>
+</body>
+</html>
