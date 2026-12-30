@@ -2,6 +2,7 @@
 
 `packages/hypsm.html` is one page used for every HYPSM family. The student's name comes from the end of the link, so no
 family is ever named in this public repo. Make a link with `python3 family_link.py "First Last"`. A trimmed link goes to the homepage.
+`packages/ten-emma.html` is the 10 schools page with Emma L. as the advisor and Razi-led prices (Dec 30 2026): `python3 family_link.py "First" ten`.
 The 3 / 10 / Unlimited page is retired: to bring it back, restore its host rules in `_redirects`.
 
 # Rebuilding the package pages

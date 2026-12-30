@@ -2,6 +2,7 @@
 # Each family gets /hypsm/<code>; trimming the link lands on the homepage, never on a price list.
 # The 3 / 10 / Unlimited page (packages/applications.html) was retired Dec 28 2026; the file is kept so it can come back.
 https://packages.leagueboundconsulting.com/hypsm/:code      /packages/hypsm.html                  200
+https://packages.leagueboundconsulting.com/ten/:code        /packages/ten-emma.html               200
 https://packages.leagueboundconsulting.com/guidance         /packages/guidance.html               200
 https://packages.leagueboundconsulting.com/guidance/        /packages/guidance.html               200
 https://packages.leagueboundconsulting.com/                 https://leagueboundconsulting.com/     302!
