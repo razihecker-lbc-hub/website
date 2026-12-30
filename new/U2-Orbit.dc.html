@@ -57,14 +57,14 @@ a{color:#CAAA5F}a:hover{color:#DFC88A}
 </style>
 </helmet>
 <div style="container-type:inline-size;position:relative;min-height:900px;overflow:hidden;background:#05070F;font-family:Montserrat,Calibri,sans-serif;color:#fff">
-<div class="gal" style="position:absolute;left:64%;top:50%;width:1700px;height:960px;transform:translate(-50%,-50%) rotate(-10deg);background:url(/new/media/471492d32bf24851fcb7b4cff298a207.jpg) center/contain no-repeat;animation:drift 40s ease-in-out infinite alternate"></div><div style="position:absolute;inset:0;background:url(/new/media/f94e8913ece185ef6ad26eb47252b700.jpg) center/cover;opacity:.35;mix-blend-mode:screen"></div>
+<div class="gal" style="position:absolute;left:64%;top:50%;width:1700px;height:960px;transform:translate(-50%,-50%) rotate(-10deg);background:url(/new/media/471492d32bf24851fcb7b4cff298a207.jpg) center/contain no-repeat"></div><div style="position:absolute;inset:0;background:url(/new/media/f94e8913ece185ef6ad26eb47252b700.jpg) center/cover;opacity:.35"></div>
 <div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,7,15,0.82) 0%,rgba(5,7,15,0.35) 38%,rgba(5,7,15,0) 60%)"></div>
 <div style="position:relative;max-width:1240px;margin:0 auto;padding:124px 24px 40px;display:flex;flex-wrap:wrap;gap:24px;align-items:center">
 <div style="flex:1 1 330px;min-width:0;max-width:390px">
 <div style="font-size:12px;font-weight:600;letter-spacing:.22em;color:#DFC88A">RESULTS</div>
 <h1 style="margin:12px 0 0;font-family:'Playfair Display',Georgia,serif;font-size:clamp(32px,7cqi,46px);line-height:1.08;font-weight:600">1,000+ students, in orbit.</h1>
 <p style="margin:10px 0 0;font-size:15px;line-height:1.6;color:#DCE3F0">Every gold dot is a student. Tap a school to meet one.</p>
-<div style="margin-top:18px;background:rgba(10,16,34,0.6);border:1px solid rgba(255,255,255,0.22);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-radius:16px;padding:18px 20px">
+<div style="margin-top:18px;background:rgba(12,19,40,0.9);border:1px solid rgba(255,255,255,0.22);border-radius:16px;padding:18px 20px">
 <div style="display:flex;align-items:center;gap:14px">
 <div style="width:58px;height:58px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;flex:none;overflow:hidden"><img src="{{logo}}" alt="" style="width:{{lz}}%;height:{{lz}}%;object-fit:contain"></div>
 <div><div style="font-size:11px;font-weight:700;letter-spacing:.2em;color:#CAAA5F">{{ring}}</div><div style="font-family:'Playfair Display',serif;font-size:24px;font-weight:600;line-height:1.15">{{sel}}</div></div>
@@ -84,7 +84,7 @@ a{color:#CAAA5F}a:hover{color:#DFC88A}
 </div>
 </div>
 <div style="flex:1.8 1 560px;min-width:0">
-<div onPointerDown="{{down}}" onPointerMove="{{move}}" onPointerUp="{{up}}" onPointerLeave="{{up}}" style="position:relative;width:100%;aspect-ratio:1/0.8;cursor:grab;touch-action:pan-y">
+<div style="position:relative;width:100%;aspect-ratio:1/0.8">
 <sc-for list="{{rings}}" as="r" hint-placeholder-count="4">
 <div style="position:absolute;left:50%;top:50%;width:{{r.w}}%;height:{{r.h}}%;transform:translate(-50%,-50%);border:1px solid rgba(232,205,140,.4);border-radius:50%"></div>
 </sc-for>
@@ -112,15 +112,9 @@ class Component extends DCLogic {
   constructor(p){
     super(p); this.state = { a: 0.4, tilt: 0.5, sel: 'Johns Hopkins', modal: '' };
     let seed = 11; const rnd = () => { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
-    this.dotSeed = Array.from({ length: 170 }, () => ({ ring: Math.floor(rnd() * 4), ph: rnd() * Math.PI * 2, j: (rnd() - 0.5) * 3, s: rnd() < 0.8 ? 3 : 4 }));
+    this.dotSeed = Array.from({ length: 90 }, () => ({ ring: Math.floor(rnd() * 4), ph: rnd() * Math.PI * 2, j: (rnd() - 0.5) * 3, s: rnd() < 0.8 ? 3 : 4 }));
   }
-  componentDidMount(){
-    this.mq = window.matchMedia('(prefers-reduced-motion: reduce)');
-    let last = 0; // time-based, so the speed is the same on every screen: one turn is about 24 seconds
-    const tick = (now) => { const dt = last ? Math.min(0.05, (now - last) / 1000) : 0; last = now; if (!this.drag && !this.mq.matches && !this.state.modal) this.setState({ a: this.state.a + 0.26 * dt }); this.raf = requestAnimationFrame(tick); };
-    this.raf = requestAnimationFrame(tick);
-  }
-  componentWillUnmount(){ cancelAnimationFrame(this.raf); }
+  // Static on purpose (Razi, Dec 30 2026): the spinning version re-drew every logo on every frame and made the page heavy.
   renderVals(){
     const CH = {"charvi": {"sn": "Charvi K.", "k": "wa", "n": "Charvi K.", "st": "group", "m": [["i", "RAZI!!", "19:12"], ["i", "I GOT INTO UPENN", "19:12"], ["o", "Yooo!!!!!!", "19:13"], ["o", "Let's freaking Goooooo!!!!", "19:13"]]}, "t1": {"sn": "", "k": "em", "n": "mmmm mmm", "d": "Mar 28, 2025", "s": "", "b": "I got into Harvard (yayy!!), Columbia, Johns Hopkins, Emory, UMich Ross, and UNC. I also got full-tuition scholarships from WashU and Rice.", "r": "", "blur": true}, "t2": {"sn": "", "k": "wa", "n": "mmmmm mm", "st": "last seen Thu at 18:38", "m": [["i", "I got the full ride scholarship for Vandy!!!", "19:57"], ["i", "also got USC, Emory, Rice", "20:54"], ["o", "Wow that's HUGE", "01:13"], ["o", "These are all top", "01:14"]], "blur": true}, "t3": {"sn": "", "k": "em", "n": "mmmm mmmmmm", "d": "Dec 12, 2021", "s": "THANK U I GOT IN", "b": "I have great news!! I got into UVA!! Your support made such a big difference!!\n\nI wouldn’t have gotten into UVA without your support and assistance!", "r": "", "blur": true}, "t4": {"sn": "", "k": "wa", "n": "mmmmmm mmmm", "st": "last seen 8/14/26 at 09:03", "m": [["i", "Hi Razi, just wanted to update you that I also got into UNC Chapel Hill and UVA!", "18:21"], ["o", "Let's goooo !!!", "18:30"], ["o", "Literally every top state school in country", "18:30"], ["o", "Now we're coming for the ivies :)", "18:31"]], "blur": true}, "nicola_wake": {"sn": "Nicola K.", "k": "em", "n": "Nicola K.", "d": "Apr 20", "s": "WAKE!!!", "b": "I just got off the Wake waitlist!!!", "r": "Nicola!!!! Letsss freakingggg gooo!!!"}, "nicola_bc": {"sn": "Nicola K.", "k": "em", "n": "Nicola K.", "d": "May 9", "s": "", "b": "I got off the BC waitlist and I’m going there!! Thank you so much again for all your help.", "r": ""}, "t5": {"sn": "", "k": "em", "n": "mmmmm mmmmm", "d": "Mar 7, 2021", "s": "", "b": "I was accepted into all three of the colleges I applied to, UNC Charlotte, NC State, and Georgia Tech, receiving scholarships from all three.", "r": "Wow §mmmmm§ that’s amazing!!! So proud, and best of luck with your college decision :)", "blur": true}, "t6": {"sn": "", "k": "wa", "n": "mmm", "st": "online", "m": [["i", "I GOT INTO CALTECH", "19:35"], ["o", "§mmm§!!!!", "19:35"], ["o", "Let's GOOO!!!!!", "19:35"], ["i", "in disbelief", "19:36"]], "blur": true}, "t7": {"sn": "", "k": "em", "n": "mmmmm mmm", "d": "Apr 19, 2024", "s": "", "b": "I applied to UCI, UCB, and UCLA. I got UCI Regents and just got into UCB today! UCB has been my dream school since high school so I will commit.", "r": "", "blur": true}, "shivank": {"sn": "Shivank G.", "k": "wa", "n": "Shivank G.", "st": "online", "m": [["i", "Hi! Got into Cornell!", "19:16"], ["i", "Thank you so much for all the help!", "19:16"], ["o", "You made my freaking day", "19:17"], ["i", "Really happy I wasn't expecting it", "19:23"]]}, "t8": {"sn": "", "blur": true, "k": "wa", "n": "mmm, mmmmm mmm", "st": "last seen Thu at 00:46", "m": [["i", "A week later she got into Duke! Then another 2 weeks later she received a letter from Cornell and she was selected to be a Meinig Scholar which is a less than 2% acceptance rate among the entire freshman population.", "00:46"]]}, "t9": {"sn": "", "k": "wa", "n": "mmmmmmm", "st": "online", "m": [["i", "Hi Razi, I got into Berkeley!", "19:35"], ["o", "Wowww amazing to hear!!", "20:47"], ["i", "Thank you! I really appreciate all your help with my applications, it defenitely helped me a lot.", "20:53"]], "blur": true}, "eric": {"sn": "Eric T.", "k": "wa", "n": "Eric T.", "st": "last seen yesterday at 16:12", "m": [["i", "I got in UT Austin!", "19:19"], ["i", "First choice X+CS", "19:19"], ["o", "Eric!!!", "18:27"], ["i", "I still can't believe I got in", "12:46"]]}, "gabriel": {"sn": "Gabriel W.", "k": "wa", "n": "Gabriel W.", "st": "online", "m": [["i", "I just got into Johns Hopkins", "20:42"], ["i", "Thank you so much for your help and guidance on my essays! They are truly helpful!", "20:43"], ["o", "gabriel!! I'm so happy to hear that's unreal", "10:25"]]}, "t10": {"sn": "", "k": "wa", "n": "mmmm", "st": "online", "m": [["i", "I got Berkeley", "00:06"], ["o", "Sick dude!!!", "00:06"], ["o", "That’s amazing - where are you leaning", "00:07"]], "blur": true}, "t11": {"sn": "", "blur": true, "k": "wa", "n": "mmmmmmmmm mmm", "st": "last seen today at 10:33", "m": [["i", "Yes, she got in UCLA. Thanks for your support and helping her get through this difficult period.", "07:45"], ["o", "First, super happy to hear about UCLA :)", "08:31"]]}, "t12": {"sn": "", "blur": true, "k": "em", "n": "mmmmm mmm", "d": "Fri, Dec 18", "s": "", "b": ["Hi Razi,\n\nThank you for checking in!\n\n", ["Name"], " got into Yale! Yale has been his dream school for so long, so he's more than happy to be done with college applications.\n\nThank you for the time, effort, and advice you shared with ", ["Name"], " throughout his application journey. We appreciate your help and wish you all the best!\n\nHave a wonderful Christmas and a happy New Year!\n\nWarmly,"], "r": ""}};
     const COLS = ['#1A73E8', '#E37400', '#188038', '#A142F4', '#D93025', '#12B5CB'];
@@ -158,7 +152,7 @@ class Component extends DCLogic {
       Penn: vid('Charvi K.', 'University of Pennsylvania', '1f1f8bd18369673ba9f001bd47811be3', 'charvi', { chats: ['charvi'] }),
       Dartmouth: { who: 'Chris L.', res: 'Dartmouth · Harvard · Yale · Cornell · Georgetown', pic: B('8f7a717ebee426ff8c629ae688dbfea9'), quote: 'Razi knew exactly what to do with his story and how to shape it into something truthful and impactful.', qsrc: 'Ji, Chris\u2019s mom', cta: 'SEE HIS DRAFTS', link: 'W2-ShowTell.dc.html', cta2: 'WATCH HIS MOM\u2019S STORY', vid2: V('ji'), who2: 'Ji L., Chris\u2019s mom' },
       Brown: AN('Brown University'),
-      Stanford: prof('Gabriel N.', 'Stanford · now on the League Bound team', { pic: '/new/media/gabriel-suit.jpg', quote: 'I significantly struggled finding my \u2018voice\u2019 in these essays. I believe these essays were a significant part that led to my acceptance at Stanford.' }),
+      Stanford: prof('Gabriel N.', 'Stanford · now on the League Bound team', { pic: '/new/media/94404e167eded3dc371b02b66af398c3.jpg', quote: 'I significantly struggled finding my \u2018voice\u2019 in these essays. I believe these essays were a significant part that led to my acceptance at Stanford.' }),
       Duke: AN('Duke · Early Decision, this year', { shots: SH(['8fb3a44701339f04512084c3b6ac4b0c']) }),
       Vanderbilt: AN('Vanderbilt full ride · USC · Emory · Rice', { chats: ['t2'] }),
       Northwestern: vid('Mia J.', 'Northwestern · Duke · Cornell Meinig Scholar · Berkeley', 'fb93be8039d72f2c5128eb376f11efa3', 'mia', { chats: ['t8'] }),
@@ -218,9 +212,6 @@ class Component extends DCLogic {
       modal: !!(S && modal && mv), vid: mv || '', mwho: modal === '2' && S ? S.who2 : (S ? S.who : ''), mres: S ? S.res : '', mw: 330,
       close: () => this.setState({ modal: '' }), stop: (e) => e.stopPropagation(),
       rings: R.map((g) => ({ w: g.r * 2, h: (g.r * 2 * ct).toFixed(1) })),
-      down: (e) => { this.drag = true; this.px = e.clientX; this.py = e.clientY; },
-      move: (e) => { if (!this.drag) return; const t = Math.max(0.2, Math.min(1.3, this.state.tilt - (e.clientY - this.py) * 0.006)); this.setState({ a: this.state.a + (e.clientX - this.px) * 0.008, tilt: t }); this.px = e.clientX; this.py = e.clientY; },
-      up: () => { this.drag = false; }
     };
   }
 }

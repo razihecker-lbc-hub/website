@@ -265,6 +265,7 @@ p  { font-family: var(--font-sans); font-size: var(--type-body-size); line-heigh
   [data-ld-itemsec][data-dark="true"] [data-ld-item] p { color: rgba(254,250,247,0.82) !important; }
   [data-ld-itemsec][data-dark="true"] [data-ld-item-rule] { background: var(--lbc-gold) !important; }
   @media (max-width: 640px) { [data-ld-wide] { padding: 0 20px !important; } }
+  @media (min-width: 981px) { [data-ld-team-wrap][data-n="4"] { max-width: 1240px !important; } [data-team-grid][data-ld-team-n="4"] { grid-template-columns: repeat(4, 1fr) !important; } }
   @media (min-width: 981px) { [data-ld-team-wrap][data-n="5"], [data-ld-team-wrap][data-n="6"] { max-width: 1400px !important; } [data-team-grid][data-ld-team-n="5"] { grid-template-columns: repeat(5, 1fr) !important; } [data-team-grid][data-ld-team-n="5"] > div > span:first-child { height: 230px !important; } [data-team-grid][data-ld-team-n="2"] { grid-template-columns: repeat(2, minmax(0, 340px)) !important; justify-content: center; } }
   @media (max-width: 640px) { [data-ld-banner] { padding: 52px 20px 56px !important; } }
   @media (max-width: 980px) { [data-ld-prog] { grid-template-columns: 1fr !important; } }
@@ -2134,6 +2135,12 @@ p  { font-family: var(--font-sans); font-size: var(--type-body-size); line-heigh
             <h2 style="font-family: var(--font-serif); font-weight: 700; font-size: 52px; line-height: 1.08; color: var(--lbc-navy); margin: 0 0 18px; text-wrap: pretty;">What families tell us</h2>
             <span style="display: block; width: 48px; height: 2px; background: var(--lbc-gold); margin: 0 auto 20px;"></span>
             <p style="font-size: 17px; line-height: 1.65; color: var(--fg-2); margin: 0; text-wrap: pretty;">Parents and students on the work itself, and what changed because of it.</p>
+            <div style="margin-top: 28px;"><a href="https://www.google.com/maps?cid=12885837538019468673" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 14px; flex-wrap: wrap; justify-content: center; text-decoration: none; border: 1px solid #E5E5E5; border-radius: 999px; padding: 14px 26px; background: #FFFFFF; box-shadow: 0 6px 20px rgba(27,42,74,0.08);">
+            <span style="font-family: var(--font-serif); font-size: 26px; font-weight: 700; color: var(--lbc-navy); line-height: 1;">5.0</span>
+            <span style="color: #FBBC04; font-size: 20px; letter-spacing: 2px; line-height: 1;">★★★★★</span>
+            <span style="font-size: 15px; font-weight: 700; color: var(--lbc-navy);">Google</span>
+            <span style="font-size: 13px; font-weight: 700; color: var(--lbc-gold-dark, #A68840);">Read our reviews there →</span>
+          </a></div>
           </div>
           <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 26px; align-items: start;">
             <sc-for list="{{ written }}" as="w" hint-placeholder-count="6">
@@ -2148,11 +2155,12 @@ p  { font-family: var(--font-sans); font-size: var(--type-body-size); line-heigh
                 <p style="font-family: var(--font-serif); font-size: 19px; line-height: 1.5; color: var(--lbc-navy); margin: 0; text-wrap: pretty;">{{ w.quote }}</p>
                 <div style="margin-top: auto; padding-top: 18px; border-top: 1px solid var(--border-warm, #F0E8DE); display: flex; align-items: center; gap: 14px;">
                   <span style="width: 46px; height: 46px; flex-shrink: 0; border-radius: 50%; border: 1px solid var(--border-warm, #F0E8DE); background-color: var(--bg-warm, #FEFAF7); background-image: url('{{ w.avatar }}'); background-size: cover; background-position: center; display: flex; align-items: center; justify-content: center; font-family: var(--font-serif); font-size: 18px; font-weight: 700; color: var(--lbc-gold-dark);">{{ w.initial }}</span>
-                  <span style="display: flex; flex-direction: column; gap: 4px; min-width: 0;">
+                  <span style="display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1;">
                     <span style="font-weight: 700; font-size: 14px; color: var(--lbc-navy);">{{ w.name }}</span>
-                    <span style="font-size: 10.5px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--fg-3);">{{ w.role }}</span>
+                    <span style="font-size: 10.5px; font-weight: 700; letter-spacing: 0.14em; line-height: 1.5; text-transform: uppercase; color: var(--lbc-gold-dark); overflow-wrap: anywhere;">{{ w.school }}</span>
+                    <span style="font-size: 10.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--fg-3);">{{ w.role }}</span>
                   </span>
-                  <span style="margin-left: auto; font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--lbc-gold-dark); white-space: nowrap;">{{ w.school }}</span>
+                  <sc-if value="{{ w.google }}" hint-placeholder-val="{{ false }}"><a href="https://www.google.com/maps?cid=12885837538019468673" target="_blank" rel="noopener" style="flex-shrink: 0; align-self: flex-start; border: 1px solid #E5E5E5; border-radius: 999px; padding: 6px 11px; font-size: 11px; font-weight: 700; color: var(--lbc-navy); text-decoration: none; white-space: nowrap;"><span style="color: #188038;">✓</span> On Google</a></sc-if>
                 </div>
               </div>
             </sc-for>
@@ -5060,23 +5068,38 @@ const SEED_TESTIMONIALS = [
 ];
 
 const SEED_WRITTEN = [
-  { id: 'w1', name: "Dominick B.", role: "Student", school: "Villanova '30",
+  // google: true = checked word for word against the public Google listing, Dec 30 2026.
+  { id: "g1", google: true, name: "Rahul S.", role: "Student", school: "UNC '25",
+    quote: "From the beginning, I knew Razi was a different type of tutor. Instead of leaving basic feedback, he strictly scrutinized each word, sentence, and paragraph in all of my essays to make sure that my writing was adequately portraying my unique voice and demonstrating my writing skills. Having not been a great writer before meeting Razi, our meetings helped completely transform and improve my writing." },
+  { id: "g2", google: true, name: "Wendy X.", role: "Parent", school: "Summer programs",
+    quote: "Razi is incredibly sharp—truly a godsend, and there’s no better way to put it. He helped my daughter transform her somewhat generic summer camp essays into original pieces we couldn’t stop reading. What stood out most was his deep understanding of what makes a great narrative. He didn’t just proofread or edit—he consistently pushed her to think more deeply and uncover her “why.”" },
+  { id: "g3", google: true, name: "Moshe M.", role: "Student", school: "Urology residency",
+    quote: "Razi didn't just edit my writing — he sat with me and asked the right questions to pull out things I never would have thought to include. The biggest shift was reframing the whole statement from \"why I fit into urology\" to \"why urology fits into my life.\" I wouldn't have gotten there on my own. I matched at my first choice." },
+  { id: "g4", google: true, name: "Devora W.", role: "Student", school: "Medical school",
+    quote: "Razi completely transformed my application and played a major role in my acceptance to medical school. Writing has never been my strongest skill, and I initially struggled to organize my thoughts and communicate my experiences clearly. What started as a scattered draft became a polished statement that truly reflected who I am." },
+  { id: "g5", google: true, name: "Girma M.", role: "Parent", school: "Northwestern",
+    quote: "Finding Razi and Amitai at League Bound was hands down the best decision we made in this whole process. They somehow turned a last-minute scramble into something completely manageable, and most importantly, they helped Ema feel confident in her own voice." },
+  { id: "g6", google: true, name: "Abhinav S.", role: "Student", school: "College essays",
+    quote: "I had a great experience with Razi. He helped me a lot with getting my ideas on paper and making several revisions on my drafts. He taught me how to write my essays as stories which improved my writing's quality by a lot. I would highly recommend him to other students." },
+  { id: "g7", google: true, name: "Wan Lung E.", role: "Parent", school: "College essays",
+    quote: "Our experience with Razi was exceptional. He helped my son develop compelling college essays that showcased his unique voice and perspective. We highly recommend his services." },
+  { id: 'w1', google: true, name: "Dominick B.", role: "Student", school: "Villanova '30",
     quote: "Razi Hecker was a huge help in the process of writing my common app essay. He created an environment that was both supportive and intellectually engaging, which made the often stressful process of personal writing feel manageable and even enjoyable. Beyond being friendly, he also clearly showcased an excellent understanding of all steps of the writing process. From helping me brainstorm, to advising how to structure sentences/ideas in the most effective ways, not only did I finish with an essay I was proud to submit; I developed skills that continue to shape my writing today. I would strongly recommend working with Razi to anyone in need of help with writing." },
   { id: 'w2', name: "Chloe", role: "Parent", school: "John Locke essay",
     quote: "He helped my daughter with her essay for the John Locke competition. With the deadline fast approaching, he passionately guided her in the right direction. He is incredibly intelligent and excels at analyzing writing and understanding the student's abilities. I highly recommend him." },
-  { id: 'w3', name: "JJ Frederick", role: "Student", school: "UF Honors '29",
+  { id: 'w3', google: true, name: "JJ Frederick", role: "Student", school: "UF Honors '29",
     quote: "Razi was great to work with and truly moved the needle in my college admissions process. He helped me organize my thoughts and turn them into a meaningful and unique idea. Throughout the process, he gave honest, practical feedback and pushed me to better show my growth and development. His guidance helped me shape an essay that clearly communicated who I am and what I’ve learned. I was accepted and enrolled at UF as an out-of-state student with the Presidential Scholarship and admission into the Honors Program, and I couldn’t be happier. I truly believe none of this would have happened without Razi’s guidance and support throughout the process." },
   { id: 'w4', name: "Liaobo", role: "Student", school: "College essays",
     quote: "Gabriel was fantastic! He provided asynchronous, line-by-line edits on my essays with clear, thoughtful explanations (nearly an essay’s worth of feedback!) within 24 hours. His comments really helped improved my structure and storytelling. I would highly recommend working with him!" },
-  { id: 'w5', name: "Keith Y.", role: "Student", school: "NYU '31",
+  { id: 'w5', google: true, name: "Keith Y.", role: "Student", school: "NYU '31",
     quote: "Amitai from League Bound helped me completely transform my application and get into NYU. As an international student from Singapore, I had strong ideas and a good background but they were fragmented, they didn't come together to tell a cohesive story. Amitai was extraordinarily thorough, empathetic, and honestly a brilliant college guidance counselor. He went through every element of my background and helped me think strategically about how to weave the entire application together to position myself as the strongest candidate for NYU. Getting in is unreal, can't thank Amitai and League Bound enough!" },
   { id: 'w6', name: "Maisie", role: "Student", school: "Common App essay",
     quote: "Working with Josh was super comfortable and low-stress. He helped pull apart specific pieces of my common app personal essay, transforming it from a generic cliche to a unique telling of MY story. I now feel much more confident in submitting my essays to selective colleges and am very pleased with the whole process. If you are looking to take your college essays to the next level, Josh is your man!" },
-  { id: 'w7', name: "Jonathan Y.", role: "Student", school: "Columbia '30",
+  { id: 'w7', google: true, name: "Jonathan Y.", role: "Student", school: "Columbia '30",
     quote: "Working with Razi, I got accepted to Columbia! Beyond being an insanely fast and efficient editor, Razi has this incredible ability to see depth in moments I thought were totally surface-level. He helped me realize that what I assumed were my strongest points were actually kind of dry, while the personal, emotional parts of my story, the things I thought were maybe too vulnerable, were what actually made me stand out. Through this, I was able to better write activities and select the right recommendation letters to build the strongest case. As someone without any family or friends in any ivies, his insight was invaluable, and I really can't overstate how much he contributed to my acceptance. Razi is honestly the best in the business." },
   { id: 'w8', name: "Linh", role: "Parent", school: "College counseling",
     quote: "Gabriel has made a remarkable impact on our children’s academic journey. His expertise, patience, and personalized approach have been instrumental in helping my daughter refine her college admission essays. Thanks to his guidance, she was able to craft more concise, authentic, and compelling essays that truly showcased her personality and aspirations. She wholeheartedly credits him with boosting her confidence and polishing her narratives. Additionally, he provided invaluable college counseling for our son, offering insights into what top-tier colleges seek in applicants. His thorough guidance helped him understand how to present his strengths effectively and develop a clearer college vision." },
-  { id: 'w9', name: "Mia G.", role: "Student", school: "Georgetown Law '29",
+  { id: 'w9', google: true, name: "Mia G.", role: "Student", school: "Georgetown Law '29",
     quote: "With Razi's help, I got into UCLA and Georgetown Law! My biggest fear going in was that I didn't have a defining “why law” moment, but Razi helped me find small moments I'd totally overlooked and weave them into a narrative that felt so authentically mine. He taught me that vulnerability, even talking about my faults, wasn't a weakness but actually what made me stand out. The story we built together didn't just shape my personal statement, but carried through my supplements, my interviews, and honestly gave me so much confidence throughout the entire process. Getting help is like investing in yourself and I would 100% do it again." },
   { id: 'w10', name: "Kathleen", role: "Student", school: "College essays",
     quote: "Each session, the structure and coherence of my college essay improved significantly, and Josh assisted me in putting the pieces together to create a coherent and compelling story. Besides being so professional, efficient, and strategic, his passion makes me truly comfortable with each session! Josh is the one who knows exactly what students want; as an international student who struggled to effectively deliver what I wanted to say, I learned a lot about useful writing strategies after only three sessions with Josh! I'm delighted to have met him." },
@@ -5084,7 +5107,7 @@ const SEED_WRITTEN = [
     quote: "Razi is truly exceptional, and I cannot recommend him highly enough for anyone navigating the college admissions process. From the very first session, it was clear that he genuinely cares about his students and their success. What makes Razi stand out is his unique ability to be honest and direct when needed while still offering encouragement and unwavering support. He strikes a balance that many tutors struggle to achieve, pushing you to improve while making you feel confident and capable. With his guidance, I was able to completely transform my personal statement into something I was genuinely proud of. Razi didn’t just tell me what to do, he asked the right questions, encouraged me to reflect deeply, and guided me in framing my story in a way that truly showcased who I am. Thanks to Razi’s mentorship, I was admitted to Columbia University through early decision, my dream school!" },
   { id: 'w12', name: "Richard", role: "Student", school: "College essays",
     quote: "Gabriel has been invaluable with my younger brother's college essays and drafts. He is extremely friendly and always exceeds expectations. He shaped my brother's ideas into essays that I am jealous of! He is supportive, and each session is always valuable. We are very grateful for his guidance and the knowledge he shared about college admissions with my brother." },
-  { id: 'w13', name: "Todd G.", role: "Parent", school: "Princeton '31",
+  { id: 'w13', google: true, name: "Todd G.", role: "Parent", school: "Princeton '31",
     quote: "Razi was instrumental in helping my son get into his top-choice college. His guidance was realistic and grounded in years of experience, giving us clear expectations and honest benchmarks for where to apply. He helped my son stay focused and present his strengths effectively throughout the process. We’re incredibly grateful for his support and highly recommend him to any family navigating college admissions." },
   { id: 'w14', name: "Denisha", role: "Student", school: "Law school personal statement",
     quote: "Josh was absolutely phenomenal. He took my law school personal statement above and beyond. He was so dedicated, at some points I was inspired to work even harder on my own statement! He is so professional, such a hard worker, and genuinely cared about getting to know my voice and having that be reflected through my writing. After he was finished editing my personal statement, I truly enjoyed reading it. He is such an incredible tutor. If you are looking for help with your personal statement, look no further than Josh!" },
@@ -5096,15 +5119,15 @@ const SEED_WRITTEN = [
     quote: "Razi is the best essay tutor I've ever had! I greatly appreciated his straightforward and encouraging suggestions that kept me motivated to keep improving my essays, and in just a couple months, I saw the quality of both my essays and writing abilities skyrocket. Combined with his remarkable efficiency during meetings, Razi's skills and vision as a mentor played a massive role in me getting accepted into my dream school, Johns Hopkins." },
   { id: 'w18', name: "Renjish", role: "Parent", school: "College essays",
     quote: "Reviewed the essay and provided excellent feedback. Core idea of essay was retained and made it more impactful for readers. Best review ever had!" },
-  { id: 'w19', name: "Shirin B.", role: "Student", school: "NYU Stern MBA '25",
+  { id: 'w19', google: true, name: "Shirin B.", role: "Student", school: "NYU Stern MBA '25",
     quote: "I brought Razi my essays that at first needed lots of work and overall sentence structure, and story development which he was happy to help with. As we worked on my essays, Razi challenged me to think deeper, outside the box with my essays. He knew what the admissions committee was looking for and brought my essays to that level. From our first session alone, Razi was able to improve on what I currently had and gave great suggestions on how to make it better. Overall, I would highly suggest doing a session with Razi for college essays, or any sort of application. He will help craft a story for your student and do so efficiently." },
   { id: 'w20', name: "Ian", role: "Student", school: "College essays",
     quote: "Josh helped me completely reorganize my essay into a more readable, fluid paper that sufficiently communicated my thoughts. He condensed my 2000 word paper by about 500 words along with sharpening my persuasive tone and thoroughly reading my work taking out the unnecessary pieces that really pulled my paper into a honed argument. He's very patient and quite responsive. If you ever need advice, Josh is your man!" },
-  { id: 'w21', name: "Alex S.", role: "Student", school: "USC '30",
+  { id: 'w21', google: true, name: "Alex S.", role: "Student", school: "USC '30",
     quote: "Razi's an amazing writer and storyteller, and he isn't afraid to be honest about what might and might not work. He's also very efficient. Like another reviewer mentioned: not a minute is wasted during sessions." },
   { id: 'w22', name: "Shani", role: "Parent", school: "Test prep",
     quote: "My girls really enjoyed their initial SAT tutoring sessions with Gabriel. He created a personalized prep plan for each of them and really helped them with understanding the material. They both felt so much more confident after only one session and even said they enjoyed it, which is a big deal for them. Gabriel was patient, clear, and made the whole session feel easy and approachable." },
-  { id: 'w23', name: "Taj S.", role: "Student", school: "UC Berkeley '30",
+  { id: 'w23', google: true, name: "Taj S.", role: "Student", school: "UC Berkeley '30",
     quote: "A minute is never wasted with Razi. He puts his all into every session to ensure his students are at their best, a characteristic that is rare in college consulting. Razi is an expert at crafting stories, stories that grip admissions officers and help his students stand out. Even after joining him late, Razi was instrumental in helping me get into the following colleges." },
   { id: 'w24', name: "Kerri", role: "Parent", school: "Common App essay",
     quote: "Josh wrote great essay edits and ideas to better help my daughter with her common app. He had a quick turnaround and useful information to better strengthen my essay." },
@@ -5278,11 +5301,7 @@ const HOME_TEAM = [
   { name: 'Lexi Lampner', title: 'Expert Consultant', school: "University of Florida", photo: 'mlp/team/lexi.jpg', schoolLogo: 'mlp/schools/uf.png',
     about: 'Ten years helping applicants into competitive universities and graduate schools, from Cornell to Harvard Law School. A former high school English teacher, including AP Literature, Lexi works one on one until students find confidence in their own voices.',
     helps: ['Personal statements', 'Finding your voice', 'Supplemental essays', 'Graduate school essays'],
-    bullets: ['Former High School English Teacher', '10 Years as an Essay Coach', 'Published in Forbes, TechCrunch & Inc.', 'Students Admitted to Cornell, Yale & Columbia'] },
-  { name: 'Maayan Schoen', title: 'Senior Consultant', school: "Yale '23", photo: 'mlp/team/maayan.avif', schoolLogo: 'mlp/schools/yale.avif',
-    about: 'Yale graduate and former managing editor of The Politic who has since worked as a political ghostwriter and authored a children\u2019s novel.',
-    helps: ['Essay editing', 'Finding a voice', 'Supplements', 'Journalism & writing'],
-    bullets: ['Yale Graduate', 'The Politic Managing Editor', 'Published Author & Political Ghostwriter', 'Storytelling Specialist'] }
+    bullets: ['Former High School English Teacher', '10 Years as an Essay Coach', 'Published in Forbes, TechCrunch & Inc.', 'Students Admitted to Cornell, Yale & Columbia'] }
 ];
 
 const GUIDANCE_PATH_OLD = [
@@ -5313,9 +5332,9 @@ const APPLICATIONS_PATH_OLD = [
 
 const HOME_REVIEWS = [
   { name: 'Ji L.', school: "Harvard '29", avatar: '', schoolLogo: 'mlp/schools/harvard.png',
-    quote: '“My Son Got Into Four Ivies — Harvard, Yale, Dartmouth, and Cornell. Razi knew exactly what to do with his story and how to shape it into something truthful and impactful.”' },
-  { name: 'Gabriel N.', school: "Stanford '27", avatar: 'mlp/team/gabriel-suit.jpg', schoolLogo: 'mlp/schools/stanford.png',
-    quote: '“Razi was an absolutely incredible college essay expert. I significantly struggled finding my ‘voice’ in these essays. I believe these essays were a significant part that led to my acceptance at Stanford.”' },
+    quote: '“The Essays Were A Huge Reason Why My Son Got Into Four Ivies - Harvard, Yale, Dartmouth, and Cornell… Razi knew exactly what to do with it and how to shape it into something truthful and impactful.”' },
+  { name: 'Gabriel N.', school: "Stanford '27", avatar: 'mlp/team/gabriel-avatar.jpg', schoolLogo: 'mlp/schools/stanford.png',
+    quote: '“Razi was an absolutely incredible college essay expert… I significantly struggled finding my ‘voice’ in these essays… I believe that these essays were one significant part that led to my acceptance at Stanford.”' },
   { name: 'Zach K.', school: "Columbia '30", avatar: 'mlp/misc/zach-avatar.jpg', schoolLogo: 'mlp/schools/columbia.svg',
     quote: '“Razi is truly exceptional. He showed me how to convey my life through powerful anecdotes. Even when I thought my essays were good, they were nowhere near the level they reached after working with him.”' },
   { name: 'Kate Y.', school: "UPenn '29", avatar: '', schoolLogo: 'mlp/schools/upenn.png',
@@ -5641,8 +5660,6 @@ const EMPTY = { title: '', category: '', excerpt: '', body: '', image: '', video
 const LD_PEOPLE = {
   maia: { school: 'Harvard Law School Admit', bullets: ['Admitted to 7 T14 Law Schools', 'Scholarships at Columbia, NYU, Georgetown and More', 'Public Defender, DA and Attorney General Offices', 'Criminal Justice Research with Prof. Emily Ryo'], name: 'Maia Wenger', photo: 'mlp/team/maia.jpg', logo: 'mlp/schools/harvard-color.png', overline: 'Harvard Law School Admit', role: 'Law School Consultant',
     body: 'Maia was admitted to 7 T14 law schools, including Harvard, Chicago, and Columbia, with scholarships at five of them. She has worked inside the criminal justice system at a public defender\u2019s office, a district attorney\u2019s office, and an attorney general\u2019s office.' },
-  maayan: { school: "Yale '23", bullets: ['Yale Graduate', 'The Politic Managing Editor', 'Published Author & Political Ghostwriter', 'Storytelling Specialist'], name: 'Maayan Schoen', photo: 'mlp/team/maayan.avif', logo: 'mlp/schools/yale.avif', overline: "Harvard Law School \u00b7 Yale '23", role: 'Lead Law School Consultant',
-    body: 'Maayan read for the personal statement long before she wrote one. She was managing editor of The Politic at Yale, then worked as a political ghostwriter and published a novel, which is to say she has spent her career finding the sentence a person actually meant to write. She now takes law applicants from the first messy draft through the final school-by-school submit.' },
   razi: { school: "Harvard '20", bullets: ['Former Harvard Alumni Interviewer', '2,000+ Hours of College Consulting', 'Published in 50 Successful Harvard Essays', 'STEM Student Specialist'], name: 'Razi Hecker', photo: 'mlp/team/razi.jpg', logo: 'mlp/schools/harvard.png', overline: "Harvard '20 \u00b7 Magna Cum Laude", role: 'Founder',
     body: 'Razi was published in 50 Successful Harvard Application Essays and spent years as a Harvard alumni interviewer, reading applications from the other side of the table. He built League Bound around one rule: the story comes first, and the credentials follow it.' },
   amitai: { school: "Harvard '21", bullets: ['Harvard Magna Cum Laude Graduate', '10+ Years Nonprofit Consulting', 'Students Admitted to Columbia, Harvard, NYU, UCs, Yale, and Many More', 'Self-Knowledge & Storytelling Specialist'], name: 'Amitai A.', photo: 'mlp/team/amitai.jpg', logo: 'mlp/schools/harvard.png', overline: "Harvard '21", role: 'Expert Consultant',
@@ -5792,7 +5809,7 @@ const LANDINGS = {
       { n: '03', title: 'Sources and Rigor', body: 'Reading that earns its place in the footnotes, used to move the argument instead of decorating it.' },
       { n: '04', title: 'Editing to Length', body: 'Two thousand words is the constraint that makes the essay. We cut until every paragraph is doing work.' }
     ],
-    peopleTitle: 'Who you would work with', people: ['razi', 'maayan']
+    peopleTitle: 'Who you would work with', people: ['razi', 'josh']
   },
   transfer: {
     path: '/transfer-essays', label: 'Transfer Essays',
@@ -5948,7 +5965,7 @@ const LANDINGS = {
         'At League Bound, every student works one on one with a consultant from our Ivy+ team. We start from your life, not a topic list, and keep going until every essay sounds like you.'
       ]
     },
-    peopleTitle: 'Who You Would Work With', people: ['razi', 'josh', 'gabriel', 'lexi', 'maayan'], peopleCards: true
+    peopleTitle: 'Who You Would Work With', people: ['razi', 'josh', 'gabriel', 'lexi'], peopleCards: true
   },
   essayreview: {
     path: '/free-essay-review', label: 'Free Essay Review',
@@ -5987,7 +6004,7 @@ const LANDINGS = {
         'At League Bound, every student works one on one with a consultant from our Ivy+ team. We start from your life, not a topic list, and keep going until every essay sounds like you.'
       ]
     },
-    peopleTitle: 'Who You Would Work With', people: ['razi', 'josh', 'gabriel', 'lexi', 'maayan'], peopleCards: true
+    peopleTitle: 'Who You Would Work With', people: ['razi', 'josh', 'gabriel', 'lexi'], peopleCards: true
   },
   thanks: {
     path: '/thank-you-league-bound-consulting', label: 'Thank You',
@@ -6032,7 +6049,7 @@ const LANDINGS = {
       { n: '03', title: 'Recommender Strategy', body: 'Who writes, what they are given, and how their letter answers the question your essays raise.' },
       { n: '04', title: 'Round and Timeline', body: 'Apply in the round where your file is strongest. That is often not the earliest one.' }
     ],
-    peopleTitle: 'Who you would work with', people: ['razi', 'maayan']
+    peopleTitle: 'Who you would work with', people: ['razi', 'josh']
   }
 };
 
@@ -6585,10 +6602,10 @@ class Component extends DCLogic {
         node: React.createElement('video', {
           key: v.id,
           ref: (el) => { this._vids[v.id] = el; },
-          src: v.videoSrc + '#t=' + (v.posterAt || 0.001),
+          src: v.videoSrc, poster: v.videoSrc.replace('mlp/videos/', 'mlp/posters/').replace('.mp4', '.jpg'),
           controls: playing,
           playsInline: true,
-          preload: 'metadata',
+          preload: 'none',
           onClick: (e) => { const el = e.currentTarget; if (el.paused) { el.play(); } else { el.pause(); } },
           style: { position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'contain', background: '#171717', display: 'block', cursor: 'pointer' }
         }),
@@ -6660,10 +6677,10 @@ class Component extends DCLogic {
         node: React.createElement('video', {
           key: t.id,
           ref: (el) => { if (el) this._tvids[t.id] = el; },
-          src: t.video + '#t=' + (t.posterAt || 0.001),
+          src: t.video, poster: t.video.replace('mlp/videos/', 'mlp/posters/').replace('.mp4', '.jpg'),
           controls: playing,
           playsInline: true,
-          preload: 'metadata',
+          preload: 'none',
           onClick: (e) => { const el = e.currentTarget; if (el.paused) { el.play(); } else { el.pause(); } },
           style: { position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', background: '#1A1613', display: 'block', cursor: 'pointer' }
         }),
@@ -6676,9 +6693,9 @@ class Component extends DCLogic {
     const HOME_ROLES = { 'Ji L.': 'Parent' };
     const writtenAll = HOME_REVIEWS.map(r => ({
       id: 'hr-' + r.name, name: r.name, school: r.school, avatar: r.avatar || '',
-      role: HOME_ROLES[r.name] || 'Student',
+      role: HOME_ROLES[r.name] || 'Student', google: ['Ji L.', 'Gabriel N.', 'Shivank G.'].indexOf(r.name) >= 0,
       quote: String(r.quote).replace(/^“|”$/g, '')
-    })).concat(s.written).sort((a, b) => ((a.pinLast ? 1 : 0) - (b.pinLast ? 1 : 0)) || (String(a.quote).length - String(b.quote).length));
+    })).concat(s.written).sort((a, b) => ((a.pinLast ? 1 : 0) - (b.pinLast ? 1 : 0)) || ((b.google ? 1 : 0) - (a.google ? 1 : 0)) || (String(a.quote).length - String(b.quote).length));
     const shownCount = Math.min(s.writtenCount, writtenAll.length);
     const batchStart = Math.max(0, shownCount - 9);
     const written = writtenAll.slice(0, shownCount)
@@ -6948,10 +6965,10 @@ class Component extends DCLogic {
         const playing = s.ldPlayingId === 'ldhero';
         return React.createElement('video', {
           ref: (el) => { if (el) this._ldVidRefs.ldhero = el; },
-          src: LD.video + '#t=0.001',
+          src: LD.video, poster: String(LD.video).replace('mlp/videos/', 'mlp/posters/').replace('.mp4', '.jpg'),
           controls: playing,
           playsInline: true,
-          preload: 'metadata',
+          preload: 'none',
           onClick: (e) => { const el = e.currentTarget; if (el.paused) el.play(); else el.pause(); },
           style: { position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', background: '#0B1524', display: 'block', cursor: 'pointer' }
         });
@@ -7134,8 +7151,8 @@ class Component extends DCLogic {
             node: React.createElement('video', {
               key: id,
               ref: (el) => { if (el) this._ldVidRefs[id] = el; },
-              src: v.src + '#t=0.001',
-              controls: playing, playsInline: true, preload: 'metadata',
+              src: v.src, poster: String(v.src).replace('mlp/videos/', 'mlp/posters/').replace('.mp4', '.jpg'),
+              controls: playing, playsInline: true, preload: 'none',
               onClick: (e) => { const el = e.currentTarget; if (el.paused) el.play(); else el.pause(); },
               style: { position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', background: '#0B1524', display: 'block', cursor: 'pointer' }
             }),
@@ -7155,10 +7172,10 @@ class Component extends DCLogic {
             node: React.createElement('video', {
               key: id,
               ref: (el) => { if (el) this._ldVidRefs[id] = el; },
-              src: v.src + '#t=0.001',
+              src: v.src, poster: String(v.src).replace('mlp/videos/', 'mlp/posters/').replace('.mp4', '.jpg'),
               controls: playing,
               playsInline: true,
-              preload: 'metadata',
+              preload: 'none',
               onClick: (e) => { const el = e.currentTarget; if (el.paused) el.play(); else el.pause(); },
               style: { position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', background: '#0B1524', display: 'block', cursor: 'pointer' }
             }),
@@ -7230,7 +7247,7 @@ class Component extends DCLogic {
           bullets: t.bullets.map((b, j) => ({ text: b, key: 'gb' + j })),
           node: t.media === 'video'
             ? React.createElement('video', {
-                key: t.id, src: t.video + '#t=0.001', controls: true, playsInline: true, preload: 'metadata',
+                key: t.id, src: t.video, poster: String(t.video).replace('mlp/videos/', 'mlp/posters/').replace('.mp4', '.jpg'), controls: true, playsInline: true, preload: 'none',
                 style: { width: '100%', height: '100%', objectFit: 'cover', display: 'block', background: '#1A1613' }
               })
             : null,

@@ -60,7 +60,7 @@ body{margin:0}
 <div>
 <div style="font-size:12px;font-weight:600;color:#B8C3DA;margin-bottom:12px">{{st.name}} · {{st.prompt}}</div>
 <sc-for list="{{st.parts}}" as="p" hint-placeholder-count="3"><div class="part" key="{{p.k}}"><div class="lbl">{{p.l}}</div><div><p class="q">“{{p.q}}”</p><p class="why"><b>What it's doing:</b> {{p.w}}</p></div></div></sc-for>
-<a class="read" href="{{st.link}}" target="_top">READ THE FULL ESSAY HERE →</a>
+<a class="read" href="{{st.link}}" target="_blank" rel="noopener">{{st.cta}} →</a>
 </div>
 </div>
 </div>
@@ -72,13 +72,13 @@ class Component extends DCLogic {
   renderVals(){
     const B = (id) => window.__lbm(id);
     const S = {
-      shivank: { key: 'shivank', name: 'Shivank G.', school: 'Cornell Engineering', admit: 'Cornell Engineering · Early Decision', prompt: 'Personal statement', video: B('8a9b8218c734d161bc6ca9b30eb1e159'), logo: B('abc56a709f9ecfb6d5cf5f88d293aa54'), link: '/resources',
+      shivank: { key: 'shivank', name: 'Shivank G.', school: 'Cornell Engineering', admit: 'Cornell Engineering · Early Decision', prompt: 'Personal statement', video: B('8a9b8218c734d161bc6ca9b30eb1e159'), logo: B('abc56a709f9ecfb6d5cf5f88d293aa54'), link: 'https://go.leagueboundconsulting.com/cornell', cta: 'READ SHIVANK\u2019S FULL ESSAY IN OUR CORNELL BOOKLET',
         parts: [
           ['BEGINNING', 'Seikenin. Sonkei. Reigi. Doryuku. Kansha. Responsibility. Respect. Manners. Effort. Appreciation. These words were carved into the handcrafted wooden board at my dojo.', 'He opens on the board itself, five words he first saw when he was four, so the whole essay becomes him slowly learning what each one actually means.'],
           ['MIDDLE', 'Every day, our entire karate group of seventeen would drive down to the salon, where we\u2019d spend hours tearing down existing walls and carrying trash into the nearby dumpsters.', 'Instead of telling us he\u2019s a leader, he shows it: the landlord ends the lease, the new dojo is an old hair salon, and every value on the board turns into something he and the group actually did.'],
           ['END', 'I realized my gratitude did not only extend to the inscriptions for teaching me the meaning of these words. I was grateful to Sensei Watanabe and my dojo community for teaching me how to truly live them.', 'The board comes back on the first day in the new dojo, and only now does he tell us what it all meant, which is exactly what we teach: show it first, then earn the telling.']
         ] },
-      charvi: { key: 'charvi', name: 'Charvi K.', school: 'Penn', admit: 'University of Pennsylvania', prompt: 'Penn community supplement', video: B('7ab6fd888a6db5ab53d599a1664cb50f'), logo: B('334f6516c6ca9bb11faa2cb7fa3f6cc3'), link: '/resources',
+      charvi: { key: 'charvi', name: 'Charvi K.', school: 'Penn', admit: 'University of Pennsylvania', prompt: 'Penn community supplement', video: B('7ab6fd888a6db5ab53d599a1664cb50f'), logo: B('334f6516c6ca9bb11faa2cb7fa3f6cc3'), link: 'https://go.leagueboundconsulting.com/upenn', cta: 'READ CHARVI\u2019S FULL ESSAY IN OUR UPENN BOOKLET',
         parts: [
           ['BEGINNING', 'Charvi, quiet down! Mom\u2019s pleas are usually warranted. Anushka, Priya and I are halfway through our improvised song about solving chemical combustion reactions.', 'She drops you straight into a moment that is loud, funny and specific, so you already know who she is before she says a single word about community.'],
           ['MIDDLE', 'A reading about chemical combustion can quickly turn into existential ponderings as to the sun\u2019s potential implosion. With my friends, learning isn\u2019t an obligation, but our way of communicating.', 'One sentence names the idea the whole essay is built on, that for her learning is how she connects with people, and everything after it follows from that.'],
