@@ -111,6 +111,7 @@ and About (MIT).
 
 ## Booklet sign-up pages and the flying testimonials (Jan 1, 2027)
 - The booklet pages (`booklets/*.html`) use the homepage header and footer, copied in by `python3 tools/booklets/restyle.py`. Re-run it after changing the header or footer in `new/U1-GateScroll.dc.html`.
-- The sign-up form is styled as a book: the real booklet cover swings open once on load (`.book`, `.flap` in `booklets/booklet.css`). The form itself is still the HubSpot iframe embed.
+- The sign-up form sits on a plain leather book cover (`.tome` in `booklets/booklet.css`). Razi, Dec 31 2026: no photo cover and no opening animation, it looked AI-made and too long. "What's Included" uses the plain `book-*.webp` books. The card is wide on purpose so first and last name share a row.
+- The privacy/terms checkbox was taken off all five HubSpot forms; one line under the form links both. The two optional texting checkboxes stay as they are while the Salesmsg carrier review (submitted Dec 31, 2026) is open.
 - No "never before seen" wording on these pages (Razi). "Book a Free Consultation" sits only in the footer; the header button jumps to the form.
 - The flying-testimonials band has 32 cards (was 24) in three files: `new/U1-GateScroll.dc.html`, `League Bound Site.dc.html`, `course/index.html`. Names are always filler behind the blur, never real. `tools/booklets/testimonial_band.py` is the script that added the 8 new ones; keep the count a multiple of 4.

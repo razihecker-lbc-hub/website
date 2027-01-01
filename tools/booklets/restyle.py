@@ -53,7 +53,7 @@ f'''<div class="tome" id="form" style="--board:{col}">
             s=sub(s,r'<div class="book-shot">.*?</div></div>',f'<div class="book-shot"><img src="{CHECK}{OLD[p]}.webp" alt="{alt}" loading="lazy" width="440" height="740"></div>')
     if p=='harvard' and 'fifty' not in s:
         s=sub(s,r'<div class="photo">(<img[^>]*>)</div>','<div class="photo"><img src="/mlp/team/razi.jpg" alt="Razi Hecker, founder of League Bound" loading="lazy"><figure class="fifty"><img src="/assets/booklets/fifty-harvard.webp" alt="50 Successful Harvard Application Essays, Fifth Edition" loading="lazy" width="432" height="648"><figcaption>Razi\'s essay is inside</figcaption></figure></div>')
-    s=re.sub(r'booklet\.css\?v=\w+','booklet.css?v=20270103',s)
+    s=re.sub(r'booklet\.css\?v=\w+','booklet.css?v=20270104',s)
     s=re.sub(r'<p class="form-note">.*?</p>','<p class="form-note">By signing up, you agree to our <a href="/privacy-policy">Privacy Policy</a> and <a href="/terms">Terms</a>.</p>',s,flags=re.S)
     assert not re.search('never[- ]before',s,re.I)
     f.write_text(s); print(p,len(s))
