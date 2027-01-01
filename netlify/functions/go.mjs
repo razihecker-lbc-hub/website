@@ -29,9 +29,11 @@ export default async (req, context) => {
     const body = { c, n, k, t: open ? 'opened' : 'clicked', l: to ? (to.hostname + to.pathname).replace(/\/$/, '') : '' };
     context.waitUntil(fetch(hook, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: AbortSignal.timeout(5000) }).catch(() => {}));
   }
+  // Netlify copies this link's own query onto an address that has none, which would leak the contact ID.
+  if (to && !to.search) to.searchParams.set('via', 'email');
   const headers = { 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex', 'Referrer-Policy': 'no-referrer' };
   if (open) return new Response(GIF, { headers: { ...headers, 'Content-Type': 'image/gif' } });
-  return new Response(null, { status: 302, headers: { ...headers, Location: to ? to.href : HOME } });
+  return new Response(null, { status: 302, headers: { ...headers, Location: to ? to.href : HOME + '?via=email' } });
 };
 
 export const config = { path: '/go' };
