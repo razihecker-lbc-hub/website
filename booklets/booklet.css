@@ -19,9 +19,9 @@ a{color:#A68840}
 /* hero */
 .hero{overflow-x:clip;background-color:#0F1A2E;background-size:cover;background-repeat:no-repeat;position:relative}
 .hero::before{content:"";position:absolute;inset:0;background:rgba(15,26,46,.84)}
-.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);grid-template-areas:"intro card" "details card";column-gap:64px;row-gap:0;align-items:center;padding-top:156px;padding-bottom:104px}
-.intro{grid-area:intro;align-self:end}.details{grid-area:details;align-self:start}.hero .book{grid-area:card}
-.hero h1{margin:16px 0 0;font:700 60px/1.08 'Playfair Display',Georgia,serif;color:#fff;letter-spacing:-.01em}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.14fr);grid-template-areas:"intro card" "details card";column-gap:52px;row-gap:0;align-items:center;padding-top:126px;padding-bottom:64px}
+.intro{grid-area:intro;align-self:end}.details{grid-area:details;align-self:start}.hero .tome{grid-area:card}
+.hero h1{margin:16px 0 0;font:700 52px/1.1 'Playfair Display',Georgia,serif;color:#fff;letter-spacing:-.01em}
 .hero h1 em{color:#CAAA5F}
 .hero .sub{margin:22px 0 0;max-width:540px;font-size:19px;line-height:1.6;color:#C9D1E0}
 .checks{margin:24px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px}
@@ -39,24 +39,18 @@ a{color:#A68840}
 .form-slot{min-height:420px}
 .form-note{margin:8px 0 0;font-weight:500;font-size:12px;line-height:1.5;color:#6B7890;text-align:center}
 
-/* the form is a book: the cover swings open once on load and the form is the first page */
-.book{position:relative;perspective:3000px;scroll-margin-top:112px;margin-left:26px}
-.book .board{position:absolute;inset:-9px -11px -11px -8px;border-radius:5px 12px 12px 5px;background:linear-gradient(90deg,rgba(0,0,0,.38),rgba(0,0,0,0) 26px),var(--board);box-shadow:0 30px 64px rgba(4,9,20,.55)}
-.book .leaves{position:absolute;inset:-3px -5px -6px 0;border-radius:3px 8px 8px 3px;background:repeating-linear-gradient(90deg,#FBF8F1 0 1px,#D9D2C3 1px 2px)}
-.book .page{position:relative;border-radius:2px 6px 6px 2px;box-shadow:none;background:linear-gradient(90deg,rgba(70,52,24,.24),rgba(70,52,24,.07) 16px,rgba(70,52,24,0) 46px),#FFFDF8;padding:30px 28px 18px 34px}
-.book .page::after{content:"";position:absolute;right:30px;top:-9px;width:22px;height:60px;background:#CAAA5F;clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%);box-shadow:0 2px 6px rgba(0,0,0,.2)}
-.flap{position:absolute;inset:-9px -11px -11px -8px;z-index:3;transform-origin:0 50%;transform-style:preserve-3d;transform:rotateY(-89deg);animation:openbook 1.5s .55s cubic-bezier(.6,.05,.25,1) both;pointer-events:none}
-.flap b{position:absolute;inset:0;overflow:hidden;border-radius:5px 12px 12px 5px;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:linear-gradient(90deg,rgba(0,0,0,.3),rgba(255,255,255,.1) 14px,rgba(0,0,0,0) 30px),var(--board)}
-/* the real form is taller than a cover, so the art keeps its shape at the top and fades into the cover colour */
-.flap b img{width:100%;height:auto;-webkit-mask-image:linear-gradient(#000 92%,transparent);mask-image:linear-gradient(#000 92%,transparent)}
-.flap i{position:absolute;inset:0;border-radius:12px 5px 5px 12px;transform:rotateY(180deg);backface-visibility:hidden;-webkit-backface-visibility:hidden;background:linear-gradient(90deg,rgba(0,0,0,.12),rgba(0,0,0,.45)),var(--board)}
-@keyframes openbook{from{transform:rotateY(0)}to{transform:rotateY(-89deg)}}
-@media (prefers-reduced-motion:reduce){.flap{animation:none}}
-/* standing 3D booklet */
-.b3d{position:relative;width:100%;max-width:320px;transform:perspective(1400px) rotateY(-20deg);transform-style:preserve-3d;margin:10px 20px}
-.b3d img{position:relative;width:100%;max-width:none!important;height:auto;border-radius:2px 6px 6px 2px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
-.b3d::before{content:"";position:absolute;inset:0;z-index:1;border-radius:2px 6px 6px 2px;background:linear-gradient(90deg,rgba(0,0,0,.34),rgba(255,255,255,.16) 3.5%,rgba(0,0,0,.2) 5.5%,rgba(0,0,0,0) 11%)}
-.b3d::after{content:"";position:absolute;left:3px;right:-16px;top:7px;bottom:-9px;z-index:-1;transform:translateZ(-18px);border-radius:2px 5px 5px 2px;background:repeating-linear-gradient(90deg,#FBF8F1 0 1px,#D5CDBC 1px 2px);border-right:3px solid var(--board);border-bottom:3px solid var(--board);box-shadow:22px 30px 54px rgba(27,42,74,.34)}
+/* the form sits on a plain leather book cover */
+.tome{position:relative;scroll-margin-top:112px;padding:30px 24px 24px 50px;border-radius:4px 9px 9px 4px;background:
+  linear-gradient(90deg,rgba(0,0,0,.34) 0,rgba(255,255,255,.07) 14px,rgba(0,0,0,.05) 24px,rgba(0,0,0,.42) 27px,rgba(255,255,255,.1) 31px,rgba(0,0,0,0) 46px),
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='l'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .32 -.02'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23l)'/%3E%3C/svg%3E"),
+  linear-gradient(160deg,rgba(255,255,255,.09),rgba(0,0,0,.2)),var(--board);
+  box-shadow:0 1px 0 rgba(255,255,255,.14) inset,0 -2px 3px rgba(0,0,0,.35) inset,5px 5px 0 -1px #E9E2D2,7px 7px 0 -1px rgba(0,0,0,.45),0 30px 60px rgba(4,9,20,.5)}
+.tome-head{text-align:center;padding:0 0 20px}
+.tome-head h2{margin:0;font:600 30px/1.15 'Playfair Display',serif;color:#F7F0E2}
+.tome-head i{display:block;width:44px;height:1px;background:#CAAA5F;margin:13px auto 0}
+.tome .card{border-radius:3px;box-shadow:0 1px 4px rgba(0,0,0,.35);padding:2px 0 14px;overflow:hidden}
+.tome .form-slot{margin:0 -22px -14px;min-height:520px}
+.form-note a{color:inherit}
 /* 50 Successful Harvard Application Essays, beside Razi's photo */
 .founder .photo{position:relative;max-width:460px;margin:0 auto;width:100%}
 .founder .photo>img{margin:0;width:86%}
@@ -143,8 +137,8 @@ a{color:#A68840}
   .quotes{grid-template-columns:minmax(0,1fr);gap:16px}
   .sec{padding:72px 0}
   .h2,.bookband h2{font-size:36px}
-  .b3d,.bookband .cover img{max-width:240px}
-  .book{margin:6px 6px 12px 12px}
+  .book-shot img,.bookband .cover img{max-width:240px}
+  .tome{margin-right:6px}
   .founder .photo{margin-bottom:60px}
 }
 @media (max-width:600px){
@@ -152,7 +146,8 @@ a{color:#A68840}
   .hero h1{font-size:36px}.ty-hero h1{font-size:34px}
   .hero .sub{font-size:17px}
   .stats{gap:16px 28px}.stats b{font-size:30px}
-  .book .page{padding:26px 16px 14px 22px}.card-head h2{font-size:24px}
+  .tome{padding:24px 12px 14px 32px}.tome-head h2{font-size:25px}.tome .form-slot{margin:0 -20px -14px}
+  .tome{background-position:-10px 0,0 0,0 0,0 0}.card-head h2{font-size:24px}
   .items{grid-template-columns:minmax(0,1fr);gap:28px}
   .ticker .lbl{width:110px;padding-left:20px;font-size:10px}
   .h2,.bookband h2{font-size:30px}

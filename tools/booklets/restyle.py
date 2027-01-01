@@ -14,8 +14,9 @@ footer=u[u.index('<footer>'):u.index('</footer>')+9].replace(' target="_top"',''
 footer=re.sub(r' style-hover="[^"]*"','',footer)
 footer=footer.replace('data-fx-cta="true" style="','data-fx-cta="true" style="text-decoration: none; ')
 CHECK='/assets/booklets/'
-PAGES={'harvard':('cover-harvard','#8E1526','harvard_booklet'),'upenn':('cover-penn','#011F5B','upenn_booklet'),'cornell':('cover-cornell','#9E1B1B','cornell_booklet'),
- 'uc':('cover-uc','#1F5F93','uc_booklet'),'stanford-yale':('cover-sy','#7A1414','stanford_yale_booklet'),'thank-you':(None,None,'thank-you_booklet')}
+PAGES={'harvard':('cover-harvard','#4E0F14','harvard_booklet'),'upenn':('cover-penn','#0E2347','upenn_booklet'),'cornell':('cover-cornell','#7A1715','cornell_booklet'),
+ 'uc':('cover-uc','#14304F','uc_booklet'),'stanford-yale':('cover-sy','#651619','stanford_yale_booklet'),'thank-you':(None,None,'thank-you_booklet')}
+OLD={'harvard':'book-harvard','upenn':'book-penn','cornell':'book-cornell','uc':'book-uc','stanford-yale':'book-sy'}
 SCHOOL={'harvard':'Harvard','upenn':'UPenn','cornell':'Cornell','uc':'UCLA &amp; UC Berkeley','stanford-yale':'Stanford &amp; Yale'}
 def sub(s,a,b,n=1,flags=re.S):
     t,c=re.subn(a,lambda m:b,s,flags=flags); assert c==n,(a[:60],c); return t
@@ -43,17 +44,16 @@ for p,(cov,col,camp) in PAGES.items():
         s=s.replace('Never-Before-Seen Essay Excerpts','Successful Essay Excerpts')
         who='Excerpts from the application that got Razi into Harvard.' if p=='harvard' else f'Excerpts from students who got into {SCHOOL[p]}.'
         s=re.sub(r'Excerpts from students who got into [^<]*?, shared here for the first time\.',lambda m:who,s)
-        # form card -> book
-        if 'class="book"' not in s:
-            s=sub(s,r'<div class="card" id="form">\s*<div class="card-head">.*?</h2></div></div>',
-f'''<div class="book" id="form" style="--board:{col}">
-<div class="board" aria-hidden="true"></div><div class="leaves" aria-hidden="true"></div>
-<div class="flap" aria-hidden="true"><b><img src="{CHECK}{cov}.webp" alt="" width="660" height="992"></b><i></i></div>
-<div class="card page">
-<div class="card-head"><span class="over">Open your copy</span><h2>Get Your Free Essays</h2></div>''')
-            s=sub(s,r'(?<=Terms</a></p>\n)</div>\n<div class="details">','</div></div>\n<div class="details">')
-            s=sub(s,r'<div class="book-shot"><img [^>]*></div>',f'<div class="book-shot"><div class="b3d" style="--board:{col}"><img src="{CHECK}{cov}.webp" alt="{alt}" loading="lazy" width="660" height="992"></div></div>')
+        # form = plain leather book cover with the form set into it (Razi, Dec 31 2026: no photo cover, no opening animation)
+        if 'class="book"' in s:
+            s=sub(s,r'<div class="book" id="form".*?<div class="card page">\s*<div class="card-head">.*?</h2></div>',
+f'''<div class="tome" id="form" style="--board:{col}">
+<div class="tome-head"><h2>Get Your Free Essays</h2><i></i></div>
+<div class="card">''')
+            s=sub(s,r'<div class="book-shot">.*?</div></div>',f'<div class="book-shot"><img src="{CHECK}{OLD[p]}.webp" alt="{alt}" loading="lazy" width="440" height="740"></div>')
     if p=='harvard' and 'fifty' not in s:
         s=sub(s,r'<div class="photo">(<img[^>]*>)</div>','<div class="photo"><img src="/mlp/team/razi.jpg" alt="Razi Hecker, founder of League Bound" loading="lazy"><figure class="fifty"><img src="/assets/booklets/fifty-harvard.webp" alt="50 Successful Harvard Application Essays, Fifth Edition" loading="lazy" width="432" height="648"><figcaption>Razi\'s essay is inside</figcaption></figure></div>')
+    s=re.sub(r'booklet\.css\?v=\w+','booklet.css?v=20270103',s)
+    s=re.sub(r'<p class="form-note">.*?</p>','<p class="form-note">By signing up, you agree to our <a href="/privacy-policy">Privacy Policy</a> and <a href="/terms">Terms</a>.</p>',s,flags=re.S)
     assert not re.search('never[- ]before',s,re.I)
     f.write_text(s); print(p,len(s))
