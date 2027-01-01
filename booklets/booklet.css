@@ -46,7 +46,9 @@ a{color:#A68840}
 .book .page{position:relative;border-radius:2px 6px 6px 2px;box-shadow:none;background:linear-gradient(90deg,rgba(70,52,24,.24),rgba(70,52,24,.07) 16px,rgba(70,52,24,0) 46px),#FFFDF8;padding:30px 28px 18px 34px}
 .book .page::after{content:"";position:absolute;right:30px;top:-9px;width:22px;height:60px;background:#CAAA5F;clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%);box-shadow:0 2px 6px rgba(0,0,0,.2)}
 .flap{position:absolute;inset:-9px -11px -11px -8px;z-index:3;transform-origin:0 50%;transform-style:preserve-3d;transform:rotateY(-89deg);animation:openbook 1.5s .55s cubic-bezier(.6,.05,.25,1) both;pointer-events:none}
-.flap img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;border-radius:5px 12px 12px 5px;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.flap b{position:absolute;inset:0;overflow:hidden;border-radius:5px 12px 12px 5px;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:linear-gradient(90deg,rgba(0,0,0,.3),rgba(255,255,255,.1) 14px,rgba(0,0,0,0) 30px),var(--board)}
+/* the real form is taller than a cover, so the art keeps its shape at the top and fades into the cover colour */
+.flap b img{width:100%;height:auto;-webkit-mask-image:linear-gradient(#000 92%,transparent);mask-image:linear-gradient(#000 92%,transparent)}
 .flap i{position:absolute;inset:0;border-radius:12px 5px 5px 12px;transform:rotateY(180deg);backface-visibility:hidden;-webkit-backface-visibility:hidden;background:linear-gradient(90deg,rgba(0,0,0,.12),rgba(0,0,0,.45)),var(--board)}
 @keyframes openbook{from{transform:rotateY(0)}to{transform:rotateY(-89deg)}}
 @media (prefers-reduced-motion:reduce){.flap{animation:none}}

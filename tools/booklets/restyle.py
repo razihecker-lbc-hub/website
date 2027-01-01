@@ -34,7 +34,7 @@ for p,(cov,col,camp) in PAGES.items():
     else:
         s=re.sub(r'<section class="cta">.*?</section>\n?','',s,flags=re.S)
         s=sub(s,r'<footer class="foot">.*?</footer>','<!--SITE-FOOTER-->'+ft+'<!--/SITE-FOOTER-->')
-    if 'site-chrome.css' not in s: s=sub(s,r'<link rel="stylesheet" href="/booklets/booklet\.css[^"]*">','<link rel="stylesheet" href="/booklets/site-chrome.css">\n<link rel="stylesheet" href="/booklets/booklet.css?v=20270101">')
+    if 'site-chrome.css' not in s: s=sub(s,r'<link rel="stylesheet" href="/booklets/booklet\.css[^"]*">','<link rel="stylesheet" href="/booklets/site-chrome.css">\n<link rel="stylesheet" href="/booklets/booklet.css?v=20270102">')
     s=s.replace('wght@400;500;600;700&amp;display','wght@400;500;600;700;800&amp;display')
     if cov:
         alt=f'Booklet cover: the essays that got into {SCHOOL[p]}'
@@ -48,7 +48,7 @@ for p,(cov,col,camp) in PAGES.items():
             s=sub(s,r'<div class="card" id="form">\s*<div class="card-head">.*?</h2></div></div>',
 f'''<div class="book" id="form" style="--board:{col}">
 <div class="board" aria-hidden="true"></div><div class="leaves" aria-hidden="true"></div>
-<div class="flap" aria-hidden="true"><img src="{CHECK}{cov}.webp" alt="" width="660" height="992"><i></i></div>
+<div class="flap" aria-hidden="true"><b><img src="{CHECK}{cov}.webp" alt="" width="660" height="992"></b><i></i></div>
 <div class="card page">
 <div class="card-head"><span class="over">Open your copy</span><h2>Get Your Free Essays</h2></div>''')
             s=sub(s,r'(?<=Terms</a></p>\n)</div>\n<div class="details">','</div></div>\n<div class="details">')
