@@ -13,19 +13,14 @@ a{color:#A68840}
 .btn:hover{background:#A68840;color:#1B2A4A}
 .btn.sm{padding:11px 16px;font-size:11px}
 
-/* header */
-.top{position:sticky;top:0;z-index:20;background:rgba(15,26,46,.95);border-bottom:1px solid rgba(202,170,95,.18)}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:12px;padding-bottom:12px}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
-.brand img{width:40px;height:40px;object-fit:contain}
-.brand b{display:block;font-size:16px;letter-spacing:.14em;color:#CAAA5F}
-.brand small{display:block;font-size:9px;font-weight:600;letter-spacing:.24em;color:#DFC88A;margin-top:2px}
+/* header + footer come from site-chrome.css (copied from the homepage) */
+.lbh{background:rgba(15,26,46,.9)}
 
 /* hero */
-.hero{background-color:#0F1A2E;background-size:cover;background-repeat:no-repeat;position:relative}
+.hero{overflow-x:clip;background-color:#0F1A2E;background-size:cover;background-repeat:no-repeat;position:relative}
 .hero::before{content:"";position:absolute;inset:0;background:rgba(15,26,46,.84)}
-.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);grid-template-areas:"intro card" "details card";column-gap:64px;row-gap:0;align-items:center;padding-top:88px;padding-bottom:96px}
-.intro{grid-area:intro;align-self:end}.details{grid-area:details;align-self:start}.hero .card{grid-area:card}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);grid-template-areas:"intro card" "details card";column-gap:64px;row-gap:0;align-items:center;padding-top:156px;padding-bottom:104px}
+.intro{grid-area:intro;align-self:end}.details{grid-area:details;align-self:start}.hero .book{grid-area:card}
 .hero h1{margin:16px 0 0;font:700 60px/1.08 'Playfair Display',Georgia,serif;color:#fff;letter-spacing:-.01em}
 .hero h1 em{color:#CAAA5F}
 .hero .sub{margin:22px 0 0;max-width:540px;font-size:19px;line-height:1.6;color:#C9D1E0}
@@ -39,11 +34,33 @@ a{color:#A68840}
 
 /* form card */
 .card{background:#fff;border-radius:12px;box-shadow:0 20px 48px rgba(15,26,46,.35);padding:28px 26px 18px;scroll-margin-top:90px}
-.card-head{display:flex;gap:16px;align-items:center;margin-bottom:10px}
-.card-head img{width:60px;height:auto;flex-shrink:0}
+.card-head{margin-bottom:10px;text-align:center}
 .card-head h2{margin:6px 0 0;font:700 28px/1.15 'Playfair Display',serif;color:#1B2A4A}
 .form-slot{min-height:420px}
 .form-note{margin:8px 0 0;font-weight:500;font-size:12px;line-height:1.5;color:#6B7890;text-align:center}
+
+/* the form is a book: the cover swings open once on load and the form is the first page */
+.book{position:relative;perspective:3000px;scroll-margin-top:112px;margin-left:26px}
+.book .board{position:absolute;inset:-9px -11px -11px -8px;border-radius:5px 12px 12px 5px;background:linear-gradient(90deg,rgba(0,0,0,.38),rgba(0,0,0,0) 26px),var(--board);box-shadow:0 30px 64px rgba(4,9,20,.55)}
+.book .leaves{position:absolute;inset:-3px -5px -6px 0;border-radius:3px 8px 8px 3px;background:repeating-linear-gradient(90deg,#FBF8F1 0 1px,#D9D2C3 1px 2px)}
+.book .page{position:relative;border-radius:2px 6px 6px 2px;box-shadow:none;background:linear-gradient(90deg,rgba(70,52,24,.24),rgba(70,52,24,.07) 16px,rgba(70,52,24,0) 46px),#FFFDF8;padding:30px 28px 18px 34px}
+.book .page::after{content:"";position:absolute;right:30px;top:-9px;width:22px;height:60px;background:#CAAA5F;clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%);box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.flap{position:absolute;inset:-9px -11px -11px -8px;z-index:3;transform-origin:0 50%;transform-style:preserve-3d;transform:rotateY(-89deg);animation:openbook 1.5s .55s cubic-bezier(.6,.05,.25,1) both;pointer-events:none}
+.flap img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;border-radius:5px 12px 12px 5px;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.flap i{position:absolute;inset:0;border-radius:12px 5px 5px 12px;transform:rotateY(180deg);backface-visibility:hidden;-webkit-backface-visibility:hidden;background:linear-gradient(90deg,rgba(0,0,0,.12),rgba(0,0,0,.45)),var(--board)}
+@keyframes openbook{from{transform:rotateY(0)}to{transform:rotateY(-89deg)}}
+@media (prefers-reduced-motion:reduce){.flap{animation:none}}
+/* standing 3D booklet */
+.b3d{position:relative;width:100%;max-width:320px;transform:perspective(1400px) rotateY(-20deg);transform-style:preserve-3d;margin:10px 20px}
+.b3d img{position:relative;width:100%;max-width:none!important;height:auto;border-radius:2px 6px 6px 2px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+.b3d::before{content:"";position:absolute;inset:0;z-index:1;border-radius:2px 6px 6px 2px;background:linear-gradient(90deg,rgba(0,0,0,.34),rgba(255,255,255,.16) 3.5%,rgba(0,0,0,.2) 5.5%,rgba(0,0,0,0) 11%)}
+.b3d::after{content:"";position:absolute;left:3px;right:-16px;top:7px;bottom:-9px;z-index:-1;transform:translateZ(-18px);border-radius:2px 5px 5px 2px;background:repeating-linear-gradient(90deg,#FBF8F1 0 1px,#D5CDBC 1px 2px);border-right:3px solid var(--board);border-bottom:3px solid var(--board);box-shadow:22px 30px 54px rgba(27,42,74,.34)}
+/* 50 Successful Harvard Application Essays, beside Razi's photo */
+.founder .photo{position:relative;max-width:460px;margin:0 auto;width:100%}
+.founder .photo>img{margin:0;width:86%}
+.fifty{position:absolute;right:0;bottom:-34px;width:37%;margin:0;text-align:center}
+.founder .photo .fifty img{width:100%;height:auto;max-width:none;aspect-ratio:auto;object-fit:contain;border-radius:3px 5px 5px 3px;box-shadow:0 18px 40px rgba(15,26,46,.42);transform:rotate(4deg)}
+.fifty figcaption{margin-top:18px;font-weight:600;font-size:12px;line-height:1.4;color:#A68840}
 
 /* ticker */
 .ticker{background:#F4F2EE;border-bottom:1px solid #F0E8DE;overflow:hidden}
@@ -89,15 +106,6 @@ a{color:#A68840}
 .q figcaption b{display:block;font:700 17px 'Playfair Display',serif}
 .q figcaption span{display:block;font-weight:600;font-size:12px;letter-spacing:.04em;color:#A68840;margin-top:2px}
 .center{text-align:center}
-.cta{background:#1B2A4A;border-top:1px solid rgba(202,170,95,.2)}
-.cta .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-top:30px;padding-bottom:30px}
-.cta p{margin:0;font:600 22px/1.35 'Playfair Display',serif;color:#fff}
-.cta p em{color:#CAAA5F}
-.foot{background:#0F1A2E}
-.foot .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding-top:36px;padding-bottom:36px}
-.foot span,.foot a{font-weight:500;font-size:13px;color:#8A95AD;text-decoration:none}
-.foot a{color:#DFC88A}
-.foot .l{display:flex;align-items:center;gap:10px}.foot .l img{width:28px;height:28px}
 
 /* thank-you */
 .ty-hero{text-align:center}
@@ -105,7 +113,7 @@ a{color:#A68840}
 .ty-hero .tick{width:56px;height:56px;border-radius:50%;border:1.5px solid #CAAA5F;display:flex;align-items:center;justify-content:center;margin:0 auto 18px}
 .ty-hero h1{font-size:54px}
 .ty-hero .sub{margin-left:auto;margin-right:auto;font-size:18px}
-.ty-hero .wrap{max-width:960px;padding-top:44px;padding-bottom:56px}
+.ty-hero .wrap{max-width:960px;padding-top:124px;padding-bottom:56px}
 .ty-hero h1{font-size:44px}
 .ty-hero .tick{width:44px;height:44px;margin-bottom:12px}
 .ty-vid-top{max-width:860px;margin:30px auto 0}
@@ -128,25 +136,23 @@ a{color:#A68840}
 @media (max-width:960px){
   .g2,.ty-grid{grid-template-columns:minmax(0,1fr);gap:36px}
   .hero .wrap{grid-template-columns:minmax(0,1fr);grid-template-areas:"intro" "card" "details";row-gap:28px}
-  .hero .wrap{padding-top:44px;padding-bottom:56px}
+  .hero .wrap{padding-top:124px;padding-bottom:60px}
   .hero h1{font-size:44px}
   .quotes{grid-template-columns:minmax(0,1fr);gap:16px}
   .sec{padding:72px 0}
   .h2,.bookband h2{font-size:36px}
-  .book-shot img,.bookband .cover img{max-width:240px}
+  .b3d,.bookband .cover img{max-width:240px}
+  .book{margin:6px 6px 12px 12px}
+  .founder .photo{margin-bottom:60px}
 }
 @media (max-width:600px){
   .wrap{padding-left:20px;padding-right:20px}
-  .brand small{display:none}.brand b{font-size:13px}.brand img{width:32px;height:32px}
-  .top .btn.sm{padding:10px 12px;font-size:10px;letter-spacing:.1em}
   .hero h1{font-size:36px}.ty-hero h1{font-size:34px}
   .hero .sub{font-size:17px}
   .stats{gap:16px 28px}.stats b{font-size:30px}
-  .card{padding:22px 16px 14px}.card-head h2{font-size:24px}
+  .book .page{padding:26px 16px 14px 22px}.card-head h2{font-size:24px}
   .items{grid-template-columns:minmax(0,1fr);gap:28px}
   .ticker .lbl{width:110px;padding-left:20px;font-size:10px}
-  .cta .wrap{justify-content:center;text-align:center}
-  .cta p{font-size:19px}
   .h2,.bookband h2{font-size:30px}
   .cal .calendly-inline-widget{height:1000px}
 }

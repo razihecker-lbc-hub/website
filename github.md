@@ -108,3 +108,9 @@ sections are photo cards that open an auto-playing walkthrough modal (lessons, w
 data lives in the script after the cards); order is now FAQ → Enroll → Library → About → texts, with About restyled light
 so two navy bands never touch; faint campus photos added behind benefits (Columbia), FAQ card (Yale), library (Princeton)
 and About (MIT).
+
+## Booklet sign-up pages and the flying testimonials (Jan 1, 2027)
+- The booklet pages (`booklets/*.html`) use the homepage header and footer, copied in by `python3 tools/booklets/restyle.py`. Re-run it after changing the header or footer in `new/U1-GateScroll.dc.html`.
+- The sign-up form is styled as a book: the real booklet cover swings open once on load (`.book`, `.flap` in `booklets/booklet.css`). The form itself is still the HubSpot iframe embed.
+- No "never before seen" wording on these pages (Razi). "Book a Free Consultation" sits only in the footer; the header button jumps to the form.
+- The flying-testimonials band has 32 cards (was 24) in three files: `new/U1-GateScroll.dc.html`, `League Bound Site.dc.html`, `course/index.html`. Names are always filler behind the blur, never real. `tools/booklets/testimonial_band.py` is the script that added the 8 new ones; keep the count a multiple of 4.
